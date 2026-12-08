@@ -1,0 +1,76 @@
+# Contributing
+
+StateABI is an experimental research project. This guide describes the intended
+collaboration workflow; it does not grant permission to redistribute the
+project or submit a contribution. No project license has been selected, and
+name/IP clearance is incomplete. Until the owner publishes contribution terms,
+coordinate privately with the owner before preparing or sharing a change.
+
+## Before proposing a change
+
+- Read [README.md](README.md), [AGENTS.md](AGENTS.md),
+  [the implementation status](docs/IMPLEMENTATION-STATUS.md), and the relevant
+  specification, decision, audit and result records.
+- Keep proposals narrow and grounded in implemented behavior. Specifications
+  describe proposed requirements; source, tests and dated results describe
+  current capability.
+- Discuss changes to artifact formats, schemas, trust boundaries, dependency
+  locks, numerical thresholds, research gates or measured claims with the owner
+  before implementation.
+- Do not publish, push, upload, contact research participants, or disclose
+  project/IP details without explicit owner approval.
+
+## Local development
+
+Use the validated platform-specific setup in the README and
+[DEPENDENCIES.md](docs/DEPENDENCIES.md). The accepted reference environments are
+Windows CPython 3.12.10 AMD64 and Ubuntu x86_64 CPython 3.12.16. macOS and other
+Python/platform combinations are not validated by these locks.
+
+From an activated project environment, run:
+
+```bash
+python scripts/checksums.py
+python scripts/check.py
+```
+
+The first command verifies the tracked source inventory. The second runs the
+test suite and demo in fresh project-local scratch space. For documentation-only
+changes, runtime tests are not required, but update and verify the checksum
+inventory after reviewing the edits:
+
+```bash
+python scripts/checksums.py --write
+python scripts/checksums.py
+```
+
+Never regenerate the inventory merely to hide unexplained differences. Review
+each changed path first. The checked-in Windows CI workflow runs additional
+native checks; hosted CI has not yet been verified.
+
+## Change expectations
+
+- Preserve fail-closed behavior, existing assertions, thresholds, dependency
+  locks, and historical result records unless the owner explicitly approves a
+  scoped change.
+- Add focused tests for changed behavior and document user-visible behavior,
+  limitations and actual validation commands.
+- Report exact commands and outcomes. Separate observed results from plans,
+  hypotheses and unsupported cases; do not claim production qualification,
+  cross-engine support, or performance targets that the evidence does not meet.
+- Keep raw model state, KV caches, customer data, secrets and local run
+  artifacts out of commits, issues and pull requests. Share only reviewed,
+  non-sensitive summaries.
+- Update directly affected documentation and the source checksum inventory.
+
+## Pull requests
+
+Once external contributions are explicitly opened, keep each pull request
+focused and include:
+
+1. The problem and intended behavior.
+2. The files or interfaces affected and any compatibility impact.
+3. Tests and checks run, with exact results.
+4. Documentation and checksum-inventory updates.
+5. Any remaining limitations, unvalidated environments or follow-up work.
+

@@ -7,7 +7,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "SHA256SUMS.txt"
 DIRECTORIES = (".github", "configs", "docs", "locks", "scripts", "src/stateabi", "tests")
-ROOT_FILES = (".gitattributes", ".gitignore", "AGENTS.md", "README.md", "START-PROMPT.md", "pyproject.toml")
+ROOT_FILES = (
+    ".gitattributes",
+    ".gitignore",
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "SECURITY.md",
+    "START-PROMPT.md",
+    "pyproject.toml",
+)
 
 
 def inventory():

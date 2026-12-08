@@ -1,12 +1,24 @@
-# StateABI — project starter
+# StateABI
 
 ## Consolidated specification v0.2 — 2026-12-08
+
+StateABI is an experimental Python toolkit for checking whether saved AI
+inference state is suitable for reuse under explicit identity and numerical
+checks. It is a research prototype, not a production safety guarantee or a
+cross-engine compatibility layer.
+
+**Project stage:** experimental and under active research. Read
+[the implementation status](docs/IMPLEMENTATION-STATUS.md) for what works and
+what remains unvalidated. Collaboration expectations are in
+[CONTRIBUTING.md](CONTRIBUTING.md); security reporting guidance is in
+[SECURITY.md](SECURITY.md).
 
 Read the [consolidated engineering specification](docs/SA-004-engineering-spec-v0.2.md)
 for the current target design, the [comparison](docs/SPEC-COMPARISON-v0.2.md)
 for what was retained/adopted/deferred, and the [research ledger](docs/SPEC-RESEARCH-v0.2.md)
-for external sources. This is a documentation update: package/schema versions,
-source, tests, policies, locks and historical evidence are unchanged.
+for external sources. This contributor-readiness update does not change
+package/schema versions, runtime behavior, tests, policies, locks or historical
+evidence.
 
 The baseline incorporates the recorded Ubuntu CPU checks and its 17.39%
 allocated v6 saving alongside Windows' 24.601%; neither meets 30%. Full retesting
@@ -31,7 +43,10 @@ There are zero customer interviews; legal/name/license clearance remains open.
 These are prepared and tested local deliverables, not completed native or market
 validation. See [the current review record](docs/results/2026-12-08-t10-t12-review.txt).
 
-**Start here.** StateABI is a proposed AI infrastructure assurance tool that tests whether previously saved calculations remain suitable for reuse. This folder includes the research plan, requirements, implementation blueprint, tool-independent development instructions and an experimental Python starter. It is not a finished product.
+**Start here.** StateABI tests whether previously saved calculations remain
+suitable for reuse. This project includes the research plan, requirements,
+implementation blueprint, tool-independent development instructions and an
+experimental Python implementation. It is not a finished product.
 
 The local refinement workflows are documented in [WORKFLOWS.md](docs/WORKFLOWS.md):
 frozen/offline run inputs, GPT-2 calibration and directional transition studies,
@@ -195,15 +210,27 @@ directory and uses explicit provisional GPT-2 thresholds fixed before measuremen
 This is shared-implementation validation; real-model calibration and independent
 engines remain future work. T08's tiny-model calibration is unchanged.
 
-## 5. Start development
+## 5. Collaborate and develop
 
-Copy the contents of `START-PROMPT.md` into your preferred coding assistant. It tells the coding assistant to preserve the validated implementation and continue the next authorized milestone. Consult `docs/IMPLEMENTATION-STATUS.md` for actual checks and remaining work. Keep your repository private until name, license, and IP decisions are made. No GitHub repository has been created by this package.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing or making changes. It
+explains the validated setup, checks, evidence expectations and current limits on
+external contributions. Consult [docs/IMPLEMENTATION-STATUS.md](docs/IMPLEMENTATION-STATUS.md)
+for actual status and remaining work. `START-PROMPT.md` provides tool-independent
+development context for a human or coding assistant.
+
+The GitHub repository is public, but this local codebase has not been published
+there. No project license has been selected and name/IP clearance is incomplete.
+Public visibility is not an open-source license: do not redistribute this
+codebase or submit external contributions until the owner publishes explicit
+release and contribution terms.
 
 ## Folder map
 
 ```text
 StateABI-Project/
   README.md                  Start here
+  CONTRIBUTING.md            Collaboration workflow and contribution boundaries
+  SECURITY.md                Private vulnerability-reporting guidance
   START-PROMPT.md        First development assignment
   AGENTS.md                  Tool-independent project guardrails
   docs/                      Plain-English explanation, 3 specifications,
@@ -212,13 +239,21 @@ StateABI-Project/
   src/stateabi/              Experimental starter Python package
   tests/                     Automated starter tests
   configs/                   Reserved for policies/configuration
-  .github/workflows/ci.yml    Locked Windows CPU test workflow (not hosted-run verified)
+  .github/                    Locked Windows CI workflow and pull request template
   pyproject.toml             Python package configuration
 ```
 
 ## Important limits
 
-No production use, no bundled model weights, no cross-engine validation, no formal certification, no proven patentability or confirmed customers. Prior-art links were rechecked at the page/abstract level, not a full patent or literature review. See docs/AUDIT.md. Hash-pinned Windows CPython 3.12 AMD64 and Ubuntu x86_64 CPython 3.12 locks are accepted; macOS remains outstanding. The supplied source is experimental; no final license has been selected. The full proposed CLI is not implemented; the reference `verify` and historical `report` commands now work, alongside `demo`, `schema`, `artifact-inspect`, `fingerprint`, `artifact-verify` and `--version` work today.
+No production use, no bundled model weights, no cross-engine validation, no
+formal certification, no proven patentability or confirmed customers. Prior-art
+links were rechecked at the page/abstract level, not a full patent or literature
+review. See [docs/AUDIT.md](docs/AUDIT.md). Hash-pinned Windows CPython 3.12
+AMD64 and Ubuntu x86_64 CPython 3.12 locks are accepted; macOS remains
+outstanding. The supplied source is experimental; no final license has been
+selected. The full proposed CLI is not implemented; `verify`, historical
+`report`, `demo`, `schema`, `artifact-inspect`, `fingerprint` and
+`artifact-verify` work today.
 
 ## One-command local verification
 
