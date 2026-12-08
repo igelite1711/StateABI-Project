@@ -1,0 +1,96 @@
+StateABI T01 native Windows dependency lock — actual run record, 2026-12-07
+
+NOTE: This T01 lock was superseded when pydantic was added for T02. The current
+accepted lock and clean-install evidence are in
+results/2026-12-07-t02-t03-windows.txt. This file remains the historical T01
+record, including its original lock SHA-256.
+
+Host
+  Windows-11-10.0.26300-SP0, AMD64, 11th Gen Intel Core i5-1145G7.
+  Documented py -3.11 was unavailable (py -3.11 --version: exit 103).
+  Python 3.12.10 (tags/v3.12.10:0cc8128) was used as the documented supported
+  fallback; pyproject.toml allows >=3.11,<3.14.
+
+Baseline before source changes (fresh .venv)
+  python -m pytest -q
+    Result: 70 passed, 6 errors, exit 1. Errors were host temporary-directory
+    PermissionError [WinError 5] under
+    C:\Users\Edunite2serve\AppData\Local\Temp\pytest-of-Edunite2serve, not test
+    failures. Pytest also warned that .pytest_cache is not writable.
+  TEMP/TMP=D:\DEV\StateABI-Project\.tmp python -m pytest -q
+    Result: 76 passed, 1 warning, exit 0 (same cache warning).
+  python -m stateabi demo
+    Result: exit 0; all four expected outcomes met; valid qualified, wrong prefix
+    E_PREFIX, stale digest E_INTEGRITY, coherent modified cache E_NUMERIC.
+
+Toolchain used
+  pip 26.3, torch 2.9.1+cpu, numpy 2.3.5, pytest 9.2.0, packaging 26.4,
+  setuptools 84.2.1, wheel 0.48.0, CUDA available: False.
+
+Native resolution report
+  python -m pip install --dry-run --ignore-installed --only-binary=:all:
+    --index-url https://pypi.org/simple
+    --report .dependency-work/direct-torch-test.json
+    https://download-r2.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-win_amd64.whl
+    numpy==2.3.5 pytest==9.2.0 packaging==26.4 setuptools==84.2.1 pip==26.3 wheel
+    Result: exit 0. Report size 206,531 bytes.
+    Report SHA-256: F0919C128B41451CECDC83236C97E35B836685C51452937AF9FDB86726DD5A35.
+  Direct torch wheel URL was used so non-torch packages resolved from PyPI with
+  SHA-256 metadata. Resolving torch through the extra index selected Jinja2 and
+  colorama from download.pytorch.org without archive hashes; the converter
+  correctly refused that report. Official PyTorch CDN host
+  download-r2.pytorch.org was added to the converter allowlist with tests.
+
+Lock generation
+  python scripts/lock_dependencies.py .dependency-work/direct-torch-test.json
+    --out .dependency-work/windows-cp312-amd64.candidate.txt
+    Result: exit 0.
+  Accepted file: locks/windows-cp312-amd64.txt
+  SHA-256: 8D9B8F1EE537B273C959B6EB06355BF7C679B698CF7326BE4FC9A0378C84AAF1.
+  Lock tests: 40 passed, exit 0.
+
+Hash-checked wheelhouse and clean installation
+  python -m pip download --index-url https://pypi.org/simple
+    --extra-index-url https://download.pytorch.org/whl/cpu
+    --dest .dependency-work/wheels -r locks/windows-cp312-amd64.txt
+    Result: exit 0; 19 wheels downloaded. --require-hashes and
+    --only-binary=:all: are in the lock; pip rejects mismatches.
+  python -m venv .venv-lock-check
+    Result: exit 0.
+  .venv-lock-check\Scripts\python.exe -m pip install --no-index
+    --find-links .dependency-work/wheels -r locks/windows-cp312-amd64.txt
+    Result: exit 0.
+  .venv-lock-check\Scripts\python.exe -m pip install --no-index --no-deps
+    --no-build-isolation -e .
+    Result: exit 0.
+  .venv-lock-check\Scripts\python.exe -m pip check
+    Result: "No broken requirements found." exit 0.
+  TEMP/TMP=.tmp .venv-lock-check\Scripts\python.exe -m pytest -q
+    Result: 79 passed, 1 warning, exit 0.
+  .venv-lock-check\Scripts\python.exe -m stateabi demo
+    Result: exit 0; expected outcomes met (see demo-lock-check.json under
+    .dependency-work during validation).
+  TEMP/TMP=.tmp .venv-lock-check\Scripts\python.exe scripts/check.py
+    Result: exit 0; full tests and demo both succeeded.
+
+Host-specific remediation (not project dependencies)
+  - System32 MSVCP140.dll is 14.0.23026.0 (old VC++ runtime). Torch 2.15.0 and
+    2.10.0/2.9.1 crashed during c10.dll initialization (WinError 1114). The
+    msvc-runtime 14.44.35112 wheel was installed into the disposable .venv and
+    its Scripts DLLs are preloaded by a venv-local sitecustomize.py. The same
+    runtime DLLs and sitecustomize were copied into .venv-lock-check for smoke
+    tests. These files are outside the project and are not in the lock. A host
+    with a current Microsoft VC++ 2015-2022 redistributable should not need this.
+  - The user's default pytest temp root is not readable (PermissionError). Runs
+    used TEMP/TMP=D:\DEV\StateABI-Project\.tmp. This is a host permission issue.
+  - .pytest_cache in the workspace is not writable by this account; the warning
+    does not affect test results.
+
+Scope limits
+  - This validates the native Windows CPython 3.12 AMD64 lock only. No Linux or
+    macOS lock was resolved or validated; WSL is not installed.
+  - Network access was available for resolution/download. The no-index install
+    covers package acquisition, but OS-level network isolation was not enforced
+    for the test/demo process.
+  - Hosted CI was not executed. No production, security, performance, patent or
+    compatibility claim is supported by this record.

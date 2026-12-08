@@ -1,0 +1,142 @@
+{
+  "scope": "pinned GPT-2, shared Transformers implementation, Windows CPU FP32",
+  "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+  "threshold_status": "provisional fixed before measurement; not calibrated",
+  "expected_outcomes_met": true,
+  "valid_report": {
+    "schema_version": "0.1",
+    "scope": {
+      "source_fingerprint_id": "sha256:7dee764026810ceb3a20de84994e98b3b91b5891c4a79e28378e05ceb48620c2",
+      "destination_fingerprint_id": "sha256:7dee764026810ceb3a20de84994e98b3b91b5891c4a79e28378e05ceb48620c2",
+      "policy_id": "sha256:c5711712de6f466f53a8d1bd1177b90f0b42a292b2736fe1e88293f30643dfe8",
+      "transform_id": "identity.v1",
+      "workload_digest": "sha256:bec724649b6edcbc34b5bac3f8dddcc3a2c18225bb4133ce00fd50fa75d995d1",
+      "harness_digest": "sha256:85ea04b7231f2475a729917261c45bf7fe557689ffce8cbd479a365becb2e69e"
+    },
+    "fresh_observation_ids": [
+      "sha256:4ef369075045c51fe65bd0a83b2a75de53857067a1d385540bf0df200712b2f8",
+      "sha256:8b9282d2cd39395815eff6ec8a7119965b2df6030a005589a2ec28b46a2bc043",
+      "sha256:f6b2a4b6d05ef78a6d3c61154bcf5194b5095fb89f6303f00dc50d29f1f153e9"
+    ],
+    "inherited_observation_ids": [],
+    "required_test_ids": [
+      "gpt2.boundary",
+      "gpt2.multi",
+      "gpt2.single"
+    ],
+    "completed_test_ids": [
+      "gpt2.boundary",
+      "gpt2.multi",
+      "gpt2.single"
+    ],
+    "verdict": "qualified",
+    "reason_codes": [],
+    "limitations": [
+      "pinned GPT-2 Windows CPU FP32; shared Transformers implementation, not cross-engine validation",
+      "trusted local host and storage; hashes are not authentication",
+      "provisional thresholds; no calibrated production policy",
+      "fresh observations only; no inherited evidence",
+      "peak_memory_bytes measures traced Python allocations, excluding native tensor memory"
+    ],
+    "created_at_utc": "2026-12-07T10:43:23Z",
+    "report_id": "sha256:c7d9ce1a1dd8101584cc636c2dcc9fca59439787eefa39e6cea97b98fa238b51"
+  },
+  "checks": [
+    {
+      "identity_checked": true,
+      "identity_stable": true,
+      "import_proven": true,
+      "clean_controls_valid": true,
+      "expected_steps": 1,
+      "compared_steps": 1,
+      "cached_steps": 1,
+      "clean_runs": 3,
+      "candidate_full_calls": 0,
+      "candidate_step_calls": 1,
+      "first_failing_step": null
+    },
+    {
+      "identity_checked": true,
+      "identity_stable": true,
+      "import_proven": true,
+      "clean_controls_valid": true,
+      "expected_steps": 8,
+      "compared_steps": 8,
+      "cached_steps": 8,
+      "clean_runs": 24,
+      "candidate_full_calls": 0,
+      "candidate_step_calls": 8,
+      "first_failing_step": null
+    },
+    {
+      "identity_checked": true,
+      "identity_stable": true,
+      "import_proven": true,
+      "clean_controls_valid": true,
+      "expected_steps": 1,
+      "compared_steps": 1,
+      "cached_steps": 1,
+      "clean_runs": 3,
+      "candidate_full_calls": 0,
+      "candidate_step_calls": 1,
+      "first_failing_step": null
+    }
+  ],
+  "metrics": [
+    {
+      "max_raw_error": "0.00011444091796875",
+      "max_centered_error": "0.0000883325156593173232977278530597686767578125",
+      "kl": "0.00000000022305295765856510730915616969038950401227339170873165130615234375",
+      "top1_equal": true
+    },
+    {
+      "max_raw_error": "0.00011444091796875",
+      "max_centered_error": "0.00011200653131027138442732393741607666015625",
+      "kl": "0.000000000225413318366127473835387219625037147352486499585211277008056640625",
+      "top1_equal": true
+    },
+    {
+      "max_raw_error": "0.000030517578125",
+      "max_centered_error": "0.0000290557468503038762719370424747467041015625",
+      "kl": "0.0000000000135344922267999854940435933148279445958905853331089019775390625",
+      "top1_equal": true
+    }
+  ],
+  "corruption_report": {
+    "schema_version": "0.1",
+    "scope": {
+      "source_fingerprint_id": "sha256:7dee764026810ceb3a20de84994e98b3b91b5891c4a79e28378e05ceb48620c2",
+      "destination_fingerprint_id": "sha256:7dee764026810ceb3a20de84994e98b3b91b5891c4a79e28378e05ceb48620c2",
+      "policy_id": "sha256:501c7a6891d4422f5fc1af3ec9541d043f0faacb7f8bd8e325003eb41158f66a",
+      "transform_id": "identity.v1",
+      "workload_digest": "sha256:1fa9de11343003839e8ca95c8ca6f346cdadef780e732b2983129cf3dd1054ba",
+      "harness_digest": "sha256:85ea04b7231f2475a729917261c45bf7fe557689ffce8cbd479a365becb2e69e"
+    },
+    "fresh_observation_ids": [
+      "sha256:cac4229c0816f323646c4ed7176441a6d88ebb447b10cc4e32f5916ba99d0920"
+    ],
+    "inherited_observation_ids": [],
+    "required_test_ids": [
+      "gpt2.single"
+    ],
+    "completed_test_ids": [
+      "gpt2.single"
+    ],
+    "verdict": "rejected",
+    "reason_codes": [
+      "E_NUMERIC"
+    ],
+    "limitations": [
+      "pinned GPT-2 Windows CPU FP32; shared Transformers implementation, not cross-engine validation",
+      "trusted local host and storage; hashes are not authentication",
+      "provisional thresholds; no calibrated production policy",
+      "fresh observations only; no inherited evidence",
+      "peak_memory_bytes measures traced Python allocations, excluding native tensor memory"
+    ],
+    "created_at_utc": "2026-12-07T10:46:54Z",
+    "report_id": "sha256:701186fb03587e667b779705c70dc70530086867274d851e9243da130611dff4"
+  },
+  "wrong_prefix_reason": "E_PREFIX",
+  "cli_report_id": "sha256:c119577243c7c38b17af8555588608ec4d6189bfa09601edb6387e99346789c0",
+  "elapsed_seconds": 511.1912871000095
+}

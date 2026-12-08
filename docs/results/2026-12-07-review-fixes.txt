@@ -1,0 +1,218 @@
+StateABI review fixes — actual local validation, 2026-12-07
+
+Scope: maintenance in D:\DEV\StateABI-Project. Existing Windows CPython 3.12.10
+AMD64 venv .venv-lock-check-t04; no dependency installs, model downloads or uploads.
+All original changed files were backed up under this chat's work/stateabi-before.
+
+Access and environment
+  Normal restricted launch failed before tests: No Python at the configured
+  Python312 base executable. Elevated local execution succeeded.
+  TEMP and TMP:
+    C:\Users\Edunite2serve\Documents\Codex\2026-12-07\referenced-chatgpt-conversation-this-is-an\work\stateabi-review-temp
+  PYTHONDONTWRITEBYTECODE=1
+  Final run PYTEST_ADDOPTS=-p no:cacheprovider; PYTHONPATH unset.
+  The pre-existing venv-local MSVC runtime preload was retained unchanged.
+
+Baseline commands in the original project (before changes)
+  .venv-lock-check-t04\Scripts\python.exe -m pytest -q -p no:cacheprovider
+    152 passed, 1 skipped in 12.01s; exit 0.
+  .venv-lock-check-t04\Scripts\python.exe -m stateabi demo
+    expected_outcomes_met=true; exit 0.
+
+Staged regression
+  Same interpreter with PYTHONPATH pointing to work/stateabi-stage/src:
+    -m pytest tests/test_schemas.py tests/test_artifacts.py -q -p no:cacheprovider
+  Initial attempt: collection failed on a field_serializer signature; fixed.
+  Corrected attempt: 43 passed, 1 skipped in 4.96s; exit 0.
+  Separate baseline-versus-stage comparison: every JSON Schema and the canonical
+  evidence fixture bytes match exactly; exit 0. This also preserves fixture IDs.
+
+New regression coverage
+  Evidence dependency-map mutation, input aliasing and serialized-output aliasing;
+  payload replacement after hashing must return only verified original tensors;
+  a subsequent read rejects the replaced payload against the stale manifest;
+  invalid digest must never reach the tensor parser; opened file identity must
+  match inspection; growth after fstat must still respect the read limit.
+
+Final commands in D:\DEV\StateABI-Project
+  .venv-lock-check-t04\Scripts\python.exe -m pip check
+  .venv-lock-check-t04\Scripts\python.exe scripts/check.py
+  .venv-lock-check-t04\Scripts\python.exe -m stateabi schema --out
+    C:\Users\Edunite2serve\Documents\Codex\2026-12-07\referenced-chatgpt-conversation-this-is-an\work\stateabi-review-schemas
+  All exited 0. check.py ran the complete test suite and the four-case demo.
+  One skip: directory-symlink creation unavailable; not a relaxed validation rule.
+
+Limits: no new clean install, hosted CI, Linux/macOS validation, network-disabled
+runtime or production qualification. Trusted parent paths and manifest origin
+remain required. Bounded byte snapshots add memory overhead; no process RSS cap
+was measured or enforced. Full identity and policy workflows remain T05–T07.
+
+Source inventory validation
+  scripts/checksums.py against the stale inventory: rejected, exit 1 (expected).
+  scripts/checksums.py --write: regenerated 51 source entries, exit 0.
+  scripts/checksums.py: verified 51 entries, exit 0.
+  Inventory was regenerated again after recording this result so the record
+  itself is covered. Original archive checksums remain preserved separately.
+
+Captured final command output
+3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+Windows-11-10.0.26300-SP0
+D:\DEV\StateABI-Project\src\stateabi\__init__.py
+{'torch': '2.9.1+cpu', 'numpy': '2.3.5', 'pydantic': '2.14.4', 'safetensors': '0.8.0', 'pytest': '9.2.0', 'packaging': '26.4'}
+No broken requirements found.
+...................s.................................................... [ 45%]
+........................................................................ [ 91%]
+..............                                                           [100%]
+157 passed, 1 skipped in 14.32s
+{
+  "status": "experimental_demo_only",
+  "model": "tiny_untrained_cpu_fp32",
+  "valid_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 4.76837158203125e-07,
+      "max_centered_error": 4.6126660890877247e-07,
+      "kl": 1.0137098191770395e-14,
+      "top1_equal": true
+    },
+    "verdict": "qualified",
+    "reason": "OK"
+  },
+  "wrong_prefix": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_PREFIX"
+  },
+  "stale_digest": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_INTEGRITY"
+  },
+  "deliberately_modified_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 1.120347648859024,
+      "max_centered_error": 1.1126151510397904,
+      "kl": 0.07737279682874497,
+      "top1_equal": false
+    },
+    "verdict": "rejected",
+    "reason": "E_NUMERIC"
+  },
+  "expected_outcomes_met": true,
+  "limitations": [
+    "trusted in-memory inputs only",
+    "shared model implementation",
+    "no production qualification",
+    "no DBSQ or cross-engine comparison"
+  ]
+}
+CHECK_EXIT=0
+{
+  "schema_version": "0.1",
+  "exported": [
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\stateabi-review-schemas\\aggregate-report.schema.json",
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\stateabi-review-schemas\\environment-fingerprint.schema.json",
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\stateabi-review-schemas\\evidence.schema.json",
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\stateabi-review-schemas\\policy.schema.json",
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\stateabi-review-schemas\\state-manifest.schema.json"
+  ]
+}
+SCHEMA_EXIT=0
+
+
+Final combined run after preserving concurrent runner maintenance
+  Copy guard detected concurrent edits and stopped before overwriting files.
+  Preserved scripts/check.py, its four tests, README/ignore additions and original
+  runner-fix result record; merged status and decisions rather than discarding work.
+  .venv-lock-check-t04\Scripts\python.exe scripts/check.py
+    cwd D:\DEV\StateABI-Project; PYTHONDONTWRITEBYTECODE=1;
+    PYTHONPATH and PYTEST_ADDOPTS unset. No manual TEMP/TMP overrides.
+    Runner creates project-local scratch/temp/cache; 161 passed, 1 skipped;
+    demo expected_outcomes_met=true; exit 0. This supersedes the runner-fix
+    session's inability to execute the full native suite.
+  Inventory grows from 51 to 53 entries to include the concurrent runner test
+  and result record. It is regenerated after these documentation edits.
+
+Captured combined command output
+Check scratch directory: D:\DEV\StateABI-Project\.check-runs\run-v5gg94o1
+...................s.................................................... [ 44%]
+........................................................................ [ 88%]
+..................                                                       [100%]
+161 passed, 1 skipped in 16.01s
+{
+  "status": "experimental_demo_only",
+  "model": "tiny_untrained_cpu_fp32",
+  "valid_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 4.76837158203125e-07,
+      "max_centered_error": 4.6126660890877247e-07,
+      "kl": 1.0137098191770395e-14,
+      "top1_equal": true
+    },
+    "verdict": "qualified",
+    "reason": "OK"
+  },
+  "wrong_prefix": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_PREFIX"
+  },
+  "stale_digest": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_INTEGRITY"
+  },
+  "deliberately_modified_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 1.120347648859024,
+      "max_centered_error": 1.1126151510397904,
+      "kl": 0.07737279682874497,
+      "top1_equal": false
+    },
+    "verdict": "rejected",
+    "reason": "E_NUMERIC"
+  },
+  "expected_outcomes_met": true,
+  "limitations": [
+    "trusted in-memory inputs only",
+    "shared model implementation",
+    "no production qualification",
+    "no DBSQ or cross-engine comparison"
+  ]
+}
+COMBINED_CHECK_EXIT=0

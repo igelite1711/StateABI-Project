@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Preserve checksum bytes on Windows checkouts as well as Unix checkouts.
+* -text

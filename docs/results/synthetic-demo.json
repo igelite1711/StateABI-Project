@@ -1,0 +1,59 @@
+{
+  "status": "experimental_demo_only",
+  "model": "tiny_untrained_cpu_fp32",
+  "valid_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 4.76837158203125e-07,
+      "max_centered_error": 4.7663343138992786e-07,
+      "kl": 6.824824168806394e-15,
+      "top1_equal": true
+    },
+    "verdict": "qualified",
+    "reason": "OK"
+  },
+  "wrong_prefix": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_PREFIX"
+  },
+  "stale_digest": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_INTEGRITY"
+  },
+  "deliberately_modified_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 1.1203476786613464,
+      "max_centered_error": 1.1126151682983618,
+      "kl": 0.07737279717877112,
+      "top1_equal": false
+    },
+    "verdict": "rejected",
+    "reason": "E_NUMERIC"
+  },
+  "expected_outcomes_met": true,
+  "limitations": [
+    "trusted in-memory inputs only",
+    "shared model implementation",
+    "no production qualification",
+    "no DBSQ or cross-engine comparison"
+  ]
+}

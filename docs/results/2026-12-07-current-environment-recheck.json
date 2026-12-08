@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07",
+  "inspection_python": "3.13.18 (main, Oct 26 2026, 14:10:48) [MSC v.1944 64 bit (AMD64)]",
+  "target_environment": ".venv-lock-check-t04 (CPython 3.12.10)",
+  "lock_sha256": "546baf54328020a5f85311644808d75d275bc91f0e2deb21867669ee49bdac82",
+  "wheel_hashes_verified": 24,
+  "installed_metadata_versions_matched": 24,
+  "packages": {
+    "annotated-types": "0.8.0",
+    "colorama": "0.4.6",
+    "filelock": "4.3.3",
+    "fsspec": "2026.9.0",
+    "iniconfig": "2.3.1",
+    "jinja2": "3.1.6",
+    "markupsafe": "3.0.4",
+    "mpmath": "1.3.0",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "packaging": "26.4",
+    "pip": "26.3",
+    "pluggy": "1.7.0",
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "pygments": "2.21.0",
+    "pytest": "9.2.0",
+    "safetensors": "0.8.0",
+    "setuptools": "84.2.1",
+    "sympy": "1.14.0",
+    "torch": "2.9.1+cpu",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.5",
+    "wheel": "0.48.0"
+  },
+  "runtime_attempts_observed_this_turn": [
+    {
+      "command": ".\\.venv-lock-check-t04\\Scripts\\python.exe -m pytest -q -p no:cacheprovider",
+      "exit_code": 103
+    },
+    {
+      "command": ".\\.venv-lock-check-t04\\Scripts\\python.exe -m stateabi demo",
+      "exit_code": 103
+    }
+  ],
+  "runtime_error": "No Python at base interpreter path; Get-Item reports Access is denied for C:/Users/Edunite2serve/AppData/Local/Programs/Python/Python312/python.exe",
+  "limitations": [
+    "Metadata and wheel hash checks do not execute installed dependencies.",
+    "Recorded 152 passed/1 skipped and successful demo are previous-run evidence, not fresh results from this turn.",
+    "No source, dependencies, lock or prior evidence modified."
+  ]
+}

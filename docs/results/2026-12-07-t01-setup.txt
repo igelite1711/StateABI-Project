@@ -1,0 +1,60 @@
+StateABI T01 setup attempts, 2026-12-07
+Working directory: D:\DEV\StateABI-Project
+Shell: Windows PowerShell
+These are setup diagnostics, not a successful install or completed milestone.
+
+1. git status --short
+   Diagnostic: fatal: not a git repository (or any of the parent directories): .git
+   Invoked in a multi-command shell; an individual Git exit code was not captured.
+
+2. .\.venv\Scripts\python.exe -m pytest -q
+   Tool-reported shell exit: 1. CommandNotFoundException; .venv did not exist.
+
+3. python -m stateabi demo
+   Tool-reported shell exit: 1. CommandNotFoundException; python absent from PATH.
+   where.exe python / where.exe py also found no matching executable.
+
+4. & 'C:/Users/Edunite2serve/AppData/Local/antigravity/python/5a1c45aafcb841ee/python.exe' -m venv .venv
+   Tool-reported shell exit: 1.
+   Error: .venv/Scripts/python.exe -m ensurepip --upgrade --default-pip returned non-zero exit status 1.
+   Leaves a partial project-local .venv; no dependency installation succeeded.
+
+5. .\.venv\Scripts\python.exe -m ensurepip --upgrade --default-pip
+   Tool-reported shell exit: 1. No module named ensurepip.
+
+6. Invoke-WebRequest -Uri 'https://pypi.org/pypi/pip/25.1.1/json' -OutFile "$env:TEMP/stateabi-pip-metadata.json" -UseBasicParsing
+   Tool-reported shell exit: 1. Unable to connect to the remote server.
+   No dependencies downloaded, no project data sent.
+
+7. .\.venv\Scripts\python.exe -m pytest -q
+   Tool-reported shell exit: 1. No module named pytest.
+   .\.venv\Scripts\python.exe -m stateabi demo
+   Tool-reported shell exit: 1. No module named stateabi (package not installed).
+
+8. Interpreter inspection, using .venv/Scripts/python.exe:
+   3.13.18 (main, Oct 26 2026, 14:10:48) [MSC v.1944 64 bit (AMD64)]
+   Windows-11-10.0.26300-SP0 / AMD64
+   importlib.util.find_spec('torch'): None
+   importlib.util.find_spec('numpy'): None
+   Inspection shell exit: 0.
+
+9. Local pip-cache inspection found 33 cached wheels, none for torch or numpy.
+   Inspection used Python zipfile metadata only; no packages installed. Exit 0.
+   A separate D:/DEV/credit-assurance/.venv interpreter could not start its base Python.
+   Its installed pure-Python test packages were readable; that environment was not modified.
+
+10. Diagnostic source-tree baseline and subset:
+    PYTHONPATH=D:/DEV/StateABI-Project/src;D:/DEV/credit-assurance/.venv/Lib/site-packages
+    Commands, stdout, stderr, versions and actual subprocess exit codes are saved in
+    2026-12-07-t01-environment.json. A Python subprocess driver captured returncode
+    directly because the PowerShell tool reported shell exit 1 for pytest exit 2.
+    - python -m pytest -q: exit 2, two collection errors (missing torch).
+    - python -m stateabi demo: exit 1, missing torch.
+    - python -m pytest -q tests/test_canonical.py tests/test_cli.py::test_cli_invalid_command:
+      exit 0, 12 passed in 0.21s.
+    pytest 9.2.0; pluggy 1.7.0; iniconfig 2.3.1; packaging 26.3;
+    Pygments 2.21.0; colorama 0.4.6.
+    pip 25.0.1 metadata was present in the borrowed environment, not installed in .venv.
+
+No Windows lock, clean installation, complete baseline, Linux/macOS rerun,
+or T02/T03 implementation can be claimed from these results.

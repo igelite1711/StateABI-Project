@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-07",
+  "python": "3.13.18 (main, Oct 26 2026, 14:10:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "executable": "D:\\DEV\\StateABI-Project\\.venv\\Scripts\\python.exe",
+  "environment_override": {
+    "PYTHONPATH": "D:\\DEV\\StateABI-Project\\src;D:\\DEV\\credit-assurance\\.venv\\Lib\\site-packages"
+  },
+  "borrowed_test_packages": {
+    "colorama": "0.4.6",
+    "iniconfig": "2.3.1",
+    "packaging": "26.3",
+    "pip": "25.0.1",
+    "pluggy": "1.7.0",
+    "Pygments": "2.21.0",
+    "pytest": "9.2.0"
+  },
+  "limitations": [
+    "Diagnostic source-tree run only; not an installed or locked environment.",
+    "Python venv creation failed because ensurepip is absent.",
+    "PyTorch and NumPy are unavailable.",
+    "Subset results do not establish the full baseline or T01 completion."
+  ],
+  "runs": [
+    {
+      "command": [
+        "D:\\DEV\\StateABI-Project\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 2,
+      "stdout": "\n=================================== ERRORS ====================================\n__________________ ERROR collecting tests/test_assurance.py ___________________\nImportError while importing test module 'D:\\DEV\\StateABI-Project\\tests\\test_assurance.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\Edunite2serve\\AppData\\Local\\antigravity\\python\\5a1c45aafcb841ee\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_assurance.py:3: in <module>\n    import torch\nE   ModuleNotFoundError: No module named 'torch'\n__________________ ERROR collecting tests/test_reference.py ___________________\nImportError while importing test module 'D:\\DEV\\StateABI-Project\\tests\\test_reference.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\nC:\\Users\\Edunite2serve\\AppData\\Local\\antigravity\\python\\5a1c45aafcb841ee\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_reference.py:2: in <module>\n    import torch\nE   ModuleNotFoundError: No module named 'torch'\n=========================== short test summary info ===========================\nERROR tests/test_assurance.py\nERROR tests/test_reference.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!\n2 errors in 0.23s\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\DEV\\StateABI-Project\\.venv\\Scripts\\python.exe",
+        "-m",
+        "stateabi",
+        "demo"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"D:\\DEV\\StateABI-Project\\src\\stateabi\\__main__.py\", line 2, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"D:\\DEV\\StateABI-Project\\src\\stateabi\\cli.py\", line 13, in main\n    from .demo import run_demo\n  File \"D:\\DEV\\StateABI-Project\\src\\stateabi\\demo.py\", line 3, in <module>\n    import torch\nModuleNotFoundError: No module named 'torch'\n"
+    },
+    {
+      "command": [
+        "D:\\DEV\\StateABI-Project\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_canonical.py",
+        "tests/test_cli.py::test_cli_invalid_command"
+      ],
+      "exit_code": 0,
+      "stdout": "............                                                             [100%]\n12 passed in 0.21s\n",
+      "stderr": ""
+    }
+  ]
+}

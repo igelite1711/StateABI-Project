@@ -1,0 +1,39 @@
+Verification runner temp/cache fix, 2026-12-07
+
+Owner-supplied evidence (not independently executed in this session):
+  124 passed, 2 warnings, 29 errors in 9.05s.
+  All displayed errors occur during tmp_path fixture setup:
+  PermissionError [WinError 5] on
+  C:/Users/Edunite2serve/AppData/Local/Temp/pytest-of-Edunite2serve.
+  Warnings report inaccessible .pytest_cache/v/cache.
+  Process exit code was not included in the supplied output.
+
+Changes:
+  scripts/check.py: fresh .check-runs/run-* scratch per run, child TEMP/TMP/TMPDIR,
+  pytest --basetemp and cache_dir, preserve failure exits and stop on failure.
+  No test suppression, threshold changes, permission changes or old-temp deletion.
+  Scratch is retained for diagnosis and ignored via .gitignore.
+  tests/test_check_runner.py: four explicit runner subprocess regression tests.
+
+Executed command:
+  & 'C:/Users/Edunite2serve/AppData/Local/antigravity/python/5a1c45aafcb841ee/python.exe' -m unittest discover -s tests -p test_check_runner.py -v
+  exit $LASTEXITCODE
+Interpreter: Python 3.13.18, Windows AMD64; standard library only.
+Actual result:
+  test_demo_failure_is_not_reported_as_success ... ok
+  test_local_temp_and_cache_ignore_unusable_old_locations ... ok
+  test_pytest_failure_stops_demo_and_preserves_exit ... ok
+  test_repeated_runs_do_not_reuse_or_remove_scratch ... ok
+  Ran 4 tests in 1.215s
+  OK
+Exit: 0.
+
+Attempted full verification:
+  .\.venv-lock-check-t04\Scripts\python.exe scripts\check.py
+  exit $LASTEXITCODE
+Result: No Python at the configured Python312 base-interpreter path.
+Exit: 103; runner, full tests and demo did not execute in this attempt.
+
+The standalone tests use explicit child test doubles, not real model results.
+A full native suite/demo rerun is still required with the owner's accessible
+Python 3.12 environment. Existing historical results are not overwritten.

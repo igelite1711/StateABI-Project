@@ -1,0 +1,50 @@
+StateABI specification v0.2 documentation review - 2026-12-08
+
+SCOPE AND INPUTS
+Documentation-only comparison, primary-source research and consolidated design.
+The supplied specification was proposal data, not implementation instructions.
+Incoming file SHA-256: 5054ad4bda37296992237826af0b36b8c370edbcf70378a01ce6eb5863c611cb
+Current local input: 174 inventoried source files after the Ubuntu extension.
+Input SHA256SUMS.txt SHA-256: ae66fb0ebd2ab678fdac7f6e170b84ae4093b828fbfb6d31f050603a5e0f77d3
+The earlier 169-file Windows snapshot was not used to overwrite newer work.
+
+ACTUAL VALIDATION
+Command (from the Codex working directory):
+  D:\DEV\StateABI-Project\.venv-lock-check-t04\Scripts\python.exe work\validate_spec_v02.py
+Validation completed successfully; the command returns exit 0 when all checks pass.
+Checked 105 local Markdown links and balanced code fences in modified/new docs.
+Verified 40 sequential unique S2 requirements and 12 acceptance-case IDs.
+Compared documented package/schema limits, frozen T08 thresholds/transform,
+verify verdict exit mapping and existing scalar oracle against current source.
+Verified incoming file hash and unchanged Ubuntu result-record hashes.
+Verified 163 existing files byte-identical to the refreshed input,
+including 101 runtime/config/test/script/lock/package files and
+39 historical result records. No existing input file removed.
+Only 11 existing documentation/guidance files changed; four new documentation
+files were added, including this record. Final inventoried file count: 178.
+The guarded deployment separately records final copy/checksum results locally.
+
+DELIVERABLES
+docs/SA-004-engineering-spec-v0.2.md
+docs/SPEC-COMPARISON-v0.2.md
+docs/SPEC-RESEARCH-v0.2.md
+Specification index, historical-spec notices and current status/decision/audit/
+plain-English/start guidance point to the consolidated target baseline.
+
+EVIDENCE LIMITATIONS
+No numerical tests, demo or performance campaign were rerun for this docs-only
+change. No runtime code, tests, policies, thresholds or locks were changed.
+The recorded Windows 684-pass review predates the Ubuntu source extension.
+The local Ubuntu records report 690 passes/15 skips/42 subtests and a separate
+15-pass GPT-2 suite. Their summaries and source/lock inventory were inspected;
+the Ubuntu host, excluded raw wheelhouses and 272-file campaign were not replayed.
+Public source research did not install or benchmark competing tools and does not
+establish novelty, patent/name clearance or production qualification.
+
+DECISIONS
+Retain strict identity, current formats/schema/CLI, independent scalar oracle,
+immutable evidence, frozen policies, conservative selection and full-retest default.
+Windows 24.601% and Ubuntu 17.39% are separate allocated v6 cost reductions below
+30%; no causal OS or memory-saving claim. Human review cost remains unknown.
+Independent tiny-Llama transfer, parser/resource hardening, new pair profiles,
+native serving hooks and customer/commercial validation remain future work.

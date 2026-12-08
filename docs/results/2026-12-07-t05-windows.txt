@@ -1,0 +1,191 @@
+StateABI T05 producer identity — actual Windows validation, 2026-12-07
+
+Location: D:\DEV\StateABI-Project
+Interpreter: existing .venv-lock-check-t04\Scripts\python.exe
+CPython 3.12.10 AMD64; Windows 11 build 26300; PyTorch 2.9.1+cpu.
+No dependency installation, model download, publication or GPU work occurred.
+Accepted dependency lock unchanged:
+  546BAF54328020A5F85311644808D75D275BC91F0E2DEB21867669EE49BDAC82
+
+All execution used elevated local interpreter access and
+PYTHONDONTWRITEBYTECODE=1. Final original-folder runs unset PYTHONPATH and
+PYTEST_ADDOPTS; scripts/check.py supplied fresh project-local temp/cache paths.
+Pre-existing MSVC runtime preload was retained, not installed or changed.
+
+Baseline in the original folder
+  .venv-lock-check-t04\Scripts\python.exe scripts/check.py
+  161 passed, 1 skipped in 15.79s; all four demo outcomes matched; exit 0.
+
+Staged checks
+  Same interpreter, PYTHONPATH=work/t05-stage/src:
+  -m pytest tests/test_fingerprint.py tests/test_artifacts.py tests/test_cli.py
+      -q -p no:cacheprovider
+    Initial targeted result: 69 passed, 1 skipped in 26.26s; exit 0.
+  scripts/check.py after completing the acceptance cases:
+    209 passed, 1 skipped in 29.95s; demo passed; exit 0.
+  First real fingerprint CLI probe returned exit 3 after 136.28 seconds because
+  distinct loaded CRT images had the same basename. It correctly failed closed.
+  Inventory handling was corrected to bind all distinct hashes for each name.
+  A real native-image probe then recorded 20 names, with two vcruntime140.dll images.
+
+Final commands in the original folder
+  .venv-lock-check-t04\Scripts\python.exe -m pip check
+  .venv-lock-check-t04\Scripts\python.exe scripts/check.py
+  .venv-lock-check-t04\Scripts\python.exe -m stateabi schema --out
+    C:\Users\Edunite2serve\Documents\Codex\2026-12-07\referenced-chatgpt-conversation-this-is-an\work\t05-schemas
+  All exited 0. Suite: 209 passed, 1 skipped in 30.40s; unchanged four-case demo.
+  All five schema export hashes match the pre-T05 maintenance exports exactly.
+  The existing directory-symlink creation test is skipped on this host.
+
+Test scope
+  AT-01: actual weights/config mutation, seed-sensitive weights, changed runtime
+  bytes/identity, execution settings and repeated identity.
+  AT-02: independent token/prefix/position/mask binding failures.
+  AT-05: model/config/tokenizer mismatch and dtype/layout/autocast rejection;
+  incompatible candidate rejected before tensor import; unknown runtime/device/
+  adapter/dependencies require requalification, not acceptance.
+  Additional coverage: capture claim validation, changes during capture/measurement,
+  native lock version/set checks, absent measurement, sidecar binding/tamper,
+  legacy two-file inspection versus checked-import refusal, CLI error JSON.
+  tests/conftest.py provides an explicitly named runtime-digest substitute for
+  repeated unit corruption cases. Model/config/lock/device/execution checks stay
+  real. The native smoke below does NOT use that substitute. Do not confuse
+  synthetic runtime-unit evidence with actual native-runtime acceptance evidence.
+
+Real native smoke and CLI (no substituted measurements)
+  A first local Python API smoke performed three independent runtime file scans,
+  actual capture, exact tensor round-trip, clean-versus-resumed logits and a
+  wrong-prefix gate. It passed in 28.02 seconds (capture 18.50 seconds).
+  .venv-lock-check-t04\Scripts\python.exe -m stateabi fingerprint
+    Exit 0, actual EnvironmentFingerprint JSON. Default thread settings differ
+    from the one-thread smoke, so execution/fingerprint IDs differ as intended.
+  .venv-lock-check-t04\Scripts\python.exe scripts/check_identity.py
+      --lock locks/windows-cp312-amd64.txt
+    Exit 0; real measurements, exact tensors, clean/resumed logits, wrong prefix
+    E_PREFIX and changed model weights E_MODEL. 47.13 seconds on this invocation.
+    Times are single smoke observations, not benchmarks or latency guarantees.
+
+Remaining limits
+  Native Windows CPU FP32 TinyTransformer only. No external text tokenizer/model,
+  production or cross-engine qualification, hosted CI, Linux/macOS measurement,
+  OS-enforced offline runtime, authenticated producer or signed provenance.
+  Trusted and quiescent local files/process required. Disk-byte fingerprints do
+  not attest arbitrary in-memory patches, all stdlib/OS/firmware state or hostile
+  concurrent mutation. Hashing is uncached and can be costly on a cold filesystem.
+  T06 must connect identity and numerical harness; T07 policy/evidence work follows.
+  Existing assurance.capture/verify remains a synthetic in-memory demonstration.
+
+Captured full-suite/dependency/schema output
+No broken requirements found.
+Check scratch directory: D:\DEV\StateABI-Project\.check-runs\run-zqkla73i
+...................s.................................................... [ 34%]
+........................................................................ [ 68%]
+..................................................................       [100%]
+209 passed, 1 skipped in 30.40s
+{
+  "status": "experimental_demo_only",
+  "model": "tiny_untrained_cpu_fp32",
+  "valid_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 4.76837158203125e-07,
+      "max_centered_error": 4.6126660890877247e-07,
+      "kl": 1.0137098191770395e-14,
+      "top1_equal": true
+    },
+    "verdict": "qualified",
+    "reason": "OK"
+  },
+  "wrong_prefix": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_PREFIX"
+  },
+  "stale_digest": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_INTEGRITY"
+  },
+  "deliberately_modified_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 1.120347648859024,
+      "max_centered_error": 1.1126151510397904,
+      "kl": 0.07737279682874497,
+      "top1_equal": false
+    },
+    "verdict": "rejected",
+    "reason": "E_NUMERIC"
+  },
+  "expected_outcomes_met": true,
+  "limitations": [
+    "trusted in-memory inputs only",
+    "shared model implementation",
+    "no production qualification",
+    "no DBSQ or cross-engine comparison"
+  ]
+}
+CHECK_EXIT=0
+{
+  "schema_version": "0.1",
+  "exported": [
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\t05-schemas\\aggregate-report.schema.json",
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\t05-schemas\\environment-fingerprint.schema.json",
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\t05-schemas\\evidence.schema.json",
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\t05-schemas\\policy.schema.json",
+    "C:\\Users\\Edunite2serve\\Documents\\Codex\\2026-12-07\\referenced-chatgpt-conversation-this-is-an\\work\\t05-schemas\\state-manifest.schema.json"
+  ]
+}
+SCHEMA_EXIT=0
+
+Captured real native checker output
+{
+  "scope": "native_windows_reference_identity_only",
+  "expected_outcomes_met": true,
+  "artifact": "D:\\DEV\\StateABI-Project\\.check-runs\\identity-g58md8t_\\artifact",
+  "fingerprint_id": "sha256:3368d26e98aa830d0dddcee206c30bfffdd0dea376261b44b16797ecd4461861",
+  "manifest_id": "sha256:14796bbf31142b28ffed2dcfec09005db55acd96fea4aeca5eeef1e77294cdee",
+  "negative_reasons": [
+    "E_PREFIX",
+    "E_MODEL"
+  ],
+  "elapsed_seconds": 47.1308435999963
+}
+NATIVE_CHECK_EXIT=0
+
+Captured real fingerprint CLI output (exit 0)
+{
+  "schema_version": "0.1",
+  "model_id": "stateabi.tiny-transformer.cpu-fp32.v1",
+  "model_revision": "sha256:0869d5a559afbe03b7a51f4b3251b81728dc69422ba8366afa528c9be022397c",
+  "weights_digest": "sha256:0869d5a559afbe03b7a51f4b3251b81728dc69422ba8366afa528c9be022397c",
+  "config_digest": "sha256:816a5e9a7d7a2e1eb6707d793eb62f082e783ea9126c858e75c98f720946e620",
+  "tokenizer_digest": "sha256:c28aca5027b69d39ab359adcff0580d72a000935e29ad8125443a5cacedc26f9",
+  "runtime_name": "torch",
+  "runtime_version": "2.9.1+cpu",
+  "runtime_build_digest": "sha256:b633a8742f1507844fd0f937231fd78a0b65b7f6f7576c4f1ad322e3c9bff1fb",
+  "adapter_id": "stateabi.reference.v1",
+  "adapter_digest": "sha256:c65d70245848fb1dc06842d8e16e6797837d0fc9190feeb50c66ae3b41f35abd",
+  "dependency_lock_digest": "sha256:546baf54328020a5f85311644808d75d275bc91f0e2deb21867669ee49bdac82",
+  "device_type": "cpu",
+  "device_identity": "sha256:e30316d4e0f763ce5341c9a6fc2b34d434e8546ac386e7525c25752f04a51944",
+  "dtype": "float32",
+  "execution_digest": "sha256:d833d8637b242c45f271aebdda37d557fa185e45e989db1b5816c324af177c88",
+  "fingerprint_id": "sha256:2044e1f3d9b53a7287982f062679c66dbc4675a398be22e009babd51d5a83090"
+}

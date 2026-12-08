@@ -1,0 +1,108 @@
+T10 implementation session — 2026-12-07
+Workspace: D:\DEV\StateABI-Project
+Status: implemented; native acceptance and holdout results NOT established.
+
+Baseline and environment
+------------------------
+.\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+.\.venv-lock-check-t04\Scripts\python.exe -m stateabi demo
+Each command exited 1 before Python startup, printing:
+No Python at '"C:\Users\Edunite2serve\AppData\Local\Programs\Python\Python312\python.exe'
+
+pyvenv.cfg declares Python 3.12.10 and that base path. This is configuration
+evidence, not a successful Python 3.12 invocation in this session.
+
+Accessible interpreter:
+C:/Users/Edunite2serve/AppData/Local/antigravity/python/5a1c45aafcb841ee/python.exe
+--version -> Python 3.13.18, exit 0.
+scripts/checksums.py before edits -> Verified 107 source checksums, exit 0.
+Pre-edit inventory: .check-runs/t10-development/before.sha256.
+The recorded T09 464-pass combined run and 35-pass real-model run predate T10.
+
+Actual validation commands and results
+-------------------------------------
+PowerShell variables used for dependency-free checks:
+$env:PYTHONPATH = 'D:/DEV/StateABI-Project/src'
+$t10Python = 'C:/Users/Edunite2serve/AppData/Local/antigravity/python/5a1c45aafcb841ee/python.exe'
+
+& $t10Python -m unittest discover -s tests -p test_selection.py -v
+Initial: 20 passed in 0.322s, exit 0.
+Expanded: 24 passed in 0.665s, exit 0.
+
+Final independent commands ran concurrently:
+& $t10Python -m unittest discover -s tests -p test_selection.py -q
+25 passed in 1.870s, exit 0.
+& $t10Python -m unittest discover -s tests -p test_research_tools.py -q
+24 passed in 0.352s, exit 0.
+& $t10Python -m unittest discover -s tests -p test_check_runner.py -q
+4 passed in 3.687s, exit 0.
+Total: 53 dependency-free/runner tests, not native tensor validation.
+Expected negative CLI tests printed overwrite, duplicate-key, unknown-field and
+changed-reproduction-scope refusal messages. Verdict callbacks are synthetic test
+fixtures. Runner tests use child module doubles, not the actual tensor demo.
+
+& $t10Python -m py_compile src/stateabi/selection.py src/stateabi/selection_study.py src/stateabi/selection_reference.py tests/test_selection.py tests/test_selection_reference.py scripts/run_selection_study.py
+Exit 0. Syntax compilation only.
+
+& $t10Python -m stateabi.selection --schema --out .check-runs/t10-development/selection-v1.schema.json
+Exit 0: selection.v1 JSON Schema exported.
+Structure/determinism unit-tested; no external JSON Schema validator installed or
+invoked. Content IDs and provenance require the runtime validators.
+
+.\.venv-lock-check-t04\Scripts\python.exe -m pytest -q
+Exit 1 before startup, same configured interpreter failure.
+
+.\.venv-lock-check-t04\Scripts\python.exe scripts/run_selection_study.py --out .check-runs/t10-native --lock locks/windows-cp312-amd64.txt
+Exit 1 before startup, same failure. No native study measurements produced.
+tests/test_selection_reference.py did not execute. The full 32/64 campaign,
+actual timing/memory and H2 decision remain unmeasured. No tests were skipped or
+thresholds relaxed to hide this blocker.
+
+Changed by this assignment
+--------------------------
+New: src/stateabi/selection.py, selection_study.py, selection_reference.py;
+scripts/run_selection_study.py; tests/test_selection.py,
+tests/test_selection_reference.py; docs/SELECTION.md; this result record and the
+task-specific source inventory.
+Documentation updated: README.md, docs/IMPLEMENTATION-STATUS.md, docs/AUDIT.md,
+docs/DECISIONS.md.
+No existing core source, lock, numerical limit or original schema was edited.
+T07 remains fresh-only. T10 research inheritance preserves original provenance
+and never issues reuse permission. T11 was not begun.
+
+Concurrent work and inventory
+-----------------------------
+Final review found new workflow, serving, lifecycle and frozen-model tools,
+a separate selection_campaign.py, test_workflows.py, WORKFLOWS.md, a GPT-2 recipe,
+and changes to transition_study.py and REFINEMENTS.md from outside this task.
+Those files were left untouched; their validation is not claimed here. The
+separate workflow campaign has its own entry point. This T10 entry point is
+scripts/run_selection_study.py and includes original-provenance inheritance and
+the frozen 32/64 reference design. No concurrent source was merged or deleted.
+
+Global inventory reconciliation is deferred rather than accepting unreviewed
+concurrent changes into SHA256SUMS.txt. A task-specific inventory records reviewed
+T10 paths. A coordinated stable tree is needed before native regression and the
+full-tree inventory can establish the combined source state.
+Final accessible-Python scripts/checksums.py exited 1 and reported that the source
+inventory differs, as expected for T10 additions plus unreviewed concurrent work.
+
+Decisions, limitations and next task
+-----------------------------------
+Shared executable and directional scope changes always retest everything.
+Unknown coverage stays unresolved; fresh full fallback can establish relative
+oracle agreement only. Original observation/run IDs and timestamps are preserved.
+No-op/render-only savings cannot establish H2. Misses or failure to achieve the
+specified 30% meaningful-change reduction retain full retesting. Negative H2
+findings are retained, not tuned away. The observer defect is an explicit
+negative control, excluded from benefit claims.
+
+No runtime/model/dependency installation, download, upload, publication, network
+service or permission workaround was performed by this task. Source additions
+change adapter identity, requiring fresh captures for strict checks.
+
+Next: stabilize the combined tree and make the documented interpreter available;
+run scripts/check.py, the default native campaign and
+scripts/run_selection_study.py --read .check-runs/t10-native. Preserve actual
+results and all failures for owner review before declaring T10 complete or
+starting T11. GPT-2 selection and real runtime upgrades remain later experiments.

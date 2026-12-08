@@ -1,0 +1,38 @@
+{
+  "completed_test_ids": [
+    "gpt2.boundary",
+    "gpt2.multi",
+    "gpt2.single"
+  ],
+  "created_at_utc": "2026-12-07T10:41:19Z",
+  "fresh_observation_ids": [
+    "sha256:164e81c9d4a4f5f09f711e004b084bada4cde88899c485f8eaf9002dcd1ae1ea",
+    "sha256:7d2c00329a282260bfd98903098da9a6951fbc614ea85732494d25b7839f15d1",
+    "sha256:b0195315473dfebadcc1e9432f4859edb3cb4eb5c6a916ee36b62aba7d5f0b60"
+  ],
+  "inherited_observation_ids": [],
+  "limitations": [
+    "pinned GPT-2 Windows CPU FP32; shared Transformers implementation, not cross-engine validation",
+    "trusted local host and storage; hashes are not authentication",
+    "provisional thresholds; no calibrated production policy",
+    "fresh observations only; no inherited evidence",
+    "peak_memory_bytes measures traced Python allocations, excluding native tensor memory"
+  ],
+  "reason_codes": [],
+  "report_id": "sha256:b21e3da4f47a81507377039571cbc39fdca38c5b127c069aad29210a7cf9d248",
+  "required_test_ids": [
+    "gpt2.boundary",
+    "gpt2.multi",
+    "gpt2.single"
+  ],
+  "schema_version": "0.1",
+  "scope": {
+    "destination_fingerprint_id": "sha256:9bcebb041440c0d9376905492cec47b4ff223eaf3ee05a5304a9dfe367c6fc90",
+    "harness_digest": "sha256:0100532ce67ada129d12c64d8938f63b1ba22b8440539ca81e827657003be319",
+    "policy_id": "sha256:c5711712de6f466f53a8d1bd1177b90f0b42a292b2736fe1e88293f30643dfe8",
+    "source_fingerprint_id": "sha256:9bcebb041440c0d9376905492cec47b4ff223eaf3ee05a5304a9dfe367c6fc90",
+    "transform_id": "identity.v1",
+    "workload_digest": "sha256:bec724649b6edcbc34b5bac3f8dddcc3a2c18225bb4133ce00fd50fa75d995d1"
+  },
+  "verdict": "qualified"
+}

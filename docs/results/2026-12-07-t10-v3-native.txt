@@ -1,0 +1,232 @@
+StateABI T10 v3 native change-detection evaluation â€” 2026-12-07
+
+ACTUAL OUTCOME
+The full native v3 Windows comparison completed: 32 development and 64 holdout
+numerical cases, plus one render test in each suite; 66 paired trials including
+11 warmups. All experimental controls were met. Selection caught
+20 of 20 full-rejection observations and missed
+0. The hidden-change scenario triggered full retesting in all five measured
+repetitions. V2 had missed all five repetitions of that known fault mechanism.
+
+The strict H2 gate remains unsupported; retain full retesting.
+There were 320 unclear observations from the thread-change control and 10 trials
+with unresolved coverage (five unknown-field and five observer conflicts).
+There were 0 false rejections. Full fallback caught the faults but did not
+turn unknown coverage into a successful qualification claim.
+
+Setup-inclusive software campaign wall medians were 456.668s full
+and 430.975s selected. Aggregate signed reduction was 5.588%
+against the 30% target. Manual preparation/review costs remain unknown.
+Regression: 588 passed, 16 skipped, 42 subtests passed in 170.48s.
+V3 semantic readback, historical v2 readback, demo, dependency consistency and
+capsule integrity passed. These results apply to the tiny trusted-local CPU
+reference experiment, not GPT-2 selection, a serving engine or production.
+
+WHAT CHANGED
+The runner now owns immutable input path/descriptor bindings and separately
+measures actual manifest, producer and payload bytes. An advisory report cannot
+overwrite the authoritative measurement. A missing, changed or unexpected
+reported field forces fresh full retesting and records unknown coverage.
+Unavailable, oversized, redirected or nonregular inputs abort. Both branches
+remeasure real inputs before and after execution; persistent drift aborts.
+Guard creation, validation, planning and record persistence are charged to
+selection; initial guard/context setup is selection-only. Thresholds, locks,
+T07 fresh-only admission, original metadata schemas and all negative scenarios
+are unchanged. The raw snapshot CLI now needs --allow-unmeasured-research.
+
+FROZEN DESIGN AND EXECUTION
+Version: selection-reference-study.v3
+Seeds: development 1313207; holdout 3313207.
+All 96 default v2 prefixes excluded; v3 development/holdout also disjoint.
+Lengths 1/8/32/64/128/256, four continuation tokens, boundary every eighth case.
+Model seed 42; CPU FP32; centered error 0.0001; KL 0.0000001; exact top-1;
+three repeated clean controls. Four development/seven holdout mechanisms;
+one warmup plus five measured alternating paired repetitions per scenario.
+Inputs/interventions reserved before development, frozen again before holdout.
+Known synthetic fault mechanisms are not independent natural-change evidence.
+The reduced unit mechanics run also uses the beginning of the v3 case generator,
+with a stubbed runtime identity and a different (second-case) fault target. Thus
+the default native holdout is not claimed to be globally unseen by all validation
+work. No numerical thresholds were tuned on those results. The default native
+fault target is the last (64th) case. Future blinded studies need separate
+mechanics input pools and an independent operator's reserved natural changes.
+
+Project: D:\DEV\StateABI-Project
+Frozen capsule: D:\DEV\StateABI-Project\.check-runs\t10-v3-native-capsule-20261207
+Capsule ID: sha256:422e97d731c4d3ac09f9044962b93ac925d412c1476ece1b72eb53394f74ddc3
+Capsule: 173 files, complete existing offline lock wheels, native CPython 3.12.10.
+CPU: [{"Name": "11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz", "NumberOfCores": 4, "NumberOfLogicalProcessors": 8}]
+OS: {"Caption": "Microsoft Windows 11 Pro", "Version": "10.0.26300", "BuildNumber": "26300"}
+Physical memory: 16844550144 bytes.
+Campaign: D:\DEV\StateABI-Project\.check-runs\t10-v3-native-20261207-ac
+Start UTC: 2026-12-07T17:34:16.642978+00:00
+End UTC: 2026-12-07T18:21:48.900966+00:00
+Actual process elapsed: 2852.258s.
+External power: all 97 samples AC online; battery saver off.
+Standby entries (Kernel-Power 42/506 during run): 0.
+Scoped system/display awake request cleared: True.
+Exit code: 1 (completed negative comparison, not an aborted run).
+No competing test suites were run during timed execution.
+
+HOLDOUT OBSERVATIONS (five measured repetitions; warmups excluded)
+Columns: full rejections / caught / missed / unclear / unknown trials / verified
+full fallback trials / full median seconds / selected median seconds /
+selected counts per repetition / inherited counts per repetition.
+file_truncated        5   5   0   0   0   0    26.340    20.093 [2, 2, 2, 2, 2]/[63, 63, 63, 63, 63]
+kv_swap               5   5   0   0   0   0    29.218    22.112 [2, 2, 2, 2, 2]/[63, 63, 63, 63, 63]
+layer_swap            5   5   0   0   0   0    27.272    20.019 [2, 2, 2, 2, 2]/[63, 63, 63, 63, 63]
+observer_omission     5   5   0   0   5   5    19.356    19.189 [65, 65, 65, 65, 65]/[0, 0, 0, 0, 0]
+roundtrip_layout      0   0   0   0   0   0    29.127    21.919 [0, 0, 0, 0, 0]/[65, 65, 65, 65, 65]
+thread_change         0   0   0 320   0   0    12.150    12.062 [65, 65, 65, 65, 65]/[0, 0, 0, 0, 0]
+unknown_field         0   0   0   0   5   5    20.074    20.874 [65, 65, 65, 65, 65]/[0, 0, 0, 0, 0]
+
+Each rejecting operator targets holdout.063. The 20 rejection observations are
+four known mechanisms repeated five times against one target, not 20 independent
+bugs. Different reserved prefixes mean v2-to-v3 wall-time differences cannot
+isolate the fix's causal cost. The cost comparison here is v3 against its own
+paired full-retesting arm. No scenarios or negative outcomes were excluded.
+
+SETUP-INCLUSIVE SOFTWARE COST
+Full wall seconds per seven-change campaign: [460.2985656, 452.5324083, 456.6675612, 460.5153857, 450.2303986]
+Selected wall seconds per seven-change campaign: [430.9751879, 426.0779611, 423.3082836, 438.1332266, 434.319843]
+Full wall median/p95: 456.667561s / 460.515386s.
+Selected wall median/p95: 430.975188s / 438.133227s.
+Full allocated wall total: 2280.244319400s.
+Selected allocated wall total: 2152.814502200s.
+Signed reduction: 5.588428%; stored basis points: 558.
+Faster in every measured repetition: True.
+Full CPU median/p95: 445.703125s / 449.515625s.
+Selected CPU median/p95: 418.390625s / 424.218750s.
+Per-sample setup/warmup charge, full:
+{"cpu_ns": 285468750000, "wall_ns": 292823951700}
+Per-sample setup/warmup charge, selected:
+{"cpu_ns": 286812500000, "wall_ns": 296092486500}
+Maximum measured process-lifetime resident peak:
+525303808 bytes (500.97 MiB).
+This peak is not isolated per arm. Software setup is physically measured once
+and charged once to EACH seven-change sample; five repetitions are not 35
+deployment changes over which to amortize setup. These are same-process paired
+samples, not independent cold starts. Interpreter startup/imports precede the
+protocol clock. Engineering time, environment acquisition and manual review are
+outside this software-run measure; unknown review effort is not zero.
+
+VALIDATION
+Full pre-freeze regression used the existing native environment against the
+isolated final source with PYTHONDONTWRITEBYTECODE=1 and
+PYTHONPATH=C:\Users\Edunite2serve\Documents\Codex\2026-12-07\referenced-chatgpt-conversation-this-is-an\work\t10-v3-edit\project\src
+CWD=C:\Users\Edunite2serve\Documents\Codex\2026-12-07\referenced-chatgpt-conversation-this-is-an
+Command: D:\DEV\StateABI-Project\.venv-lock-check-t04\Scripts\python.exe -m pytest
+  work/t10-v3-edit/project/tests -q -ra --basetemp work/t10-v3-full-temp
+  -o cache_dir=work/t10-v3-full-cache
+Actual: 588 passed, 16 skipped, 42 subtests passed in 170.48s; exit 0.
+Skips: one unavailable directory-symlink test; 15 optional GPT-2 checkpoint tests.
+The fix adds actual-byte mutation, observer omission/coverage, binding ownership,
+unavailable input, persistent drift, witness tampering and explicit unsafe-CLI
+opt-in tests. Reduced native mechanics catches all five hidden-fault repeats;
+guard readback rejects a rehashed claim that full fallback was unnecessary.
+Fresh case generation is checked against all prior v2 and both v3 splits.
+The staged source was hash-checked before deployment and frozen copying.
+The full default campaign uses real runtime measurement, with no test stubs.
+
+Actual benchmark command (from its status record):
+["D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-capsule-20261207\\project\\scripts\\run_selection_study.py", "--out", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-20261207-ac", "--lock", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-capsule-20261207\\inputs\\dependencies.txt"]
+Actual post-run checks (all exit 0):
+[
+  {
+    "step": "v3-readback",
+    "command": [
+      "D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe",
+      "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-capsule-20261207\\project\\scripts\\run_selection_study.py",
+      "--read",
+      "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-20261207-ac"
+    ],
+    "started_utc": "2026-12-07T18:22:57.375187+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 43.799022799998056,
+    "stdout": "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-20261207-ac.readback.json"
+  },
+  {
+    "step": "v2-readback",
+    "command": [
+      "D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe",
+      "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-capsule-20261207\\project\\scripts\\run_selection_study.py",
+      "--read",
+      "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-20261207-ac"
+    ],
+    "started_utc": "2026-12-07T18:23:41.176251+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 34.51379420000012,
+    "stdout": "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-20261207-ac.v2-readback.json"
+  },
+  {
+    "step": "demo",
+    "command": [
+      "D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe",
+      "-m",
+      "stateabi",
+      "demo"
+    ],
+    "started_utc": "2026-12-07T18:24:15.691127+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 2.3517883000022266,
+    "stdout": "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-20261207-ac.demo.json"
+  },
+  {
+    "step": "dependencies",
+    "command": [
+      "D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "started_utc": "2026-12-07T18:24:18.042361+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 0.6283221000048798,
+    "stdout": "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-20261207-ac.pip-check.txt"
+  },
+  {
+    "step": "capsule-after",
+    "command": [
+      "D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe",
+      "-m",
+      "stateabi.workflows",
+      "check-capsule",
+      "--capsule",
+      "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-capsule-20261207",
+      "--expected-id",
+      "sha256:422e97d731c4d3ac09f9044962b93ac925d412c1476ece1b72eb53394f74ddc3"
+    ],
+    "started_utc": "2026-12-07T18:24:18.671899+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 2.750561500026379,
+    "stdout": "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v3-native-20261207-ac.capsule-after.txt"
+  }
+]
+
+EVIDENCE INTEGRITY
+Result SHA-256: 6a2c9d329d11a3d7606d457abd9618279d9a61453af489ae1347c4415002d411
+COMPLETE SHA-256: fe5016c7dee4a45ba26cd8450f5e74b29b648e9de1c8cd6dfabfe7a3fa9e1f9a
+COMPLETE registers 217 JSON records and was written last.
+The reader recomputes measured-witness bindings, observer conflicts, selection
+plans, original/fresh provenance, expected outcomes, summaries and cost gates.
+Readback exit 0 validates records, not H2 success. Original v2 evidence remains
+unchanged and was read with the v3-capable reader. Records are create-once local
+files and unsigned: they do not authenticate a hostile rewrite of all evidence.
+
+WHAT STILL NEEDS WORK
+1. Independent review of semantic dependency coverage and an independently
+   reserved natural-change holdout with multiple failure targets.
+2. Directional qualification for changed runtime identity; inconclusive still
+   means inconclusive. Observer conflicts and unknown coverage require full tests.
+3. Prospectively measured operator preparation/review effort, independent cold
+   processes, per-arm memory and stronger cost evidence against the 30% target.
+4. Real-model selection and actual serving-engine validation; T11/production
+   qualification remain open. This task does not validate those environments.
+5. Stronger isolation/attestation for hostile hosts or concurrent mutation.
+   Quiescent trusted inputs are required. Before/after reads cannot prove absence
+   of a malicious change-and-restore between observations, and reviewed scope can
+   omit a semantic influence. Legacy raw selection APIs/workflows remain research
+   helpers without the new measured-input guarantee.
+
+The known hidden-report miss is addressed in the guarded native path. This does
+not establish general completeness of change detection or authorize state reuse.

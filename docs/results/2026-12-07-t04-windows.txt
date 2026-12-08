@@ -1,0 +1,166 @@
+﻿StateABI T04 bounded artifact IO and lock refresh â€” actual run record, 2026-12-07
+
+Host and interpreter
+  Windows-11-10.0.26300-SP0, AMD64, Intel Core i5-1145G7.
+  CPython 3.12.10 (tags/v3.12.10:0cc8128); py -3.11 was unavailable.
+  CUDA unavailable; all runs native Windows CPU.
+
+Source changes under test
+  Added safetensors>=0.5,<1 to pyproject.toml.
+  Added src/stateabi/artifacts.py:
+    manifest.json + state.safetensors; capture/write/read/load APIs; bounded
+    metadata and tensor checks; atomic staging/rename; overwrite refusal.
+  Added `python -m stateabi artifact-inspect --path DIR` to cli.py.
+  Added tests/test_artifacts.py and two artifact-inspect CLI tests.
+  Updated tests/test_dependency_locks.py for the safetensors closure.
+  Updated README, DEPENDENCIES, IMPLEMENTATION-STATUS, AUDIT, DECISIONS and
+  PLAIN-ENGLISH.
+  No existing model, harness, tolerance or demo threshold was relaxed.
+
+T04 artifact tests (development environment)
+  TEMP/TMP=.tmp .venv\Scripts\python.exe -m pytest -q tests/test_artifacts.py
+    Result: 19 passed, 1 skipped, 1 cache warning, exit 0.
+    Skipped: directory-symlink creation was unavailable on this Windows host.
+  TEMP/TMP=.tmp .venv\Scripts\python.exe -m pytest -q tests/test_cli.py tests/test_artifacts.py
+    Result: 24 passed, 1 skipped, 1 cache warning, exit 0.
+  Covered: exact round-trip; manifest-only read; loaded-cache continuation
+  equality; overwrite refusal; failed payload write and failed directory replace
+  leaving no final/temporary artifact; payload truncation/tamper; manifest ID
+  tamper; manifest payload-digest tamper; extra tensor; wrong shape; nonfinite
+  tensor; manifest/payload size limits; missing manifest/payload; noncanonical
+  JSON; invalid prefixes; bundle mismatch; symlinked root.
+  The skipped symlink test does not relax root-symlink rejection; that platform
+  behavior was simply not exercised here.
+
+Artifact smoke test (clean T04 environment)
+  Script: .tmp\t04_smoke_artifact.py (local temporary file, not source).
+  Input: TinyTransformer(seed=42), prefix [1, 2, 3], synthetic fingerprint.
+  Output: .dependency-work\t04-smoke-artifact
+    manifest.json SHA-256
+      48A195ECEC3FC39BBAB6260333981D4C326D1B5FEA8152C3EB3A40B5E5AEA3F8
+    state.safetensors SHA-256
+      9CC37DB08CD26145E5B1BDCC36982A5FFB218C7A0D802494D0FC686794742F62
+    manifest_id
+      sha256:295c9ace636dabe0bc27d4ca458ac5defb1743ec8e2751a0d3d9f5147c5edbbf
+    File sizes: manifest.json 1,298 bytes; state.safetensors 1,824 bytes
+      (1,536 logical tensor bytes plus the safetensors header).
+    Geometry: 3 prefix tokens, 2 layers, 2 KV heads, head dim 16.
+  TEMP/TMP=.tmp .venv-lock-check-t04\Scripts\python.exe -m stateabi
+    artifact-inspect --path .dependency-work\t04-smoke-artifact
+    Result: exit 0; valid true; same manifest ID and geometry; no raw tokens,
+    logits or tensor contents printed.
+
+Dependency lock refresh (required by the safetensors dependency)
+  Resolution report:
+    .venv\Scripts\python.exe -m pip install --dry-run --ignore-installed
+      --only-binary=:all: --index-url https://pypi.org/simple
+      --report .dependency-work/windows-cp312-amd64.t04.report.json
+      https://download-r2.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-win_amd64.whl
+      numpy==2.3.5 pydantic==2.14.4 safetensors==0.8.0 pytest==9.2.0
+      packaging==26.4 setuptools==84.2.1 pip==26.3 wheel
+    Result: exit 0; 24 distributions would be installed.
+    Report SHA-256
+      B1CFF42A36DFF95E6B9756E7CBF7B1923F128171670C481A19FE258E6AB802A2.
+  Candidate conversion:
+    .venv\Scripts\python.exe scripts\lock_dependencies.py
+      .dependency-work\windows-cp312-amd64.t04.report.json
+      --out .dependency-work\windows-cp312-amd64.t04.candidate.txt
+    Result: exit 0.
+    Candidate SHA-256
+      546BAF54328020A5F85311644808D75D275BC91F0E2DEB21867669EE49BDAC82.
+    Compared with the T02 candidate, only the safetensors pin and provenance
+    comment were added.
+  Accepted replacement: locks/windows-cp312-amd64.txt
+    SHA-256 546BAF54328020A5F85311644808D75D275BC91F0E2DEB21867669EE49BDAC82.
+    Previous T02 lock retained locally, not source, at
+    .dependency-work/windows-cp312-amd64.t02.accepted.txt,
+    SHA-256 16850FFBDABA6B091ACF9683C74D0300E7F41475F943951EA42C26D0361075CD.
+    The accepted T02 lock and T01 lock are superseded.
+  Lock converter tests:
+    TEMP/TMP=.tmp .venv\Scripts\python.exe -m pytest -q tests/test_dependency_locks.py
+    Result: 40 passed, 1 cache warning, exit 0.
+    Synthetic fixture now includes safetensors 0.8.0; exact pin count is 13.
+
+Hash-checked wheelhouse and clean installation
+  .venv\Scripts\python.exe -m pip download
+    --index-url https://pypi.org/simple
+    --extra-index-url https://download.pytorch.org/whl/cpu
+    --dest .dependency-work\wheels-t04
+    -r .dependency-work\windows-cp312-amd64.t04.candidate.txt
+    Result: exit 0; 24 wheels saved, including torch 2.9.1+cpu and
+    safetensors 0.8.0. Pip reported cached copies for the download; lock hash
+    checking was active. safetensors wheel SHA-256
+    096EC1A98435DF7BEB08853BB5AA9081A84F23D0ADC67ED1A0A10550F608373F.
+  py -3.12 -m venv .venv-lock-check-t04
+    Result: exit 0. Host-only runtime DLLs and sitecustomize.py were copied into
+    this disposable venv; they are not in the lock.
+  .venv-lock-check-t04\Scripts\python.exe -m pip install --no-index
+    --find-links .dependency-work\wheels-t04
+    -r .dependency-work\windows-cp312-amd64.t04.candidate.txt
+    Result: exit 0; installed from local wheels only.
+  .venv-lock-check-t04\Scripts\python.exe -m pip install --no-index --no-deps
+    --no-build-isolation -e .
+    Result: exit 0.
+  .venv-lock-check-t04\Scripts\python.exe -m pip check
+    Result: "No broken requirements found." exit 0.
+  Accepted lock re-check:
+    .venv-lock-check-t04\Scripts\python.exe -m pip install --no-index
+      --find-links .dependency-work\wheels-t04
+      -r locks\windows-cp312-amd64.txt
+    Result: exit 0; all 24 requirements already satisfied; wheelhouse contains
+    exactly 24 files. The accepted lock is byte-identical to the tested candidate.
+  Installed versions: torch 2.9.1+cpu, numpy 2.3.5, pydantic 2.14.4,
+    pydantic-core 2.50.5, annotated-types 0.8.0, typing-inspection 0.4.5,
+    typing-extensions 4.16.0, safetensors 0.8.0, pytest 9.2.0, packaging 26.4,
+    setuptools 84.2.1, pip 26.3, wheel 0.48.0, CUDA unavailable.
+    Full freeze saved locally at .dependency-work\pip-freeze-t04.txt.
+
+Full clean-environment regression
+  TEMP/TMP=.tmp .venv-lock-check-t04\Scripts\python.exe -m pytest -q
+    Result: 152 passed, 1 skipped, 1 cache warning, exit 0.
+  .venv-lock-check-t04\Scripts\python.exe -m stateabi demo
+    Result: exit 0; expected_outcomes_met true; valid qualified/OK, wrong
+    prefix E_PREFIX, stale digest E_INTEGRITY, coherent modified cache E_NUMERIC.
+  .venv-lock-check-t04\Scripts\python.exe -m stateabi schema
+    --out .dependency-work\schemas-lock-check-t04
+    Result: exit 0; five schema files exported.
+    Schema hashes are unchanged from the T02 record:
+      aggregate-report.schema.json
+        B269A3CF602835E6A280FA941DDE791DC6144069B02092771C571DE796F671FC
+      environment-fingerprint.schema.json
+        8AF76D38F609A05B3CA1D72E24B5A743EAA419574698D8E57120252D75254DE9
+      evidence.schema.json
+        AB035D89964BCBFFE024CCC96B973DBC49D2BD863AF7C4F91FDD8D00D73BC9A5
+      policy.schema.json
+        C61F4A1DDFB43560AC01C600E643BF4B2A5A94F3261456244A268500C9997F8B
+      state-manifest.schema.json
+        31236BB7E15E135DC81CD10D3384336CCAC5B1736AB72D21B2F0F01F1D60F7AE
+  TEMP/TMP=.tmp .venv-lock-check-t04\Scripts\python.exe scripts/check.py
+    Result: exit 0; 152 tests passed, 1 skipped, and the demo succeeded.
+
+Host-specific remediation (not project dependencies)
+  System32 MSVCP140.dll is 14.0.23026.0. The disposable validation venvs use a
+  venv-local sitecustomize.py to preload newer runtime DLLs from the venv's
+  Scripts directory; this is host remediation, not a project or lock dependency.
+  Default user temp is not readable by pytest (WinError 5); runs set
+  TEMP/TMP=D:\DEV\StateABI-Project\.tmp. .pytest_cache remains unwritable and
+  produces one cache warning that does not affect test results.
+
+Scope limits
+  - Windows CPython 3.12 AMD64 only. No Linux or macOS lock was resolved,
+    installed or tested; WSL is not installed.
+  - The no-index install proves local package acquisition, not OS-level network
+    isolation. No network-disabled test/demo process was executed.
+  - Artifact root symlinks and non-regular files are rejected, and fixed child
+    names prevent manifest-controlled traversal. Symlinked parent directories
+    and the caller-supplied path remain caller trust decisions.
+  - The artifact is not signed or authenticated. Whole-file and manifest hashes
+    detect accidental or in-place changes; they do not defeat an attacker who
+    can replace both files and recompute all digests.
+  - `capture_artifact` uses a caller-supplied fingerprint; full producer
+    environment/config/runtime/tokenizer derivation remains T05.
+  - T04 is local experimental IO. It is not a retention service, signed evidence
+    store, deployment authorization or production qualification. No real-model
+    interoperability, security, performance, patent, compatibility or commercial
+    claim is supported.
+

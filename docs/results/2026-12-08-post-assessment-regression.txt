@@ -1,0 +1,40 @@
+Post-assessment regression check, 2026-12-08 (local time)
+
+Environment: native Windows CPU reference host, existing
+.venv-lock-check-t04 interpreter.
+
+Executed command:
+  .venv-lock-check-t04\Scripts\python.exe scripts\check.py
+  Output captured to .check-runs\post-assessment-check-20261208.log
+  Check scratch directory: D:\DEV\StateABI-Project\.check-runs\run-67y516ru
+
+Result:
+  Exit: 0
+  639 passed, 16 skipped, 42 subtests passed in 675.64s (0:11:15)
+  Demo: expected_outcomes_met true.
+    valid_cache: qualified, OK
+    wrong_prefix: rejected, E_PREFIX
+    stale_digest: rejected, E_INTEGRITY
+    deliberately_modified_cache: rejected, E_NUMERIC
+
+Skips:
+  The 16 existing skips are the directory-symlink case and the local GPT-2
+  opt-in cases. No new skip was introduced by this check.
+
+Earlier unlogged run:
+  .check-runs\run-s63a4sxg started at 06:21:11 and its pytest cache finalized
+  at 06:31:03 with 657 unique node IDs and no lastfailed file. Its stdout was
+  not retained, so no pass/skip count is claimed from it. The captured run above
+  supersedes it for the current record.
+
+Unchanged T10 record:
+  The T10 v5 assessment retry2 artifacts
+  (t10-v5-native-20261207-ac-retry2.*) finalized at 06:13:02. Their retained
+  pytest.log remains 637 passed, 16 skipped, 42 subtests passed in 223.49s.
+  No T10 result, threshold, schema, lock or historical outcome was changed.
+
+Limits:
+  This is the local synthetic/reference suite plus the existing pinned-model
+  opt-in skips. No external engine, GPU/Linux host, network service, customer
+  data or production qualification was exercised. The demo is synthetic and is
+  not DBSQ proof or permission to reuse production state.

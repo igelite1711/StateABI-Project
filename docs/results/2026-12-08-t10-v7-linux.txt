@@ -1,0 +1,142 @@
+StateABI T10 v7 identity-reuse cold-process evaluation - Ubuntu x86_64 - 2026-12-08
+
+ACTUAL OUTCOME
+v7 reuses identity measurements inside the existing v6 cold-process protocol. It
+is an implementation optimization, not a new detection rule or workload. Three
+Ubuntu executions of the same frozen v7 design completed with experimental
+controls met, 25 of 25 full-rejection observations caught, 0 misses, 0 false
+rejections and 0 inconclusive observations. Their setup-inclusive allocated
+reductions were -6.96%, 20.71% and 8.13% (stored basis points -696, 2071, 813),
+all below the unchanged 30% target. Strict H2 supported: False; retain full
+retesting: True. No run is a pass and no run may be selected as the result.
+
+The three runs are repetitions of one frozen design, not a search for a better
+number. The second and third runs were executed to assess variance on a shared,
+loaded host; they do not supersede the first. The median reduction was 8.13%.
+
+This is not comparable sample-for-sample to v6: v7 has new seeds, new case
+prefixes and a new design ID. Only the protocol, scenarios, thresholds and cost
+accounting are shared.
+
+HOST
+Ubuntu 26.04 LTS (Resolute Raccoon), kernel 7.0.0-14-generic x86_64.
+11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz, 2 logical CPUs, 3.3 GiB RAM.
+CPython 3.12.16, torch 2.9.1+cpu, lock sha256:
+5879f8ba4daea36f0e49f61f26e299afd269b96e174111563d81c515ea2f6ede.
+The host is a shared desktop, not a controlled experiment host. Load average was
+about 1.5-2.5 on 2 logical CPUs when checked, with VS Code, opencode and desktop
+processes active; warmup arm processes took 39-82s versus 15-31s in the v6 run.
+No power/standby record was captured. Paired arms share the load, but absolute
+walls and cross-run comparisons are noisy.
+
+COMMAND (bash; run from the clean project copy /home/ubuntu/stateabi-v7-work)
+  /home/ubuntu/stateabi-lockcheck/bin/python scripts/run_selection_study.py \
+    --version v7 --out /home/ubuntu/stateabi-campaigns/t10-v7-mechanics-test \
+    --lock locks/linux-cp312-x86_64.txt
+  /home/ubuntu/stateabi-lockcheck/bin/python scripts/run_selection_study.py \
+    --version v7 --out /home/ubuntu/stateabi-campaigns/t10-v7-linux-20261208 \
+    --lock locks/linux-cp312-x86_64.txt
+  /home/ubuntu/stateabi-lockcheck/bin/python scripts/run_selection_study.py \
+    --version v7 --out /home/ubuntu/stateabi-campaigns/t10-v7-linux-20261208-retry \
+    --lock locks/linux-cp312-x86_64.txt
+Exit: 1 for each (expected: completed experiment, strict H2 unsupported);
+COMPLETE present: True in each. The first output directory's name says
+"mechanics-test" but its design is the full native 32/64 design, as printed by
+the run. Elapsed times from file timestamps were about 11.5, 12.6 and 12.0
+minutes (17:36:42Z-17:48:13Z, 17:49:21Z-18:01:58Z, 18:03:24Z-18:15:25Z).
+Post-run readback (exit 0 for all three campaigns; stored basis points and
+controls reproduced: -696, 2071, 813, controls met):
+  /home/ubuntu/stateabi-lockcheck/bin/python scripts/run_selection_study.py \
+    --read /home/ubuntu/stateabi-campaigns/t10-v7-linux-20261208-retry
+The v6 readback was also re-run after the source addition and still returns
+version selection-reference-study.v6 with 1738 basis points (exit 0).
+
+FROZEN DESIGN AND IDENTITY
+Version: selection-reference-study.v7; pool: native.
+Native seeds: development 9113207; holdout 10113207; model seed 42.
+Mechanics seeds: development 9413207; holdout 10413207.
+Five measured repetitions plus one warmup per arm; centered limit 0.0001; KL
+limit 0.0000001; continuation length 4.
+Length schedule: 2/8/16/32/64/128/256/2/8/32/128/64 (unchanged from v6).
+Design ID: sha256:d7fd5b0a64845c17026071b85997c0f26b89f130c6e68321198f1fed9c68d79a
+in all three runs. Harness digest:
+sha256:e7b630de0693503163d0fe683543bbd432235ddcd0e023407148e9259331a39b
+Producer fingerprint:
+sha256:acddcebb074d6e022e001eaa15152d8f216cc3f383feb42601fb82469d242c68
+Holdout reservation: 64 cases, same design ID. Registered evidence files: 272
+per run.
+
+WHAT v7 CHANGES
+v7 is an additive module (src/stateabi/selection_cold_v7.py) over the frozen v6
+campaign. It only removes repeated identity measurement inside existing setup:
+- the producer fingerprint is measured once per process and reused by the
+  baseline observation instead of being measured again;
+- the reviewed threads-1-to-2 candidate is measured once per process and both
+  thread scenarios reuse it instead of measuring it per scenario;
+- the v6 module, v6 records and v6 readback are untouched, and the CLI default
+  remains v5.
+Detection rules, scenarios, thresholds, gates, arm accounting and review
+requirements are unchanged. Because v7 has its own seeds and case pools, it is a
+fresh experiment, not a relabel of v6.
+
+MEASURED EFFECT ON PREPARATION (parent process, seconds)
+In the same-host Ubuntu comparison the parent per-scenario preparation fell from
+1.68-6.91s per family in v6 (each family re-measured identity) to 0.03-0.18s in
+v7, except thread_change at about 4.1s where the one reviewed thread candidate is
+still measured. Holdout common preparation fell from about 29.2s of scenario
+setup to about 4.3s. The selected-only baseline preparation also fell (about
+3.4s to 1.3-2.5s). This is a real reduction in total work. Common preparation is
+charged to every sample of both arms, so removing it keeps the absolute gap but
+shrinks the denominator, which can raise the measured percentage; the
+load-confounded v7 runs could not show that reliably. The arm-process first-run
+(warmup) and executed branches remain the dominant terms.
+
+COLD CAMPAIGN SAMPLES (setup-inclusive allocated software wall, seconds)
+run 1 (t10-v7-mechanics-test), basis points -696:
+  full:      120.447 121.417 124.869 126.020 136.734   total 629.488
+  selected:  120.828 145.701 142.610 133.065 131.051   total 673.254
+  paired delta (full - selected): -0.380 -24.284 -17.740 -7.045 5.683
+run 2 (t10-v7-linux-20261208), basis points 2071:
+  full:      188.730 192.548 158.673 159.152 174.239   total 873.342
+  selected:  160.568 136.568 134.456 131.700 129.154   total 692.445
+  paired delta: 28.162 55.980 24.217 27.452 45.086
+run 3 (t10-v7-linux-20261208-retry), basis points 813:
+  full:      128.180 131.486 150.553 142.099 137.507   total 689.826
+  selected:  112.240 119.291 151.716 127.270 123.163   total 633.680
+  paired delta: 15.940 12.196 -1.163 14.829 14.344
+Positive delta means the selected arm was cheaper. Only run 2 was faster in
+every paired sample. Median reduction across runs: 8.13%; best: 20.71%.
+
+PEAK MEMORY
+Per-arm process-lifetime peak working set medians were about 276.9 MiB for both
+arms in every run (for example run 3: 276.931 MiB full, 276.922 MiB selected).
+Separate processes isolate the samples but show no memory saving.
+
+COST STRUCTURE NOTE (from the accepted v6 Ubuntu record)
+The frozen accounting charges the first (warmup) worker process to every sample.
+In the v6 Ubuntu run that warmup contributed 77.18s of the 70.94s full-selected
+gap, the five measured repeats 10.77s, and the selected-only baseline -17.01s.
+The measured reduction therefore reflects cold first-run behaviour more than
+steady-state selection savings, and the same frozen design has varied from
+-6.96% to 20.71% across v7 runs on this shared host. Re-running until a sample
+passes would select noise, not evidence.
+
+GATES AND LIMITS
+- Experimental controls met; zero missed rejections, zero unclear trials and the
+  expected outcomes held in all three runs.
+- The deliberately unregistered field still leaves 5 unknown dependency trials
+  (unknown_field coverage is incomplete).
+- No operator review records were supplied, so review effort is unknown, not
+  zero. Strict H2 cannot be supported by software savings alone.
+- The shared host was loaded and the same frozen design varied from -6.96% to
+  20.71% between runs. No run reaches the 30% target even at its best, so the
+  negative conclusion does not depend on choosing a run.
+- These are local research measurements, not a production, security,
+  cross-platform or GPU claim. Ubuntu evidence does not transfer to Windows.
+
+REGRESSION
+From /home/ubuntu/stateabi-v7-work with the accepted Ubuntu lock environment:
+  PYTHONPATH=src /home/ubuntu/stateabi-lockcheck/bin/python -m pytest -q
+  695 passed, 15 skipped, 42 subtests passed in 70.15s
+The 15 skips are the GPT-2 opt-ins in the reference environment. Five of the
+passing tests are new v7 design and readback-boundary tests.

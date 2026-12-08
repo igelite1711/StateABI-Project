@@ -1,0 +1,116 @@
+StateABI T10 v6 cold-process and performance evaluation - Ubuntu x86_64 - 2026-12-08
+
+ACTUAL OUTCOME
+The full native v6 comparison completed on Ubuntu: 32 development and 64 holdout
+numerical cases plus rendering, 72 paired trials including 12 warmups, and 12
+fresh holdout arm worker processes (full and selected for six samples each).
+Experimental controls met: True. Selection caught 25 of 25 full-rejection
+observations, with 0 misses, 0 false rejections and 0 inconclusive observations.
+The deliberately unregistered field still leaves 5 unknown dependency trials.
+
+Setup-inclusive allocated cold campaign walls were 407.953s full and 337.011s
+selected. The aggregate signed reduction was 17.39% (stored basis points 1738),
+below the unchanged 30% target, although every paired sample was faster. Manual
+preparation/review costs were not recorded and remain unknown. Strict H2
+supported: False; retain full retesting: True.
+
+This is lower than the Windows v6 result of 24.601%. The two runs used different
+hosts, operating systems and measured setup charges, so the difference is not a
+causal cross-platform claim; each result is compared only with its own
+full-retesting arm.
+
+HOST
+Ubuntu 26.04 LTS (Resolute Raccoon), kernel 7.0.0-14-generic x86_64.
+11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz, 2 logical CPUs, 3.3 GiB RAM.
+CPython 3.12.16, torch 2.9.1+cpu, lock sha256:
+5879f8ba4daea36f0e49f61f26e299afd269b96e174111563d81c515ea2f6ede.
+The inventory outside this package is not a controlled experiment host; no
+power/standby or background-load record was captured.
+
+COMMAND (bash; run from the clean project copy)
+  /home/ubuntu/stateabi-lockcheck/bin/python scripts/run_selection_study.py \
+    --version v6 --out /home/ubuntu/stateabi-campaigns/t10-v6-linux-20261208 \
+    --lock locks/linux-cp312-x86_64.txt
+Exit: 1 (expected: completed experiment, strict H2 unsupported);
+COMPLETE present: True. Command start was 15:15:23Z and exit was 15:20:06Z
+(283 s); design.json was created at 15:15:27Z and COMPLETE.json at 15:20:04Z.
+Post-run readback (exit 0):
+  /home/ubuntu/stateabi-lockcheck/bin/python scripts/run_selection_study.py \
+    --read /home/ubuntu/stateabi-campaigns/t10-v6-linux-20261208
+
+FROZEN DESIGN AND IDENTITY
+Version: selection-reference-study.v6; pool: native.
+Native seeds: development 6113207; holdout 8113207; model seed 42.
+Five measured repetitions plus one warmup per arm; centered limit 0.0001; KL
+limit 0.0000001; continuation length 4.
+Length schedule: 2/8/16/32/64/128/256/2/8/32/128/64 (no one-token prefixes).
+Design ID: sha256:dce7f600ecd17d335ecaa4d96c99706a4b35e90d7c29eabb9675108fafe110e3
+(unchanged from the Windows v6 design).
+Harness digest: sha256:173492e14ce2405a99b9e9a1ee4a891ff5ceda3201b7a0fbfd114da1354bc5ce
+Producer fingerprint: sha256:1dace5c73365303d5c94e45e6833380e294d673105cb01187efcc7686d07800a
+Holdout reservation: sha256:37cbc0ade2fc33b103558caf4145595b80ddec0dfd1a0ed35e149094fe5d4686
+Registered evidence files: 272.
+Source/harness identity differs from the Windows run because the Ubuntu native
+measurement branches changed the source tree; this is a fresh v6 campaign, not a
+reuse of Windows evidence.
+
+COLD CAMPAIGN SAMPLES (setup-inclusive allocated software wall, seconds)
+  full:      81.624  81.990  81.753  80.897  81.690   total 407.953
+  selected:  66.841  67.698  68.413  66.895  67.164   total 337.011
+  paired delta: 14.783  14.291  13.340  14.002  14.525
+  aggregate signed reduction: 17.39% (target 30%, faster in every sample)
+
+These are allocated per-sample costs, not the command's elapsed wall. Common
+parent startup, fixture and scenario preparation are charged once per campaign
+sample in each arm even though the parent actually prepares them once; warmups
+are likewise charged in every sample and never amortized. The command itself ran
+283 s. Allocated totals are the frozen v6 cost basis, so 17.39% is not an
+elapsed-time, latency or total-engineering saving.
+
+HOLDOUT OBSERVATIONS (five measured repetitions; warmups excluded)
+Columns: full rejections / caught / missed / unclear / unknown trials /
+full branch median s / selected branch median s.
+file_truncated        5  5  0  0  0   0.767   0.104
+kv_swap               5  5  0  0  0   0.765   0.097
+layer_swap            5  5  0  0  0   0.786   0.092
+observer_omission     5  5  0  0  0   0.766   0.810
+roundtrip_layout      0  0  0  0  0   0.774   0.081
+thread_change         0  0  0  0  0   0.827   0.890
+thread_change_fault   5  5  0  0  0   0.824   0.865
+unknown_field         0  0  0  0  5   0.765   0.833
+
+Branch medians exclude each worker's own cold setup and process startup.
+Rejections are five known synthetic mechanisms repeated five times on
+holdout.063, not independent real-world bugs. No negative scenario was removed.
+The runtime transition and corrupted-transition controls executed completely
+fresh in both arms; the observer-omission control produced five reconciled full
+retests.
+
+COLD-PROCESS MEASUREMENT
+Common parent startup charge per sample: 4.181s wall. Common fixture preparation
+was 0.525s (development) and 0.553s (holdout); holdout scenario preparation
+ranged from 1.680s to 6.908s. Selected-only baseline preparation added 3.076s
+(development) and 3.402s (holdout). Warmup arm process walls were 31.279s full
+and 15.844s selected; measured worker process walls were about 13.7-16.8s.
+Warmups are charged once per sample and never amortized.
+
+Per-arm process-lifetime peak resident memory medians were 267.40 MiB full and
+271.40 MiB selected (maxima 267.65/271.64 MiB); warmup peaks were 266.14/271.46
+MiB. Separate processes isolated the arm samples but did not show a memory
+saving for selection.
+
+LIMITATIONS
+1. No operator review records were supplied. Review effort is unknown, so 17.39%
+   excludes a real cost and is not a total-cost claim.
+2. The unregistered-field negative control leaves 5 unknown dependency trials;
+   complete coverage is not established.
+3. Even with zero review time, 17.39% is below the unchanged 30% target.
+4. Arms are separate processes on one 2-vCPU VM; this is not an independent host,
+   serving engine, natural-change population or production qualification.
+5. The frozen cost accounting charges common setup and warmups in every sample;
+   allocated totals (407.953s/337.011s) exceed the 283 s command elapsed time.
+   Treat 17.39% as an accounting result, not measured latency savings.
+6. The Windows 24.601% result used a different host and different measured setup
+   charges. Do not treat the difference as an OS speedup or slowdown.
+7. T11 remains blocked and T12 remains planned/not run. No upload, publication,
+   outreach or external disclosure occurred.

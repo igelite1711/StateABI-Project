@@ -1,0 +1,128 @@
+StateABI T02 schemas and T03 deterministic coverage — actual run record, 2026-12-07
+
+Host and interpreter
+  Windows-11-10.0.26300-SP0, AMD64, Intel Core i5-1145G7.
+  CPython 3.12.10 (tags/v3.12.10:0cc8128); py -3.11 was unavailable.
+  CUDA unavailable; all runs native Windows CPU.
+
+Source changes under test
+  Added pydantic>=2.12,<3 to pyproject.toml.
+  Added src/stateabi/schemas.py with strict versioned metadata models,
+  canonical model bytes/loading and JSON Schema export.
+  Added `python -m stateabi schema --out DIR` to cli.py.
+  Added tests/test_schemas.py and tests/test_determinism.py.
+  Updated tests/test_dependency_locks.py for the pydantic dependency closure.
+  No existing model, harness, tolerance or demo threshold was relaxed.
+
+T02 schema tests (development environment)
+  TEMP/TMP=.tmp .venv\Scripts\python.exe -m pytest -q tests/test_schemas.py
+    Result: 19 passed, 1 cache warning, exit 0.
+  TEMP/TMP=.tmp .venv\Scripts\python.exe -m pytest -q tests/test_cli.py tests/test_schemas.py
+    Result: 22 passed, 1 cache warning, exit 0.
+  .venv\Scripts\python.exe -m stateabi schema --out .tmp\schemas
+    Result: exit 0; exported five schema files.
+    aggregate-report.schema.json        4,156 bytes
+      SHA-256 B269A3CF602835E6A280FA941DDE791DC6144069B02092771C571DE796F671FC
+    environment-fingerprint.schema.json 3,034 bytes
+      SHA-256 8AF76D38F609A05B3CA1D72E24B5A743EAA419574698D8E57120252D75254DE9
+    evidence.schema.json                7,377 bytes
+      SHA-256 AB035D89964BCBFFE024CCC96B973DBC49D2BD863AF7C4F91FDD8D00D73BC9A5
+    policy.schema.json                  3,235 bytes
+      SHA-256 C61F4A1DDFB43560AC01C600E643BF4B2A5A94F3261456244A268500C9997F8B
+    state-manifest.schema.json          4,177 bytes
+      SHA-256 31236BB7E15E135DC81CD10D3384336CCAC5B1736AB72D21B2F0F01F1D60F7AE
+  Schema identity: JSON Schema draft 2020-12; `$id` values use
+  urn:stateabi:schema:0.1:<name>. Schema version is the literal "0.1".
+  Unknown fields, wrong IDs and wrong schema versions are rejected by models.
+
+T03 deterministic model tests (development environment)
+  TEMP/TMP=.tmp .venv\Scripts\python.exe -m pytest -q tests/test_determinism.py
+    Result: 32 passed, 1 cache warning, exit 0.
+  Covered: model digest repeatability and seed sensitivity; repeated full-path
+  and cache-digest equality; separate first-token boundary protocol (import
+  P[:-1], feed P[-1] to restored and clean paths) at multiple seeds/prefixes;
+  step-vs-full alignment at every position for lengths 1, 8, 31, 64 and 127;
+  maximum 272-position boundary plus step/full cache alignment; valid token
+  bounds 0 and 63; invalid tokens -1, 64, bool, float, string and None; empty
+  and overlong sequences; malformed cache dtype/shape/nonfinite/list/geometry;
+  verification across prefix lengths 1, 8, 32, 64 and 128; repeatable
+  capture/verify and repeated demo runs with thread-count restoration.
+
+Dependency lock refresh (required by the pydantic dependency)
+  Resolution report:
+    .venv\Scripts\python.exe -m pip install --dry-run --ignore-installed
+      --only-binary=:all: --index-url https://pypi.org/simple
+      --report .dependency-work/windows-cp312-amd64.t02.report.json
+      https://download-r2.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-win_amd64.whl
+      numpy==2.3.5 pytest==9.2.0 packaging==26.4 setuptools==84.2.1
+      pip==26.3 pydantic==2.14.4 wheel
+    Result: exit 0; 23 distributions would be installed.
+    Report SHA-256 A82EC508F41915331DACC55DFE9985C5998E0EDD16FFF6EBBAE6BDE7D4656C27.
+  Candidate conversion:
+    .venv\Scripts\python.exe scripts\lock_dependencies.py
+      .dependency-work\windows-cp312-amd64.t02.report.json
+      --out .dependency-work\windows-cp312-amd64.t02.candidate.txt
+    Result: exit 0.
+  Accepted replacement: locks/windows-cp312-amd64.txt
+    SHA-256 16850FFBDABA6B091ACF9683C74D0300E7F41475F943951EA42C26D0361075CD.
+    Previous T01 lock retained for comparison at
+    .dependency-work/windows-cp312-amd64.t01.accepted.txt (local, not source),
+    SHA-256 8D9B8F1EE537B273C959B6EB06355BF7C679B698CF7326BE4FC9A0378C84AAF1.
+  Lock converter tests:
+    TEMP/TMP=.tmp .venv\Scripts\python.exe -m pytest -q tests/test_dependency_locks.py
+    Result: 40 passed, 1 cache warning, exit 0.
+    Synthetic fixture now includes pydantic, pydantic-core, typing-extensions,
+    typing-inspection and annotated-types with their closure relationships.
+
+Hash-checked wheelhouse and clean installation
+  .venv\Scripts\python.exe -m pip download --no-cache-dir
+    --index-url https://pypi.org/simple
+    --extra-index-url https://download.pytorch.org/whl/cpu
+    --dest .dependency-work\wheels-t02 -r locks\windows-cp312-amd64.txt
+    Result: exit 0; 23 wheels downloaded, including torch 2.9.1+cpu.
+  .venv\Scripts\python.exe -m venv .venv-lock-check-t02
+    Result: exit 0. Host-only runtime DLLs and sitecustomize.py were copied into
+    this disposable venv; they are not in the lock.
+  .venv-lock-check-t02\Scripts\python.exe -m pip install --no-index
+    --find-links .dependency-work\wheels-t02 -r locks\windows-cp312-amd64.txt
+    Result: exit 0.
+  .venv-lock-check-t02\Scripts\python.exe -m pip install --no-index --no-deps
+    --no-build-isolation -e .
+    Result: exit 0.
+  .venv-lock-check-t02\Scripts\python.exe -m pip check
+    Result: "No broken requirements found." exit 0.
+  Installed versions: torch 2.9.1+cpu, numpy 2.3.5, pydantic 2.14.4,
+    pydantic-core 2.50.5, annotated-types 0.8.0, typing-inspection 0.4.5,
+    typing-extensions 4.16.0, pytest 9.2.0, packaging 26.4, setuptools 84.2.1,
+    pip 26.3, wheel 0.48.0, CUDA unavailable.
+
+Full clean-environment regression
+  TEMP/TMP=.tmp .venv-lock-check-t02\Scripts\python.exe -m pytest -q
+    Result: 131 passed, 1 cache warning, exit 0.
+  .venv-lock-check-t02\Scripts\python.exe -m stateabi demo
+    Result: exit 0; expected_outcomes_met true; valid qualified/OK, wrong
+    prefix E_PREFIX, stale digest E_INTEGRITY, coherent modified cache E_NUMERIC.
+  .venv-lock-check-t02\Scripts\python.exe -m stateabi schema
+    --out .dependency-work\schemas-lock-check-t02
+    Result: exit 0; five schema files exported.
+  TEMP/TMP=.tmp .venv-lock-check-t02\Scripts\python.exe scripts/check.py
+    Result: exit 0; 131 tests and demo succeeded in the clean environment.
+
+Host-specific remediation (not project dependencies)
+  System32 MSVCP140.dll is 14.0.23026.0. The disposable validation venvs use a
+  venv-local sitecustomize.py to preload newer runtime DLLs from the venv's
+  Scripts directory; this is host remediation, not a project or lock dependency.
+  Default user temp is not readable by pytest (WinError 5); runs set
+  TEMP/TMP=D:\DEV\StateABI-Project\.tmp. .pytest_cache remains unwritable and
+  produces one cache warning that does not affect test results.
+
+Scope limits
+  - Windows CPython 3.12 AMD64 only. No Linux or macOS lock was resolved,
+    installed or tested; WSL is not installed.
+  - The no-index install proves local package acquisition, not OS-level network
+    isolation. No network-disabled test/demo process was executed.
+  - Schemas validate metadata objects; they are not a disk artifact format,
+    signature, deployment authorization or production qualification.
+  - T04 was not started. The demo remains a synthetic trusted in-memory
+    experiment; no real-model interoperability, security, performance, patent,
+    compatibility or commercial claim is supported.

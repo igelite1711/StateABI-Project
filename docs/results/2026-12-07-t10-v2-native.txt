@@ -1,0 +1,156 @@
+StateABI T10 v2 — full native Windows campaign, 2026-12-07
+
+Completed default design: True; expected experimental controls met: True.
+H2 supported: False; retain full retesting: True.
+Measured holdout full-rejection observations: 20; caught: 15; missed: 5.
+Unclear test observations: 320; manual review costs known: False.
+These are repeated observations of reserved synthetic cases, not independent failures or a population detection rate.
+
+Execution and fixed inputs
+Project: D:\DEV\StateABI-Project
+Capsule: D:\DEV\StateABI-Project\.check-runs\t10-v2-native-capsule-20261207
+Capsule ID: sha256:c28a5a971909ab01e6e117d7702761989509d58114bc1f4e9da7766bff2be56a
+Campaign: D:\DEV\StateABI-Project\.check-runs\t10-v2-native-20261207-ac
+Protocol: selection-reference-study.v2; no reduced-scope override.
+32 development / 64 distinct holdout prefixes; four development and seven holdout scenarios.
+One warmup plus five measured pairs per scenario: 66 pairs total, 55 measured, 11 warmups.
+Full arms contain 33 development / 65 holdout tests, including one render test.
+Limits unchanged: centered error 0.0001, KL 0.0000001, exact top-1, three clean repeats.
+Started UTC: 2026-12-07T15:37:49.462836+00:00
+Ended UTC: 2026-12-07T16:18:13.976040+00:00
+Whole child-process elapsed: 2424.513s (both splits/arms and research overhead; not a single-strategy deployment cost).
+Campaign exit: 1; COMPLETE.json present: True.
+Exit 1 preserves a completed negative comparison; it is not an incomplete run in this record.
+No manual-review options were supplied because no measured durations were available. Unknown is not zero.
+PYTHONDONTWRITEBYTECODE=1; PYTHONPATH=<capsule>/project/src; working directory=<project>.
+Exact campaign argv:
+["D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-capsule-20261207\\project\\scripts\\run_selection_study.py", "--out", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-20261207-ac", "--lock", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-capsule-20261207\\inputs\\dependencies.txt"]
+
+Environment
+CPython 3.12.10 AMD64; existing .venv-lock-check-t04; accepted Windows CPU lock.
+torch==2.9.1+cpu; numpy==2.3.5; pydantic==2.14.4; safetensors==0.8.0. Installed-set identity was checked by the native producer fingerprint.
+Selected lock SHA256: 546baf54328020a5f85311644808d75d275bc91f0e2deb21867669ee49bdac82
+{"CPU": [{"Name": "11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz", "NumberOfCores": 4, "NumberOfLogicalProcessors": 8}], "OS": {"Caption": "Microsoft Windows 11 Pro", "Version": "10.0.26300", "BuildNumber": "26300"}, "MemoryBytes": 16844550144}
+The existing venv-local MSVC preload remains in use and is included in the capsule inventory.
+No new dependency installation, network/model download or global OS change was required.
+The benchmark ran without another task-owned Python test workload; normal desktop activity was not isolated.
+The runner requested system/display wakefulness only while the campaign ran, then cleared that request.
+Awake request cleared after execution: True.
+Windows power-event review for the final run is retained alongside its status and logs.
+All 82 power samples reported AC online: True; battery-saver flags: [0]; standby entries during the final run: 0.
+Power was sampled by the parent runner at startup, every 30 seconds and completion; short unobserved transients are not ruled out.
+API reference: https://learn.microsoft.com/en-us/windows/desktop/api/winbase/nf-winbase-setthreadexecutionstate
+Power-status API: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getsystempowerstatus
+
+Preserved interrupted attempt (not pooled with the final campaign)
+The first directory, .check-runs/t10-v2-native-20261207, contains an incomplete attempt interrupted by Windows standby.
+Kernel-Power events 506/507 record standby at 15:11:53 and resume at 16:03:40 local time, plus a later standby interval.
+Its roundtrip_layout.1 full arm recorded 3159.473s wall versus 71.297s CPU; using that pause as selection savings would be misleading.
+Stopped only that verified benchmark child; retained its partial files, status and .interruption.json without a COMPLETE marker.
+Restarted the ENTIRE unchanged default campaign in the separate -awake directory; no selected outlier deletion or protocol tuning.
+The temporary awake request does not change the system power plan.
+The read-only powercfg /requests diagnostic required administrator privileges and was unavailable; the scoped Win32 call returned success.
+
+Retained mixed-power campaign and primary external-power replication
+The -awake campaign completed, but the battery fell to 20%. At the operator's request the owner connected external power.
+Recorded power was offline at 17:23:18 and online at 17:24:17 local time during file_truncated; subsequent execution accelerated markedly.
+Mixed-power controls met: True; H2 supported: False. Its semantic readback passed separately.
+Before inspecting its aggregate cost result, declared a fresh ENTIRE default-protocol replication on external power, using the same unchanged capsule and a new -ac directory.
+All primary tables below use only the -ac campaign. Neither earlier attempt was pooled into its counts or timings; no individual outlier was deleted.
+The same reserved inputs/operators were repeated for operational reasons, without threshold/selector tuning. They are not additional independent holdout evidence.
+
+Holdout detection (five measured repetitions; warmups excluded)
+family | full rejections | caught | missed | unclear | unresolved-coverage trials | selected/inherited tests per pair
+file_truncated | 5 | 5 | 0 | 0 | 0 | 2/63
+kv_swap | 5 | 5 | 0 | 0 | 0 | 2/63
+layer_swap | 5 | 5 | 0 | 0 | 0 | 2/63
+observer_omission | 5 | 0 | 5 | 0 | 0 | 0/65
+roundtrip_layout | 0 | 0 | 0 | 0 | 0 | 0/65
+thread_change | 0 | 0 | 0 | 320 | 0 | 65/0
+unknown_field | 0 | 0 | 0 | 0 | 5 | 65/0
+
+Every scenario remains in the acceptance decision, including observer omission, matching inconclusive results and unknown coverage.
+The observer-omission fault changes the target cache while hiding that input change from the dependency observer.
+Expected control behavior is a separate diagnostic; it cannot override the negative H2 decision.
+All rejecting holdout interventions target holdout.063; repetitions do not create new independent defects.
+False rejection observations: 0.
+Verified full-fallback trials: 5; unresolved coverage still fails acceptance.
+
+Holdout branch costs in seconds (median / p95 of five; branch costs exclude the separately charged setup)
+family | full wall | selected wall | full CPU | selected CPU
+file_truncated | 20.222 / 21.265 | 14.069 / 14.230 | 19.719 / 20.672 | 13.641 / 13.891
+kv_swap | 19.767 / 20.403 | 13.444 / 13.590 | 19.438 / 19.844 | 13.141 / 13.203
+layer_swap | 19.775 / 20.539 | 14.221 / 14.623 | 19.250 / 20.172 | 13.922 / 14.328
+observer_omission | 20.017 / 20.396 | 13.194 / 14.647 | 19.484 / 19.875 | 12.875 / 14.312
+roundtrip_layout | 20.142 / 20.401 | 13.765 / 14.493 | 19.750 / 20.094 | 13.547 / 14.188
+thread_change | 12.966 / 13.814 | 13.495 / 13.901 | 12.641 / 13.422 | 13.141 / 13.500
+unknown_field | 20.354 / 22.574 | 21.258 / 21.464 | 19.953 / 21.531 | 20.594 / 20.812
+
+Measured software cost of one seven-change holdout campaign, including allocated setup and warmups
+pair | full seconds | selected seconds | full-minus-selected seconds
+1 | 368.472 | 330.115 | 38.357
+2 | 370.860 | 329.679 | 41.181
+3 | 365.211 | 326.569 | 38.642
+4 | 371.831 | 329.155 | 42.676
+5 | 367.172 | 325.773 | 41.400
+full: wall median 368.472s, p95 371.831s; CPU median 359.234s, p95 361.891s.
+selected: wall median 329.155s, p95 330.115s; CPU median 320.062s, p95 320.625s.
+Aggregate allocated software wall: full 1843.547s; selected 1641.290s; signed reduction 10.971%.
+Recorded gate basis points: 1097; required reduction: 30%; faster in every measured pair: True.
+Charged setup/warmups per sample: full 235.655s; selected 225.136s.
+Selected-only holdout baseline acquisition: 20.427s.
+Setup was physically measured once, then allocated once to EACH seven-change sample; repetitions are not extra changes for amortization.
+These totals are allocated strategy costs, not the sum of physical elapsed time for this experiment.
+Manual review/preparation is unknown and excluded from these numeric totals. They are not total ownership costs.
+The protocol's common-startup clock begins inside run_campaign, after interpreter startup and module imports.
+Branch clocks include before/after inspection, numerical execution, planning/inheritance where applicable, and exclusive fsynced output persistence.
+Development, full-oracle comparison bookkeeping, preinstalled software/downloads and general engineering are outside these strategy totals.
+Maximum measured process-lifetime resident peak: 524832768 bytes (500.52 MiB).
+This shared-process lifetime peak cannot establish separate per-arm peak-memory savings. With five samples, nearest-rank p95 is the maximum.
+
+Recorded acceptance checks
+571 passed, 16 skipped, 42 subtests passed in 149.44s (0:02:29)
+SKIPPED [1] .check-runs\t10-v2-native-capsule-20261207\project\tests\test_artifacts.py:272: Directory symlinks are unavailable on this host
+SKIPPED [5] .check-runs\t10-v2-native-capsule-20261207\project\tests\test_gpt2.py:29: Set STATEABI_GPT2_DIR to the verified local checkpoint for real-model tests
+SKIPPED [1] .check-runs\t10-v2-native-capsule-20261207\project\tests\test_gpt2.py:43: Set STATEABI_GPT2_DIR to the verified local checkpoint for real-model tests
+SKIPPED [1] .check-runs\t10-v2-native-capsule-20261207\project\tests\test_gpt2.py:54: Set STATEABI_GPT2_DIR to the verified local checkpoint for real-model tests
+SKIPPED [1] .check-runs\t10-v2-native-capsule-20261207\project\tests\test_gpt2.py:68: Set STATEABI_GPT2_DIR to the verified local checkpoint for real-model tests
+SKIPPED [3] .check-runs\t10-v2-native-capsule-20261207\project\tests\test_gpt2.py:78: Set STATEABI_GPT2_DIR to the verified local checkpoint for real-model tests
+SKIPPED [4] .check-runs\t10-v2-native-capsule-20261207\project\tests\test_gpt2.py:95: Set STATEABI_GPT2_DIR to the verified local checkpoint for real-model tests
+readback: exit 0, elapsed 37.950s.
+["D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-capsule-20261207\\project\\scripts\\run_selection_study.py", "--read", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-20261207-ac"]
+mixed-power-readback: exit 0, elapsed 39.118s.
+["D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-capsule-20261207\\project\\scripts\\run_selection_study.py", "--read", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-20261207-awake"]
+capsule-before-tests: exit 0, elapsed 2.838s.
+["D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "-m", "stateabi.workflows", "check-capsule", "--capsule", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-capsule-20261207", "--expected-id", "sha256:c28a5a971909ab01e6e117d7702761989509d58114bc1f4e9da7766bff2be56a"]
+reference-tests: exit 0, elapsed 150.537s.
+["D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "-m", "pytest", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-capsule-20261207\\project\\tests", "-q", "-ra", "--basetemp", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-final-pytest", "-o", "cache_dir=D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-final-pytest-cache"]
+demo: exit 0, elapsed 2.290s.
+["D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "-m", "stateabi", "demo"]
+dependencies: exit 0, elapsed 0.808s.
+["D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "-m", "pip", "check"]
+capsule-after-tests: exit 0, elapsed 2.942s.
+["D:\\DEV\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "-m", "stateabi.workflows", "check-capsule", "--capsule", "D:\\DEV\\StateABI-Project\\.check-runs\\t10-v2-native-capsule-20261207", "--expected-id", "sha256:c28a5a971909ab01e6e117d7702761989509d58114bc1f4e9da7766bff2be56a"]
+Reference skips are reported verbatim in the .pytest.log; optional GPT-2 tests are outside this reference-only campaign.
+Semantic readback reproduced the stored result exactly, recomputing plans, provenance, comparisons and setup accounting.
+COMPLETE.json registers 217 JSON evidence records; it is a trusted-local consistency check, not producer authentication.
+result.json SHA256: af89e102200e7207aeeed2a04759c416135cfbd308418d21c2db8f264a34dd87
+COMPLETE.json SHA256: 3d6ef3ef5f817ea28640900107e0f26e26b6dcf96d878f2dd87fff997f84165f
+Capsule validation passed before execution and again before/after the recorded final regression suite.
+Live src/stateabi, scripts, tests, configs, locks and pyproject.toml matched the frozen copy at documentation preparation.
+The six generated src/stateabi.egg-info metadata files are outside the capsule/source-checksum inventories; no additional source root was present.
+The full default campaign makes a separate reduced mechanics run unnecessary for this execution record.
+Logs and status/readback files are siblings of the campaign directory, so they do not alter its registered evidence.
+
+What still needs work
+1. Keep full retesting as the default: the observer-omission miss demonstrates that this observer/catalog cannot support unconditional safe inheritance.
+2. Define and independently audit dependency coverage; unexplained changes require full fresh retesting. A revised selector/observer needs a new frozen study with fresh holdout inputs, not tuning against this result.
+3. Resolve changed-runtime identity with an explicit directional qualification study; matching inconclusive labels do not authorize inheritance.
+4. Record actual suite-preparation and dependency-review effort prospectively. Measure independent cold processes and isolate per-arm memory before broader cost claims.
+5. Obtain an independently reserved natural-change/failure set, multiple failure targets and representative workloads. Known synthetic operators and correlated repeats do not bound real-world missed-failure risk.
+6. GPT-2 selection, real library upgrades, other native platforms, external-engine KV import and production qualification remain unvalidated by this campaign.
+7. Profile identity measurement, validation and evidence assembly before proposing performance changes; preserve their checks and evaluate any optimization in a newly frozen study.
+Both arms use the shared T08 numerical probe and continuation engine; this is not an independent cross-engine oracle comparison.
+
+No runtime code, numerical threshold, dependency lock, T07 fresh-only qualification rule or stored campaign evidence was changed to obtain a passing outcome.
+The earlier implementation-only record remains historical; its interpreter-access limitation is superseded by this native execution.

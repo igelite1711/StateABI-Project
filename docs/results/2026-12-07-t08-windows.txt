@@ -1,0 +1,154 @@
+T08 native Windows reference study and CPU benchmarks — 2026-12-07
+
+Project: D:\DEV\StateABI-Project
+Interpreter: .venv-lock-check-t04\Scripts\python.exe
+Environment: existing CPython 3.12.10 AMD64 / Windows 11 build 26300,
+torch 2.9.1+cpu, numpy 2.3.5, pydantic 2.14.4, safetensors 0.8.0.
+Local elevated interpreter access used; no install/network service/model download.
+Originals retained in work/t08-before; guarded deployment preserved existing work.
+PYTHONDONTWRITEBYTECODE=1; existing check-runner temp/cache handling unchanged.
+
+BASELINE
+Command: .\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+Exit 0; 327 passed, 1 skipped in 57.81s; demo passed.
+
+STAGED CORRECTIONS
+First full staged runner: exit 1, 384 passed/1 skipped/3 failed in 70.33s.
+Generated threshold 0.000010 violated the canonical-decimal schema; normalized
+its serialization to 0.00001. Numeric formula, ceiling and tests were unchanged.
+Focused T08 rerun: exit 1, 59 passed/1 failed in 24.38s. A privacy substring
+assertion found the fault-name key prefix rather than raw tokens; replaced with
+exact case-descriptor field checks, not a relaxation of the privacy requirement.
+
+FINAL ORIGINAL-FOLDER TESTS
+Command: .\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+Exit 0; 387 passed, 1 skipped in 82.19s; all demo outcomes met.
+60 new T08 tests. Existing Windows directory-symlink privilege skip remains.
+No source changed after this run; only documentation, results and frozen config
+were added. Native benchmarks started after tests and other checks finished.
+
+SCHEMA/DEPENDENCY CHECKS
+python -m pip check: exit 0, No broken requirements found.
+python -m stateabi schema --out <scratch> against T07 backup and current source:
+both exits 0, all five exported schemas byte-identical.
+Original reference-policy-v1.json and lock bytes unchanged. Lock SHA256:
+546baf54328020a5f85311644808d75d275bc91f0e2deb21867669ee49bdac82
+
+NATIVE STUDY AND BENCHMARK COMMAND
+.\.venv-lock-check-t04\Scripts\python.exe scripts/run_study.py --out .check-runs/t08-native-20261207 --lock locks/windows-cp312-amd64.txt --benchmarks
+Exit 0. Native measurements; no runtime-byte test substitute.
+Plan ID: sha256:40e5cdc3f31e42f6e1bde0f94a1ac7491b3c99937c1894cf3de975dd5178e4d4
+Calibration ID: sha256:9fae0a8748a25916e8a7f1f3149ac40185de0e96464913f24cfce99f91d78d6e
+Full holdout policy ID: sha256:36b444f0dad24d23ae61436841370dbb1405f515830910374ad1282c5b17fcf9
+Measured development maximum centered error: 6.132759153842926025390625E-7
+Measured development maximum KL: 1.812511880256217208719389522020293270543334074318408966064453125E-14
+Frozen centered limit: 0.00001; KL: 0.000000000001.
+Three exact clean repeats and exact top-1 required; holdout excluded from fitting.
+32 development / 64 holdout prefixes; 466 matrix rows; zero unexpected outcomes.
+False approvals 0/273 negative cases; false rejects 0/128 positive controls.
+64 tiny-shift characterizations qualified, excluded from negative denominator.
+One intended inconclusive runtime-field mismatch. Numerical metrics rejected
+66 coherent faults with unchanged teacher-forced top-1 at all compared steps.
+Real identity was stable before/after batch. Four metadata identity rows are
+explicit mismatch injections, not actual upgraded runtime measurements.
+
+BENCHMARKS
+Four workers, sequential, one discarded warmup plus five retained samples each.
+128-token repeated prefix, eight continuation tokens, one CPU thread.
+All full-policy runs qualified, committed and read back six immutable reports
+(warmup plus samples). Timing/memory scope and limitations: docs/BENCHMARKS.md.
+Raw samples/environment: docs/results/2026-12-07-t08-benchmarks.json.
+
+| Mode | Median wall (ms) | p95 wall (ms) | Median CPU (ms) | p95 CPU (ms) | Worker peak resident (MiB) |
+|---|---:|---:|---:|---:|---:|
+| metadata_only | 116.526 | 136.246 | 109.375 | 125.000 | 467.34 |
+| numerical_only | 62.679 | 66.825 | 62.500 | 62.500 | 467.37 |
+| fingerprint_only | 8911.355 | 9372.929 | 8703.125 | 9031.250 | 467.59 |
+| full_policy_report | 44399.304 | 49551.335 | 42765.625 | 47906.250 | 487.61 |
+
+SOURCE INVENTORY
+Regenerated with scripts/checksums.py --write after result/documentation review;
+verified in the original project using scripts/checksums.py before completion.
+
+LIMITS
+Trusted/quiescent Windows tiny CPU FP32 reference only. Batch research is not T07
+fresh evidence; normal identity APIs remain unchanged. Calibration excluded
+holdout from fitting but was not independently blinded (reduced regression tests
+exercise some of the same cases). No numerical rule/label was tuned afterward.
+Correlated faults provide no general independent-trial risk bound. Memory is
+worker-lifetime native resident high-water mark, not per-call memory or a cap.
+Warm filesystem effects, CPU frequencies and background host load uncontrolled.
+No DBSQ speedup, real-model calibration or production authority is established.
+Hosted CI/OS-enforced offline proof remain unverified. T09 real-model work,
+independent engines/platforms, realistic upgrades, DBSQ, authentication and
+isolation remain future work. Old artifacts need recapture after source changes.
+
+CAPTURED FINAL TEST/DEMO OUTPUT
+
+Check scratch directory: D:\DEV\StateABI-Project\.check-runs\run-q9fv_mop
+...................s.................................................... [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 55%]
+........................................................................ [ 74%]
+........................................................................ [ 92%]
+............................                                             [100%]
+387 passed, 1 skipped in 82.19s (0:01:22)
+{
+  "status": "experimental_demo_only",
+  "model": "tiny_untrained_cpu_fp32",
+  "valid_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 4.76837158203125e-07,
+      "max_centered_error": 4.6126660890877247e-07,
+      "kl": 1.0137098191770395e-14,
+      "top1_equal": true
+    },
+    "verdict": "qualified",
+    "reason": "OK"
+  },
+  "wrong_prefix": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_PREFIX"
+  },
+  "stale_digest": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_INTEGRITY"
+  },
+  "deliberately_modified_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 1.120347648859024,
+      "max_centered_error": 1.1126151510397904,
+      "kl": 0.07737279682874497,
+      "top1_equal": false
+    },
+    "verdict": "rejected",
+    "reason": "E_NUMERIC"
+  },
+  "expected_outcomes_met": true,
+  "limitations": [
+    "trusted in-memory inputs only",
+    "shared model implementation",
+    "no production qualification",
+    "no DBSQ or cross-engine comparison"
+  ]
+}

@@ -1,0 +1,125 @@
+HISTORICAL IMPLEMENTATION RECORD. The later full native campaign completed; its
+negative H2 result and actual validation are in 2026-12-07-t10-v2-native.txt.
+The startup restriction below describes the earlier session only.
+
+StateABI T10 v2: stricter comparison with full retesting
+Date: 2026-12-07
+Working directory: D:\DEV\StateABI-Project
+
+This record concerns implementation and dependency-free validation only. There
+is NO native v2 detection rate, setup-time measurement, or speedup result from
+this session. Concurrent workflow records use their own frozen source capsule;
+their native results do not validate subsequent T10 edits in this live folder.
+
+Environment actually executed:
+C:/Users/Edunite2serve/AppData/Local/antigravity/python/5a1c45aafcb841ee/python.exe
+--version -> Python 3.13.18, exit 0.
+-c "import platform, sys; print(sys.version); print(platform.platform()); print(platform.machine()); print(sys.executable)"
+-> 3.13.18 (main, Oct 26 2026, 14:10:48) [MSC v.1944 64 bit (AMD64)]
+-> Windows-11-10.0.26300-SP0; AMD64; executable as above. Exit 0.
+This interpreter is used only for standard-library tests, not as a substitute
+for the native accepted lock. It lacks pytest/native test dependencies.
+
+Native attempts (all before interpreter startup; no tests/model executed):
+& ./.venv-lock-check-t04/Scripts/python.exe scripts/check.py
+  Exit 1: No Python at '"C:\Users\Edunite2serve\AppData\Local\Programs\Python\Python312\python.exe'
+& ./.venv-lock-check-t04/Scripts/python.exe -m stateabi demo
+  Exit 1: same startup error.
+& ./.venv-lock-check-t04/Scripts/python.exe scripts/run_selection_study.py --out .check-runs/t10-v2-native --lock locks/windows-cp312-amd64.txt
+  Exit 1: same startup error; no v2 native campaign was created.
+& ./.check-runs/workflows-offline-final-env/Scripts/python.exe --version
+  Exit 1: same startup error. This alternative is named in the concurrent
+  workflow execution record; it does not provide an accessible native runtime
+  to this session either.
+.venv-lock-check-t04/pyvenv.cfg declares CPython 3.12.10 and that base path.
+That is configuration evidence, NOT an executed runtime version this session.
+
+Standard-library commands below all used this exact executable prefix:
+& 'C:/Users/Edunite2serve/AppData/Local/antigravity/python/5a1c45aafcb841ee/python.exe'
+with $env:PYTHONPATH = 'D:/DEV/StateABI-Project/src'. Arguments and actual outcomes:
+
+-m unittest discover -s tests -p test_selection.py -q
+  25 tests, 0.888s, OK, exit 0 (during implementation).
+-m unittest discover -s tests -p test_selection_protocol.py -q
+  First attempt: 17 tests in 0.063s, 1 failure + 3 errors, exit 1.
+  The new fixture incorrectly supplied a fresh smoke observation when its
+  unchanged plan inherited every original observation. Corrected the fixture
+  by omitting its original smoke record, forcing a legitimate fresh smoke run.
+  No selector/numerical assertion was relaxed to hide that error.
+  Corrected: 17 tests, 0.056s, OK, exit 0.
+-m unittest discover -s tests -p test_selection_readback.py -q
+  5 tests, 41.674s, OK, exit 0. These write explicit pure-record fixtures;
+  callback verdicts and stub memory are NOT model or benchmark evidence.
+-m unittest discover -s tests -p 'test_selection*.py' -q
+  48 tests in 38.117s, FAILED (errors=1), exit 1. The 47 dependency-free tests
+  passed; test_selection_reference could not import pytest in this stdlib
+  interpreter. Native reference tests were not executed. The final explicit
+  selection below avoids pretending that native module is available.
+-m unittest tests/test_selection.py tests/test_selection_protocol.py tests/test_selection_readback.py -q
+  47 tests, 24.337s, OK, exit 0.
+-m unittest discover -s tests -p test_selection_protocol.py -q
+  Final targeted rerun after tightening canonical design-type equality:
+  17 tests, 0.064s, OK, exit 0; includes rejecting boolean warmup counts.
+-m unittest discover -s tests -p test_research_tools.py -q
+  24 tests, 0.259s, OK, exit 0. Expected negative reproduction diagnostic printed.
+-m unittest discover -s tests -p test_check_runner.py -q
+  4 tests, 2.767s, OK, exit 0.
+-m py_compile src/stateabi/selection.py src/stateabi/selection_protocol.py src/stateabi/selection_study.py src/stateabi/selection_reference.py scripts/run_selection_study.py tests/test_selection.py tests/test_selection_protocol.py tests/test_selection_readback.py tests/test_selection_reference.py
+  Exit 0. Syntax compilation is not native execution.
+scripts/checksums.py
+  Exit 1: Source checksum inventory differs. Concurrent workflow files/docs and
+  this revision differ from the global inventory. It was not blindly regenerated
+  across unreviewed concurrent work. A separate reviewed-file v2 manifest records
+  this task; the old v1 manifest remains historical.
+
+Unique dependency-free coverage: 47 selection/protocol/readback tests plus 28
+existing research-tool/runner regressions, all passing in the commands above.
+Do not add repeated runs to that count. Native suite/demo/v2 campaign pending.
+
+Changed implementation:
+- src/stateabi/selection.py: explicitly versioned strict comparison outcomes;
+  missing/inconclusive selections cannot count as caught rejections; matching
+  inconclusive and unresolved coverage fail even if labels agree.
+- src/stateabi/selection_protocol.py (new): v2 frozen development/holdout
+  interventions, fixed design validation and setup accounting.
+- src/stateabi/selection_study.py: timed branch persistence, counts/denominators,
+  strict all-scenario gate, paired setup-inclusive campaigns and semantic readback.
+- src/stateabi/selection_reference.py: reserve intervention/input manifest before
+  observations, different held-out operators, actual setup ledgers, original
+  baseline charged only to selection, unchanged existing T08 probe reuse.
+- scripts/run_selection_study.py: review-time declarations and exit 1 for a
+  completed negative/unclear comparison. Readback exit 0 means integrity only.
+- tests/test_selection.py and tests/test_selection_reference.py: tightened gates
+  and new native expected controls; native assertions remain unexecuted here.
+- tests/test_selection_protocol.py and tests/test_selection_readback.py (new):
+  fail-closed outcomes, cost reversal after setup, no repetition amortization,
+  immutable held-out design, tampered/missing stored evidence and negative results.
+- README.md, docs/SELECTION.md, docs/IMPLEMENTATION-STATUS.md, docs/AUDIT.md,
+  docs/DECISIONS.md: current rules, conflict reconciliation and limitations.
+
+Decisions/limitations:
+1. V1 cannot establish the owner's requested result. Its prefix-only holdout,
+   setup exclusion and permissive agreement gate are explicitly superseded.
+2. V2 reserves different interventions, but uses known T08 primitives. It is not
+   independent blinding or evidence about previously unknown natural failures.
+3. Every holdout scenario counts. The deliberate omitted dependency and ordinary
+   strict thread-change gate are expected to prevent a broad positive H2 result;
+   expected-control success cannot override these failures.
+4. Setup measured once per process is charged once per paired campaign sample.
+   Repeated timing samples are not extra changes for cost amortization. Separate
+   original evidence acquisition, warmups and fsynced outputs are included.
+5. Missing manual review durations block a positive claim. Operator declarations
+   are not attestations. Preinstalled dependencies, general engineering and
+   research-ground-truth overhead are outside the software-run model.
+6. Sequential shared-process timings and lifetime memory are not independent cold
+   process/arm measurements. No population risk, performance or production claim.
+7. No original numerical threshold, T07 evidence semantics, T09 adapter, existing
+   lock or core assurance harness was changed. No upload, download, service,
+   dashboard, GPU requirement, publication or T11 work was introduced.
+
+Next required task:
+Run the native reference regression/demo, reduced v2 mechanics, default 32/64 v2
+campaign and semantic readback on a fixed source tree using the working pinned
+CPython 3.12 environment. Retain every negative finding and record real review
+costs. Separately obtain an independently reserved natural-change/failure set;
+do not claim this synthetic protocol supplies that independent evidence.

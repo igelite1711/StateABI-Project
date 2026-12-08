@@ -1,0 +1,121 @@
+StateABI T10-T12 integrated local review - 2026-12-08
+
+CURRENT OUTCOME
+T10 delivery is implemented and evaluated for the reference scope. The latest
+retained v6 campaign caught 25/25 rejection observations, zero missed,
+zero false rejections and zero inconclusive observations. AT-11 observed five
+unknown-field full fallbacks; AT-12 records the holdout comparison and costs.
+H2 remains unsupported: 24.601842% software savings against the unchanged 30%
+target, five deliberately unresolved dependency trials and unmeasured human
+review effort. Full retesting remains the default.
+
+V6 allocated aggregate wall totals: 1230.0995314 s full and
+927.4723846 s selected. Separate process peak medians
+were 487.64/488.71 MiB; no memory saving was observed. Power/standby was not
+recorded in the v6 run. Its seeds/length schedule and cost design differ from
+v5, so do not claim a causal v5-to-v6 speedup. Human review costs are unknown,
+not zero; these figures are software timings, not total engineering savings.
+The earlier v5 result remains 12.986667%, unchanged and historical.
+
+T11 has a pinned experiment design, local preflight and 23 new planning/intake
+regressions. Native execution remains blocked. The owner chose Windows only;
+the selected upstream SGLang/vLLM/LMCache target needs Linux and two NVIDIA GPUs.
+The current interpreter reports no serving-engine distributions and no NVIDIA
+inventory tool. A target-model contract, audited native import, independently
+observed reuse/recomputation, full-vocabulary observations, target calibration
+and native hash locks remain unimplemented. Supplied observations are not
+authenticated engine evidence; qualification_authority remains false.
+
+T12 has a preliminary public-source review, documented release-readiness hold,
+interview questions and a blank structured note template. Existing interview
+and operator materials are retained and linked. Interviews: 0/3, confirmed by
+the owner. No outreach or operator trial occurred. Prior-art and name/patent
+leads need official-register and qualified review. No clearance, novelty claim,
+customer validation, final project license or release authorization is implied.
+T11/T12 as whole milestones remain OPEN. Broader GPT-2 selection is deferred.
+
+WHAT WAS INTEGRATED
+New script: scripts/review_milestones.py, using existing v5/v6 semantic readers
+and create-once assessment storage. Exit zero means saved/read, never H2 support
+or native qualification. New config: configs/t11-cross-engine-plan-v1.json.
+New tests: tests/test_milestone_review.py and test_external_serving_boundary.py.
+New documents: docs/T10-CLOSEOUT.md, T11-CROSS-ENGINE.md, T12-REVIEW.md and
+CUSTOMER-DISCOVERY.md; configs/customer-interview-template-v1.json is blank.
+Six entry-point docs updated; existing T11 gap and T12 validation plan linked
+to the added design/research. The T12 packet and all existing v6 work remain.
+Package implementation, locks, policies and immutable campaigns are unchanged
+relative to the 159-file live snapshot used for this integration.
+
+CONCURRENT WORK PRESERVED
+The first copy guard found that live source had advanced from 150 to 159 files,
+including v6 cold-process measurement, review accounting and T11/T12 materials.
+It aborted before copying any file. A new isolated copy preserved all 159 current
+files, overlaid the nine nonconflicting additions, merged documentation, added
+v6 reader dispatch and reran the whole combined suite. This is not a rollback to
+v5. Both multitarget files and all prior evidence were retained. The new review
+does not claim to have run a new 72-pair benchmark; it semantically validates the
+completed v6 record with its existing reader (272 registered evidence files).
+
+ACTUAL VALIDATION
+Interpreter: D:\DEV\StateABI-Project\.venv-lock-check-t04\Scripts\python.exe
+Python 3.12.10, native Windows 11 AMD64.
+Before isolated edits: scripts/check.py in the original folder exited 0;
+639 passed, 16 skipped, 42 subtests in 590.67 s; demo outcomes met. Its retained
+stdout for run-s63a4sxg is archived here, supplementing the earlier external
+post-assessment record that did not have that stdout.
+
+Initial additions: 23 targeted tests passed in 11.51 s.
+First deep-path staged full run: 661 passed, 1 failed, 16 skipped, 42 subtests
+in 237.29 s; exit 1. Existing campaign mechanics hit a Windows path-length limit
+while creating state.safetensors; demo was not run after the failure. No check
+was relaxed. Short-temp retry: 662 passed, 16 skipped, 42 subtests in 201.08 s;
+demo outcomes met. Its command-session receipt was unavailable after continuation,
+so completion is supported by the retained summaries, not a separate exit receipt.
+Those tests covered v5 plus additions, not the later merged v6 source.
+
+FINAL MERGED FULL SUITE:
+  Working directory: C:\Users\Edunite2serve\Documents\Codex\stateabi-t10-t12-merged
+  PYTHONPATH=<that directory>\src; PYTHONDONTWRITEBYTECODE=1
+  python scripts/check.py
+  Exit: 0, independently saved in t10-t12-merged-tests.exit.
+  684 passed, 16 skipped, 42 subtests passed in 841.97 s.
+  Demo expected_outcomes_met=true; all four expected outcomes.
+The shorter staged root works with the unchanged check runner. The 16 skips
+remain the Windows directory-symlink case and optional GPT-2 numerical tests;
+no new skip was added. This is not a fresh GPT-2/native-engine campaign. Test
+durations are not benchmark results. Arbitrary Windows long-path handling is
+still a limitation, not a fix delivered by this integration.
+
+ASSESSMENT AND IMMUTABLE EVIDENCE
+First v5 assessment refused an output path containing '..', exit 1. Retry with
+an explicit absolute destination passed, exit 0; the old record is preserved.
+Merged v6 assessment passed, exit 0, and was read back after writing.
+Command: python scripts/review_milestones.py --campaign
+D:\DEV\StateABI-Project\.check-runs\t10-v6-native-20261208
+--out <fresh explicit local destination>.
+Local final record: .check-runs/t10-t12-review-20261208.
+record.json SHA-256: 13f28ba8211f1cfd46a517f97590fd5eea4b5063d0109868edbc36b85ed8580e
+v6 result.json SHA-256: d09d327bdd4f67d586fc4b811c22d9476a5ce1f58200c80671ba587c545ae6be
+v6 COMPLETE.json SHA-256: c8289981dcbf5fc35f12fa748ca883e2914bb2320de3c45fce36a564ff24a159
+Merged test-log SHA-256: 92d72443f0441907cc3624080f9770944a3ebc03cf41b538a396a4a19eafa9d1
+Read: python scripts/review_milestones.py --read <assessment directory>.
+Hashes protect local integrity, not authenticity or hostile-host attestation.
+
+DEPLOYMENT AND FOLLOW-UP RECORDS
+Guarded copying checks the complete current 159-file inventory before edits,
+backs up replaced files, checks every copied hash and regenerates the source
+inventory. It refuses any package/lock change relative to that snapshot.
+.check-runs/t10-t12-deployment-20261208 holds previous documents, the prior
+inventory, both generations of assessment/test logs and deployment.json.
+Post-copy tests, readback and integrity checks are recorded there separately in
+post-copy-checks.log and post-copy-integrity.json. New source inventory: 169 files.
+No historical campaign directory or result was edited.
+
+REMAINING WORK
+T10: broader independent changes and models, measured operator effort, complete
+reviewed dependencies and an honest fully costed comparison before changing the
+default. T11: native integration and actual evidence on a suitable target host.
+T12: three interviews, independent operator trial, official IP/name/license
+review and an evidence-based owner decision. The new docs specify each gate.
+No remote host, OS installation, engine/model download, public release or
+message to a prospective customer was performed.

@@ -1,0 +1,1 @@
+{"version":"gpt2-synthetic-recipe.v1","prefix":[1,3,5,7],"continuation":[2,4],"protocol":"continuation","fault":"value_shift","tolerance":"0.001","kl_limit":"0.00000001","clean_repeats":3}

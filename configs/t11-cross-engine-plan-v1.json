@@ -1,0 +1,28 @@
+{
+  "version": "cross-engine-experiment-plan.v1",
+  "status": "design-only",
+  "source_reference": {
+    "url": "https://github.com/LMCache/LMCache/tree/dev/examples/kv_cache_reuse/share_across_engines",
+    "readme_git_blob": "59eefbd68d7fa77ea40261c54a222c28174fb051",
+    "verifier_git_blob": "2a930212cfb8e3cacffdfe8ff670b537c0839f5b"
+  },
+  "engines": {
+    "producer": {"name": "sglang", "version": "0.5.15.post1"},
+    "consumer": {"name": "vllm", "version": "0.25.1"},
+    "cache": {"name": "lmcache", "version": "0.5.1"}
+  },
+  "model": {
+    "repository": "Qwen/Qwen2.5-32B-Instruct",
+    "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+  },
+  "requirements": {"system": "Linux", "minimum_nvidia_devices": 2},
+  "unimplemented_acceptance": [
+    "target-model-state-contract",
+    "audited-native-import-hook",
+    "independent-import-and-recomputation-instrumentation",
+    "full-vocabulary-teacher-forced-observations",
+    "target-dtype-calibration-and-frozen-policy",
+    "native-hash-locks-and-hardware-capacity-validation"
+  ],
+  "qualification_authority": false
+}

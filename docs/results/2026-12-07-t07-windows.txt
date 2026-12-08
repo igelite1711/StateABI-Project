@@ -1,0 +1,238 @@
+T07 native Windows reference validation — 2026-12-07
+
+Project: D:\DEV\StateABI-Project
+Interpreter: .venv-lock-check-t04\Scripts\python.exe
+Environment: existing CPython 3.12.10 AMD64 / Windows 11 build 26300,
+torch 2.9.1+cpu, numpy 2.3.5, pydantic 2.14.4, safetensors 0.8.0.
+No install, external model download, publication or hosted CI execution.
+Interpreter access used elevated local execution. Original files backed up under
+work/t07-before. Writes use concurrent-edit guards. PYTHONDONTWRITEBYTECODE=1.
+
+BASELINE
+Command: .\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+Exit 0: 260 passed, 1 skipped in 51.52s; demo passed.
+
+STAGED TEST CORRECTION
+Initial staged full runner: exit 1, 318 passed, 1 skipped, 1 failed in 65.15s.
+The unsealed fixture was rejected at Observation construction, before aggregate.
+The fixture now uses model_copy to deliberately bypass that first boundary and
+test aggregate's revalidation. Original assertions/thresholds were preserved.
+Eight further policy-limit/storage tests were added before final validation.
+
+FINAL ORIGINAL-FOLDER TESTS
+Command: .\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+Exit 0: 327 passed, 1 skipped in 70.93s; demo passed (all four expected outcomes).
+67 new tests. Existing directory-symlink privilege skip remains. Runner temp/cache
+handling unchanged. Abrupt subprocess exit at pre-rename commit point is covered.
+No source changes followed this final run; only documentation/inventory updates.
+
+NATIVE END-TO-END CHECK
+Command: .\.venv-lock-check-t04\Scripts\python.exe scripts/check_reports.py --lock locks/windows-cp312-amd64.txt
+Exit 0; expected_outcomes_met true; elapsed 154.64951249999285 seconds.
+No runtime-byte test substitute. Scratch: D:\DEV\StateABI-Project\.check-runs\reports-u7ysfcss
+Real capture, policy execution and complete report roundtrip qualified.
+Same-shape coherent +3 value-cache corruption, with recomputed hashes, rejected
+with E_NUMERIC. Overwrite and changed expected policy scope were refused.
+Fresh-process verify committed a distinct qualified report; report inspection
+validated it with exit 0. Raw state remains local in ignored scratch directories.
+Policy ID: sha256:49ab2d483b0720c236cccfd7c61e32cfb46a6f96760089d277d22fb3ce6b88a3
+Valid report ID: sha256:ac1b5a6c16b2ab8e718ba1e246f21bbb1e4d78001c14852cdb4699a7849fc906
+Rejected report ID: sha256:25797a490f13400e9823425c5bcce3af39a5da60e01f831cc0a844e7990d4014
+CLI report ID: sha256:8bfa5d285ca2fb02d7ccf83fe6adddb19c567c408c1418d5678c2ddf6a5702d9
+
+DEPENDENCIES AND SCHEMAS
+Command: python -m pip check — exit 0, No broken requirements found.
+Command: python -m stateabi schema --out <scratch>, separately using T06 backup
+and final source via PYTHONPATH — both exits 0; all five exports byte-identical.
+Accepted lock unchanged SHA256:
+546baf54328020a5f85311644808d75d275bc91f0e2deb21867669ee49bdac82
+New strict storage envelopes supplement the unchanged existing schema contracts.
+
+SOURCE INVENTORY
+Reviewed intentional code/documentation changes; regenerate with
+python scripts/checksums.py --write, then verify using scripts/checksums.py.
+The final original-folder inventory is checked before task completion.
+
+LIMITATIONS
+Windows tiny CPU FP32 reference, trusted/quiescent host/storage, fresh evidence
+only. Provisional thresholds unchanged; no calibration or production authority.
+Peak memory is traced Python allocations only, not native tensor/process peak.
+Initial identity/setup and report serialization are outside per-case timing.
+Native checker elapsed time is a functional observation, not a benchmark.
+Report APIs are create-once and tamper-detecting against their marker, not signed
+or WORM storage. Replacing/resealing a whole bundle is outside the trust model.
+Abrupt exits may leave hidden staging/lock files; no automatic resume/retention.
+Historical reads do not qualify changed environments. Older artifacts require
+recapture after source changes. Hosted CI and OS-enforced offline runs remain
+unverified. T08 fault/holdout, calibration, CPU/native-memory benchmarks, real
+models, independent engines, other platforms and DBSQ inheritance remain future.
+
+CAPTURED FINAL SUITE AND DEMO OUTPUT
+
+Check scratch directory: D:\DEV\StateABI-Project\.check-runs\run-4c_3nqvm
+...................s.................................................... [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 87%]
+........................................                                 [100%]
+327 passed, 1 skipped in 70.93s (0:01:10)
+{
+  "status": "experimental_demo_only",
+  "model": "tiny_untrained_cpu_fp32",
+  "valid_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 4.76837158203125e-07,
+      "max_centered_error": 4.6126660890877247e-07,
+      "kl": 1.0137098191770395e-14,
+      "top1_equal": true
+    },
+    "verdict": "qualified",
+    "reason": "OK"
+  },
+  "wrong_prefix": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_PREFIX"
+  },
+  "stale_digest": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_INTEGRITY"
+  },
+  "deliberately_modified_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 1.120347648859024,
+      "max_centered_error": 1.1126151510397904,
+      "kl": 0.07737279682874497,
+      "top1_equal": false
+    },
+    "verdict": "rejected",
+    "reason": "E_NUMERIC"
+  },
+  "expected_outcomes_met": true,
+  "limitations": [
+    "trusted in-memory inputs only",
+    "shared model implementation",
+    "no production qualification",
+    "no DBSQ or cross-engine comparison"
+  ]
+}
+
+CAPTURED NATIVE OUTPUT
+
+{
+  "expected_outcomes_met": true,
+  "scope": "native_windows_reference_only",
+  "scratch": "D:\\DEV\\StateABI-Project\\.check-runs\\reports-u7ysfcss",
+  "policy_id": "sha256:49ab2d483b0720c236cccfd7c61e32cfb46a6f96760089d277d22fb3ce6b88a3",
+  "valid": {
+    "schema_version": "0.1",
+    "scope": {
+      "source_fingerprint_id": "sha256:88c2bebc049658570c461ec0d197884a60b75f08b634849d4cfac138124f5d11",
+      "destination_fingerprint_id": "sha256:88c2bebc049658570c461ec0d197884a60b75f08b634849d4cfac138124f5d11",
+      "policy_id": "sha256:49ab2d483b0720c236cccfd7c61e32cfb46a6f96760089d277d22fb3ce6b88a3",
+      "transform_id": "identity.v1",
+      "workload_digest": "sha256:c31ab3da083a64f1cbda81038de37b50533b285ea4a131c2c7bf1f10a5e2688b",
+      "harness_digest": "sha256:ee40e5550591f3c0fbf5facc9eed51bde09a16a0f85cbb94b2174f63e70bec6d"
+    },
+    "fresh_observation_ids": [
+      "sha256:9ee9a4ae65c2b09bda2c05fd4158eee8914186a919bf7811775374c045957958"
+    ],
+    "inherited_observation_ids": [],
+    "required_test_ids": [
+      "reference.continuation.v1"
+    ],
+    "completed_test_ids": [
+      "reference.continuation.v1"
+    ],
+    "verdict": "qualified",
+    "reason_codes": [],
+    "limitations": [
+      "synthetic Windows CPU FP32 reference only",
+      "trusted local host and storage; hashes are not authentication",
+      "provisional thresholds; no calibrated production policy",
+      "fresh observations only; no inherited evidence",
+      "peak_memory_bytes measures traced Python allocations, excluding native tensor memory"
+    ],
+    "created_at_utc": "2026-12-07T09:30:14Z",
+    "report_id": "sha256:ac1b5a6c16b2ab8e718ba1e246f21bbb1e4d78001c14852cdb4699a7849fc906"
+  },
+  "coherent_fault": {
+    "schema_version": "0.1",
+    "scope": {
+      "source_fingerprint_id": "sha256:88c2bebc049658570c461ec0d197884a60b75f08b634849d4cfac138124f5d11",
+      "destination_fingerprint_id": "sha256:88c2bebc049658570c461ec0d197884a60b75f08b634849d4cfac138124f5d11",
+      "policy_id": "sha256:49ab2d483b0720c236cccfd7c61e32cfb46a6f96760089d277d22fb3ce6b88a3",
+      "transform_id": "identity.v1",
+      "workload_digest": "sha256:c31ab3da083a64f1cbda81038de37b50533b285ea4a131c2c7bf1f10a5e2688b",
+      "harness_digest": "sha256:ee40e5550591f3c0fbf5facc9eed51bde09a16a0f85cbb94b2174f63e70bec6d"
+    },
+    "fresh_observation_ids": [
+      "sha256:0bc4b3d5361b7ff01e3d3fb174f9e0351782ef32baf9d544e8b1d215d0f13bf1"
+    ],
+    "inherited_observation_ids": [],
+    "required_test_ids": [
+      "reference.continuation.v1"
+    ],
+    "completed_test_ids": [
+      "reference.continuation.v1"
+    ],
+    "verdict": "rejected",
+    "reason_codes": [
+      "E_NUMERIC"
+    ],
+    "limitations": [
+      "synthetic Windows CPU FP32 reference only",
+      "trusted local host and storage; hashes are not authentication",
+      "provisional thresholds; no calibrated production policy",
+      "fresh observations only; no inherited evidence",
+      "peak_memory_bytes measures traced Python allocations, excluding native tensor memory"
+    ],
+    "created_at_utc": "2026-12-07T09:31:00Z",
+    "report_id": "sha256:25797a490f13400e9823425c5bcce3af39a5da60e01f831cc0a844e7990d4014"
+  },
+  "cli_report_id": "sha256:8bfa5d285ca2fb02d7ccf83fe6adddb19c567c408c1418d5678c2ddf6a5702d9",
+  "valid_checks": {
+    "identity_checked": true,
+    "identity_stable": true,
+    "import_proven": true,
+    "clean_controls_valid": true,
+    "expected_steps": 3,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "clean_runs": 6,
+    "candidate_full_calls": 0,
+    "candidate_step_calls": 3,
+    "first_failing_step": null
+  },
+  "valid_metrics": {
+    "max_raw_error": "0.0000002384185791015625",
+    "max_centered_error": "0.00000025168992578983306884765625",
+    "kl": "0.0000000000000064568266070190084932804534811889851653177174739539623260498046875",
+    "top1_equal": true
+  },
+  "timing": {
+    "wall_time_ns": 36999396200,
+    "cpu_time_ns": 35687500000,
+    "peak_memory_bytes": 269639689
+  },
+  "elapsed_seconds": 154.64951249999285
+}

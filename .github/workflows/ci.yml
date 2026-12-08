@@ -1,0 +1,25 @@
+name: Locked Windows CPU tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+          architecture: 'x64'
+      - run: python scripts/checksums.py
+      - name: Install hash-pinned CPU dependencies
+        run: python -m pip install --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cpu -r locks/windows-cp312-amd64.txt
+      - name: Install local package without resolving dependencies
+        run: python -m pip install --no-index --no-deps --no-build-isolation -e .
+      - run: python -m pip check
+      - run: python scripts/check.py
+      - run: python scripts/check_identity.py --lock locks/windows-cp312-amd64.txt
+      - run: python scripts/check_harness.py --lock locks/windows-cp312-amd64.txt
+      - run: python scripts/check_reports.py --lock locks/windows-cp312-amd64.txt
+      - run: python scripts/run_study.py --out .check-runs/ci-t08 --lock locks/windows-cp312-amd64.txt
+      - run: python -m stateabi schema --out .tmp/schemas

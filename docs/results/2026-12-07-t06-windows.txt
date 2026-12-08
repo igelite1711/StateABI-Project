@@ -1,0 +1,339 @@
+T06 native Windows reference harness validation — 2026-12-07
+
+Project: D:\DEV\StateABI-Project
+Interpreter: .venv-lock-check-t04\Scripts\python.exe
+Environment: existing CPython 3.12.10 AMD64, Windows 11 build 26300,
+PyTorch 2.9.1+cpu, NumPy 2.3.5, Pydantic 2.14.4, safetensors 0.8.0.
+No dependency installation, external model download or hosted CI execution.
+Local interpreter access required elevated execution. Source edits were staged,
+then copied with concurrent-edit guards; originals retained under work/t06-before.
+PYTHONDONTWRITEBYTECODE=1. Runner temp/cache setup was preserved unchanged.
+
+BASELINE
+Command: .\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+Exit: 0
+209 passed, 1 skipped in 28.59s; four expected demo outcomes met.
+
+STAGED IMPLEMENTATION CHECK
+Command: existing interpreter scripts/check.py, staged source via PYTHONPATH
+Exit: 0
+257 passed, 1 skipped in 50.95s; demo passed.
+Three subsequent coverage cases and typed artifact diagnostic errors were included
+in an original-folder run: 260 passed/1 skipped in 58.10s, native smoke passed
+in 131.82s. Final review corrected failed-call counter reporting (return-result
+construction previously preceded the finally-block counter update). A regression
+assertion now checks failed candidate calls are counted. The complete suite and
+native capture/verification were rerun below against the final source.
+No source edits followed the final run.
+
+FINAL TESTS AND DEMO
+Command: .\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+Exit: 0
+260 passed, 1 skipped in 62.28s; demo passed.
+51 added T06 cases. Existing directory-symlink test still skipped on this host.
+Complete captured output follows later in this file.
+
+NATIVE END-TO-END CHECK
+Command: .\.venv-lock-check-t04\Scripts\python.exe scripts/check_harness.py --lock locks/windows-cp312-amd64.txt
+Exit: 0
+Real native runtime byte hashing; no identity_runtime_stub or substitute.
+Scratch: D:\DEV\StateABI-Project\.check-runs\harness-lq845bdc
+Total elapsed: 133.5023394000018 seconds (functional run, not a benchmark).
+
+Valid: qualified/OK; 3 compared/cached steps; 6 clean runs; zero candidate full
+calls, 3 step calls; identity stable, import proven.
+Maximum raw error: 2.384185791015625e-07
+Maximum centered error: 2.5168992578983307e-07
+Maximum KL: 6.4568266070190085e-15; top-1 equal.
+
+Wrong prefix: rejected/E_PREFIX; zero clean/cached/compared steps.
+Coherent same-shape cache fault (+3 in one layer's values, fresh payload and
+manifest hashes): identity stable/import proven, rejected/E_NUMERIC at step 1;
+3 compared/cached steps, 6 clean runs, zero candidate full calls.
+Maximum raw error: 0.8773148655891418
+Maximum centered error: 0.8765997125883587
+Maximum KL: 0.04362822369610087; top-1 differs.
+
+Separate first-token-boundary: qualified/OK, 1 cached/compared step, 2 clean runs.
+Fresh-process artifact-verify CLI: exit 0, qualified/OK, same metrics as valid API.
+Its command is constructed by check_harness.py using the same artifact, fixed
+case, explicit tolerance 1e-4, KL limit 1e-7, --threads 1 and the accepted lock.
+Complete aggregate JSON follows later in this file. No raw logits/tensors/tokens
+are included in diagnostics. Local raw cache artifacts remain in ignored scratch.
+
+DEPENDENCIES
+Command: .\.venv-lock-check-t04\Scripts\python.exe -m pip check
+Exit: 0; No broken requirements found.
+Lock unchanged SHA256:
+546baf54328020a5f85311644808d75d275bc91f0e2deb21867669ee49bdac82
+
+SCHEMA COMPATIBILITY
+Command: python -m stateabi schema --out <local scratch>, separately against
+T05 backup source and current project source via PYTHONPATH.
+Both exits: 0. All five exported schema files match byte-for-byte:
+aggregate-report, environment-fingerprint, evidence, policy, state-manifest.
+The existing schema version remains 0.1. Diagnostic JSON is not a schema report.
+
+SOURCE INVENTORY
+Commands: scripts/checksums.py --write and scripts/checksums.py.
+Staged results: exits 0, 64 source checksums written and verified.
+The same inventory is verified in the original folder before task completion.
+Checksums exclude the inventory file itself.
+
+SCOPE AND REMAINING WORK
+Native Windows trusted/quiescent tiny CPU FP32 reference only. Model components
+and weights are shared by full and incremental paths. Unit fault tests substitute
+only runtime-byte scanning; native check above measures actual installed files.
+Explicit example thresholds are provisional, unchanged from the existing demo;
+no calibration, holdout or production compatibility claim is made. Identity
+hashing is uncached. Old artifacts need recapture after the adapter source change.
+T07 versioned policies, immutable evidence/report commits and complete aggregation
+remain next. T08 broad fault/holdout and timing/memory studies, real models,
+independent engines, other platform locks, hosted CI, OS-enforced offline runs,
+signed provenance, process resource isolation and retention policy remain future
+work. No production authorization, publication or network service was introduced.
+
+CAPTURED FINAL TEST/DEMO OUTPUT
+
+Check scratch directory: D:\DEV\StateABI-Project\.check-runs\run-kr55etfx
+...................s.................................................... [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 82%]
+.............................................                            [100%]
+260 passed, 1 skipped in 62.28s (0:01:02)
+{
+  "status": "experimental_demo_only",
+  "model": "tiny_untrained_cpu_fp32",
+  "valid_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 4.76837158203125e-07,
+      "max_centered_error": 4.6126660890877247e-07,
+      "kl": 1.0137098191770395e-14,
+      "top1_equal": true
+    },
+    "verdict": "qualified",
+    "reason": "OK"
+  },
+  "wrong_prefix": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_PREFIX"
+  },
+  "stale_digest": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 0,
+    "cached_steps": 0,
+    "verdict": "rejected",
+    "reason": "E_INTEGRITY"
+  },
+  "deliberately_modified_cache": {
+    "scope": "synthetic_in_memory_only",
+    "tolerance": 0.0001,
+    "kl_limit": 1e-07,
+    "compared_steps": 3,
+    "cached_steps": 3,
+    "metrics": {
+      "max_raw_error": 1.120347648859024,
+      "max_centered_error": 1.1126151510397904,
+      "kl": 0.07737279682874497,
+      "top1_equal": false
+    },
+    "verdict": "rejected",
+    "reason": "E_NUMERIC"
+  },
+  "expected_outcomes_met": true,
+  "limitations": [
+    "trusted in-memory inputs only",
+    "shared model implementation",
+    "no production qualification",
+    "no DBSQ or cross-engine comparison"
+  ]
+}
+
+CAPTURED NATIVE HARNESS OUTPUT
+
+{
+  "scope": "native_windows_reference_harness_only",
+  "expected_outcomes_met": true,
+  "scratch": "D:\\DEV\\StateABI-Project\\.check-runs\\harness-lq845bdc",
+  "reports": {
+    "valid": {
+      "scope": "synthetic_artifact_reference_only",
+      "protocol": "continuation",
+      "threshold_status": "provisional_explicit",
+      "tolerance": 0.0001,
+      "kl_limit": 1e-07,
+      "clean_repeat_count": 2,
+      "prefix_digest": "sha256:23040c3e2adb5784b0dc91327d1b128ddf23cc342020f50c75b1a107bcd9af02",
+      "prefix_length": 4,
+      "continuation_digest": "sha256:5949a6c45fd2fb2baa3e4576d5255e8752a72cf66402c0e141600be6d402675e",
+      "expected_steps": 3,
+      "compared_steps": 3,
+      "cached_steps": 3,
+      "clean_runs": 6,
+      "clean_controls_valid": true,
+      "first_failing_step": null,
+      "candidate_full_calls": 0,
+      "candidate_step_calls": 3,
+      "identity_checked": true,
+      "identity_stable": true,
+      "import_proven": true,
+      "manifest_id": "sha256:8064fbe84f88be31869f98dd13b5c9102f719dbe0230eabd8e2b7d6384d65172",
+      "producer_fingerprint_id": "sha256:97123a8b6307319b4c69f7ea8c09b3bada5fb2ee76f01d795324acd56085fa99",
+      "candidate_fingerprint_id": "sha256:97123a8b6307319b4c69f7ea8c09b3bada5fb2ee76f01d795324acd56085fa99",
+      "metrics": {
+        "max_raw_error": 2.384185791015625e-07,
+        "max_centered_error": 2.5168992578983307e-07,
+        "kl": 6.4568266070190085e-15,
+        "top1_equal": true
+      },
+      "verdict": "qualified",
+      "reason": "OK",
+      "wall_seconds": 22.020783999993,
+      "cpu_seconds": 21.546875
+    },
+    "wrong_prefix": {
+      "scope": "synthetic_artifact_reference_only",
+      "protocol": "continuation",
+      "threshold_status": "provisional_explicit",
+      "tolerance": 0.0001,
+      "kl_limit": 1e-07,
+      "clean_repeat_count": 2,
+      "prefix_digest": "sha256:abb4eb5f142c49fd01508f7a262beda58c388dff4f9a8f5eaab75e841d98102e",
+      "prefix_length": 4,
+      "continuation_digest": "sha256:5949a6c45fd2fb2baa3e4576d5255e8752a72cf66402c0e141600be6d402675e",
+      "expected_steps": 3,
+      "compared_steps": 0,
+      "cached_steps": 0,
+      "clean_runs": 0,
+      "clean_controls_valid": false,
+      "first_failing_step": null,
+      "candidate_full_calls": 0,
+      "candidate_step_calls": 0,
+      "identity_checked": false,
+      "identity_stable": false,
+      "import_proven": false,
+      "verdict": "rejected",
+      "reason": "E_PREFIX",
+      "wall_seconds": 10.989297700012685,
+      "cpu_seconds": 10.484375
+    },
+    "coherent_fault": {
+      "scope": "synthetic_artifact_reference_only",
+      "protocol": "continuation",
+      "threshold_status": "provisional_explicit",
+      "tolerance": 0.0001,
+      "kl_limit": 1e-07,
+      "clean_repeat_count": 2,
+      "prefix_digest": "sha256:23040c3e2adb5784b0dc91327d1b128ddf23cc342020f50c75b1a107bcd9af02",
+      "prefix_length": 4,
+      "continuation_digest": "sha256:5949a6c45fd2fb2baa3e4576d5255e8752a72cf66402c0e141600be6d402675e",
+      "expected_steps": 3,
+      "compared_steps": 3,
+      "cached_steps": 3,
+      "clean_runs": 6,
+      "clean_controls_valid": true,
+      "first_failing_step": 1,
+      "candidate_full_calls": 0,
+      "candidate_step_calls": 3,
+      "identity_checked": true,
+      "identity_stable": true,
+      "import_proven": true,
+      "manifest_id": "sha256:ba57503c9f9a584ae2a1f83ae566abfc2f982d2b66641ad01fdf4ef503435c9b",
+      "producer_fingerprint_id": "sha256:97123a8b6307319b4c69f7ea8c09b3bada5fb2ee76f01d795324acd56085fa99",
+      "candidate_fingerprint_id": "sha256:97123a8b6307319b4c69f7ea8c09b3bada5fb2ee76f01d795324acd56085fa99",
+      "metrics": {
+        "max_raw_error": 0.8773148655891418,
+        "max_centered_error": 0.8765997125883587,
+        "kl": 0.04362822369610087,
+        "top1_equal": false
+      },
+      "verdict": "rejected",
+      "reason": "E_NUMERIC",
+      "wall_seconds": 20.523991399997612,
+      "cpu_seconds": 19.953125
+    },
+    "first_token_boundary": {
+      "scope": "synthetic_artifact_reference_only",
+      "protocol": "first-token-boundary",
+      "threshold_status": "provisional_explicit",
+      "tolerance": 0.0001,
+      "kl_limit": 1e-07,
+      "clean_repeat_count": 2,
+      "prefix_digest": "sha256:cfc87d00440d503b95b27223bdd7c42be2f142aba4da12e534f051c68b843b13",
+      "prefix_length": 3,
+      "continuation_digest": "sha256:589ffd3acf522ae81192579f297589e93b0c41f748b224d1b4bb5c857a2f70cb",
+      "expected_steps": 1,
+      "compared_steps": 1,
+      "cached_steps": 1,
+      "clean_runs": 2,
+      "clean_controls_valid": true,
+      "first_failing_step": null,
+      "candidate_full_calls": 0,
+      "candidate_step_calls": 1,
+      "identity_checked": true,
+      "identity_stable": true,
+      "import_proven": true,
+      "manifest_id": "sha256:387fde2bd7eb6c8286b80125c2b7e11b70c924622dfec8f8983f097217cb38f2",
+      "producer_fingerprint_id": "sha256:97123a8b6307319b4c69f7ea8c09b3bada5fb2ee76f01d795324acd56085fa99",
+      "candidate_fingerprint_id": "sha256:97123a8b6307319b4c69f7ea8c09b3bada5fb2ee76f01d795324acd56085fa99",
+      "metrics": {
+        "max_raw_error": 2.384185791015625e-07,
+        "max_centered_error": 2.4616019800305367e-07,
+        "kl": 4.022916094264836e-15,
+        "top1_equal": true
+      },
+      "verdict": "qualified",
+      "reason": "OK",
+      "wall_seconds": 19.210199099994497,
+      "cpu_seconds": 18.8125
+    },
+    "cli_valid": {
+      "scope": "synthetic_artifact_reference_only",
+      "protocol": "continuation",
+      "threshold_status": "provisional_explicit",
+      "tolerance": 0.0001,
+      "kl_limit": 1e-07,
+      "clean_repeat_count": 2,
+      "prefix_digest": "sha256:23040c3e2adb5784b0dc91327d1b128ddf23cc342020f50c75b1a107bcd9af02",
+      "prefix_length": 4,
+      "continuation_digest": "sha256:5949a6c45fd2fb2baa3e4576d5255e8752a72cf66402c0e141600be6d402675e",
+      "expected_steps": 3,
+      "compared_steps": 3,
+      "cached_steps": 3,
+      "clean_runs": 6,
+      "clean_controls_valid": true,
+      "first_failing_step": null,
+      "candidate_full_calls": 0,
+      "candidate_step_calls": 3,
+      "identity_checked": true,
+      "identity_stable": true,
+      "import_proven": true,
+      "manifest_id": "sha256:8064fbe84f88be31869f98dd13b5c9102f719dbe0230eabd8e2b7d6384d65172",
+      "producer_fingerprint_id": "sha256:97123a8b6307319b4c69f7ea8c09b3bada5fb2ee76f01d795324acd56085fa99",
+      "candidate_fingerprint_id": "sha256:97123a8b6307319b4c69f7ea8c09b3bada5fb2ee76f01d795324acd56085fa99",
+      "metrics": {
+        "max_raw_error": 2.384185791015625e-07,
+        "max_centered_error": 2.5168992578983307e-07,
+        "kl": 6.4568266070190085e-15,
+        "top1_equal": true
+      },
+      "verdict": "qualified",
+      "reason": "OK",
+      "wall_seconds": 17.871890199996415,
+      "cpu_seconds": 17.390625
+    }
+  },
+  "elapsed_seconds": 133.5023394000018
+}

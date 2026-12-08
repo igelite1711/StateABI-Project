@@ -1,0 +1,31 @@
+StateABI resumed T01 tooling, 2026-12-07
+
+Environment: Python 3.13.18 / Windows-11-10.0.26300-SP0 / AMD64.
+Existing locally readable test packages: pytest 9.2.0, packaging 26.3,
+pluggy 1.7.0, iniconfig 2.3.1, Pygments 2.21.0, colorama 0.4.6.
+The separate environment supplying these packages was not modified.
+
+Rechecked Python imports:
+  .\.venv\Scripts\python.exe -c "import sys, importlib.util; print(sys.version); print({p: str(importlib.util.find_spec(p)) for p in ('pip','torch','numpy','pytest')})"
+  Result: all four module specs None; Python 3.13.18. Exit 0.
+
+Repeated public dependency metadata request:
+  Invoke-WebRequest -Uri 'https://pypi.org/pypi/pip/25.1.1/json' -OutFile "$env:TEMP/stateabi-pip-metadata.json" -UseBasicParsing
+  Result: Unable to connect to the remote server. Shell exit 1.
+
+Executed PowerShell commands after adding converter/tests:
+  $env:PYTHONPATH = 'D:/DEV/StateABI-Project/src;D:/DEV/credit-assurance/.venv/Lib/site-packages'
+  .\.venv\Scripts\python.exe -m pytest -q tests/test_dependency_locks.py tests/test_canonical.py tests/test_cli.py::test_cli_invalid_command
+  exit $LASTEXITCODE
+
+Actual stdout:
+  .................................................                        [100%]
+  49 passed in 1.02s
+Actual exit code: 0.
+
+37 converter tests use synthetic reports. The other 12 are unchanged existing
+canonical JSON and invalid-command tests. No actual PyTorch dependency resolution,
+wheel download, accepted platform lock, clean installation, full suite success or
+demo success is represented by this result. Previous full-suite exit 2 and demo
+exit 1 remain in 2026-12-07-t01-environment.json; those commands were not repeated
+here because their missing dependency was unchanged.

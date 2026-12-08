@@ -1,0 +1,101 @@
+T09 native Windows validation — 2026-12-07 (Africa/Johannesburg)
+
+Project: D:\DEV\StateABI-Project; CPython 3.12.10 AMD64.
+Reference: .venv-lock-check-t04; real adapter: .venv-t09.
+Torch 2.9.1+cpu; Transformers 4.57.3; no GPU, remote code or model pickle.
+Original files retained under this chat's work/t09-before.
+
+Baseline command: .venv-lock-check-t04/Scripts/python.exe scripts/check.py
+387 passed, 1 skipped in 87.16s; demo passed; exit 0.
+
+Dependency setup:
+- Created separate native venv, installed all 24 existing hash-locked wheels
+  from .dependency-work/wheels-t04, retained reference environment untouched.
+- Resolver report with a missing Jinja2 mirror hash was rejected (exit 2).
+  Re-resolved from PyPI plus the exact official +cpu Torch wheel, then ran
+  scripts/lock_dependencies.py REPORT --extra real --out NEW_LOCK; exit 0.
+- pip download -r locks/windows-cp312-amd64-gpt2.txt into wheels-t09 with hashes;
+  pip install --no-index --find-links wheels-t09 -r NEW_LOCK; exit 0.
+- pip install --no-index --no-deps --no-build-isolation -e .; exit 0.
+- pip check in both environments: no broken requirements; exit 0.
+- Existing venv-local VC DLL/preload host remediation was copied, not newly
+  installed globally, and is included in measured native runtime identity.
+
+Model setup: exact repository revision 607a30d783dfa663caf39e06633721c8d4cfcd7e; seven files,
+Git blob/LFS verification followed by SHA-256 pin inventory. Weights 548105171
+bytes. Local path .models/gpt2-607a30d783dfa663caf39e06633721c8d4cfcd7e.
+Model-card MIT and upstream Modified MIT notices reviewed; no final project
+license or redistribution/publication decision was made.
+
+Corrections and interrupted runs (retained, not passed):
+- First real pytest: 20 passed, 13 setup errors, exit 1. Fixed actual checkpoint
+  base-model key mapping; strict loading and buffer validation remain enforced.
+- Initial reference staged run: 387 passed/1 skipped in 114.60s, demo passed.
+- One later staged run: 406 passed/14 skipped/1 source-identity setup error;
+  source was edited during execution. Repeated with source fixed.
+- Fixed isolated T09: 409 passed/16 skipped in 110.93s, demo passed; real suite
+  35 passed in 114.01s. Both exit 0.
+- Original-folder runs while concurrent work wrote source: 408 passed/16
+  skipped/1 identity error, then 456 passed/16 skipped/1 failed/1 identity error
+  and 15 passed subtests. These are not accepted runs. A diagnostic showed
+  only adapter_digest/fingerprint_id changing, native/execution fields stable.
+  200 isolated reference captures were stable using the existing unit runtime
+  stub (diagnostic only, not runtime attestation).
+- Native .check-runs/t09-native-20261207 rejected first capture because source
+  changed, exit 1. An isolated acceptance attempt was stopped after the user
+  paused concurrent work so final validation could target the original folder.
+- The later original-folder stable attempt produced a real immutable inconclusive
+  report: boundary qualified, then other files changed again at 12:36-12:37,
+  causing E_DEP_UNKNOWN before the remaining cases executed. It remains under
+  .check-runs/t09-native-20261207-stable; it is not a successful qualification.
+- The final native run below began after the last concurrent source changes.
+  No source was edited by this task during the accepted final runs.
+
+Final combined reference command, original folder:
+  .venv-lock-check-t04/Scripts/python.exe scripts/check.py
+  464 passed, 16 skipped, 15 subtests passed in 104.02s; demo passed; exit 0.
+  Scratch: .check-runs/run-8klo209y.
+  T09 contributes 20 contract, 15 real-model and two report compatibility tests.
+  Additional concurrent files/tests are preserved and included in the combined
+  count, not attributed to this task. No tests or thresholds were weakened.
+
+Final real command, original folder (STATEABI_GPT2_DIR set to local model):
+  .venv-t09/Scripts/python.exe -m pytest tests/test_gpt2.py tests/test_real_contracts.py -q --basetemp=.check-runs/t09-real-final-temp -o cache_dir=.check-runs/t09-real-final-cache
+  35 passed in 143.61s; exit 0; all actual checkpoint tests ran.
+  HF_HUB_OFFLINE=1, HF_HUB_DISABLE_TELEMETRY=1, TRANSFORMERS_OFFLINE=1;
+  real-model fixture denies Python socket connections. No OS air-gap claimed.
+
+Final native acceptance command, original folder:
+  .venv-t09/Scripts/python.exe scripts/check_gpt2.py --model-dir .models/gpt2-607a30d783dfa663caf39e06633721c8d4cfcd7e --out .check-runs/t09-native-20261207-final --lock locks/windows-cp312-amd64-gpt2.txt
+  Expected outcomes met; exit 0; elapsed 511.19s.
+  Three positive cases; three clean repeats per step; boundary protocol separate;
+  exact top-1; zero candidate full calls; real safe-tensor disk restore.
+  Corruption rejected E_NUMERIC; wrong prefix E_PREFIX before execution;
+  qualified/rejected reports read back; overwrite refused; fresh CLI qualified.
+  Provisional policy was saved before execution: centered 0.001, KL 0.0000001.
+  Maximum centered error 0.00011200653131027138; maximum KL 2.2541331836612747e-10.
+  Full metrics, checks, scope and report IDs: 2026-12-07-t09-native.json.
+
+Producer fingerprint: sha256:7dee764026810ceb3a20de84994e98b3b91b5891c4a79e28378e05ceb48620c2
+Adapter digest: sha256:dca802d8be13fa2de776c8efe850c0e361d12bb86b5962b8c5f291415158ed76
+Loaded weights: sha256:837e7771ee4442e270c5aab173ab8e50ccd45f14649fa6f5c4e0fdb897545f0d
+GPT-2 native lock SHA256: sha256:17d126702f68bfc220221e7806ef15068186ee3ac8e45a8cd70762ebcda52649
+Policy: sha256:c5711712de6f466f53a8d1bd1177b90f0b42a292b2736fe1e88293f30643dfe8
+Qualified report: sha256:c7d9ce1a1dd8101584cc636c2dcc9fca59439787eefa39e6cea97b98fa238b51
+Rejected report: sha256:701186fb03587e667b779705c70dc70530086867274d851e9243da130611dff4
+Fresh CLI report: sha256:c119577243c7c38b17af8555588608ec4d6189bfa09601edb6387e99346789c0
+
+Compatibility checks:
+- Five schema exports compared byte-for-byte with t09-before: identical, exit 0.
+- Original reference lock unchanged SHA256:
+  546baf54328020a5f85311644808d75d275bc91f0e2deb21867669ee49bdac82.
+- python -m stateabi report --input .check-runs/t08-native-20261207/benchmarks/full_policy_report/run-0
+  Historical report sha256:09dae33ff2dd1b96df794ba22268f56c1d12e9010bd7daf714c45154dd5ead13
+  remained readable and qualified in its historical scope; exit 0.
+- Source inventory regenerated and verified after final docs, including
+  preserved concurrent additions. No Git repository/commit/push or publishing.
+
+Remaining work: GPT-2 development/holdout calibration and broad faults;
+independent engines/runtime upgrades; true CPU benchmark distributions; other
+platforms; hosted real CI; OS-enforced offline/isolation; authentication and DBSQ.
+Same implementation, trusted local host, exact version/scope only.

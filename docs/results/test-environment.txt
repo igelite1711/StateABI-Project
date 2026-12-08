@@ -1,0 +1,10 @@
+Executed on Linux; no clean dependency resolution or Windows/macOS execution.
+3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+Linux-6.18.64-x86_64-with-glibc2.41
+x86_64
+torch==2.10.0+cpu
+numpy==2.3.5
+pytest==9.0.2
+setuptools==82.0.1
+pip==25.1.1
+CUDA available: False

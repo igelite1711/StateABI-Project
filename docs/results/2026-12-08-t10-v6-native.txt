@@ -1,0 +1,153 @@
+StateABI T10 v6 cold-process and performance evaluation - 2026-12-08
+
+ACTUAL OUTCOME
+The full native v6 comparison completed: 32 development and 64 holdout numerical
+cases plus rendering, 72 paired trials including 12 warmups. The 12 holdout arm
+processes were fresh child interpreters (full and selected for six campaign
+samples each). Experimental controls met: True. Selection caught 25 of
+25 full-rejection observations, with 0 misses, 0 false rejections and
+0 inconclusive observations.
+
+Setup-inclusive software wall samples were 1230.100s full and 927.472s selected.
+The aggregate signed reduction was 24.601% (stored basis points 2460), below the
+unchanged 30% target, although every paired repetition was faster. Manual
+preparation/review costs remain unknown. The deliberately unregistered field
+also leaves 5 unresolved dependency trials. Strict H2 supported: False;
+retain full retesting: True.
+
+Cold per-arm process-lifetime resident peaks were effectively equal: medians
+487.64 MiB full and 488.71 MiB selected, maxima 488.38 MiB and 490.55 MiB.
+Separate processes isolated the arms' measurements, but did not show a memory
+saving for selection.
+
+Regression: 661 passed, 16 skipped, 42 subtests passed in 200.64s; demo exit 0
+with all four expected outcomes.
+
+WHAT CHANGED
+The detection protocol and frozen scenarios are unchanged from v5. Holdout arms
+now execute in one fresh worker process per arm per campaign sample; development
+arms remain in the owner process as detection controls. Each worker pays its own
+interpreter/model/identity setup and reports cold setup, per-family scenario
+setup, planning, branch wall/CPU and process lifetime peak working set. The
+parent launches workers sequentially and records process wall, exit code, peak
+and the worker-summary digest.
+
+The campaign cost per sample is:
+
+  common parent startup + common fixtures + parent per-scenario preparation
+  + warmup arm process + measured arm process
+  + selected-only parent baseline preparation + recorded operator review
+
+The selected-only charge preserves v5's conservative methodology. Warmups are
+charged once in every campaign sample, never amortized. Review records are
+operator declarations; omission means unknown, not zero. No review records were
+supplied for this run, so the reported reduction excludes review time.
+
+FROZEN DESIGN
+Version: selection-reference-study.v6; pool: native.
+Native seeds: development 6113207; holdout 8113207. Mechanics seeds: 6413207/8413207.
+Default v2/v3/v4/v5 native and v4/v5 mechanics prefixes are excluded.
+Frozen length schedule: 2/8/16/32/64/128/256/2/8/32/128/64. The one-token position
+was removed because earlier versions exhaust the finite 64-token vocabulary.
+Design ID: sha256:dce7f600ecd17d335ecaa4d96c99706a4b35e90d7c29eabb9675108fafe110e3.
+Source harness: sha256:8070871d781cf354adf7dd0fbd80707874b246195b789322afdd9b1aa1307bb4.
+Producer: sha256:22ef1f37a93a6c3c21ad8393b471a478b84a1c59e03bc5dcc4cc5612bb39f7ac.
+Execution profile: sha256:6ec1e1998301b8344dab583b396a6bb391935529b067d81013624f609565e249.
+Holdout reservation: sha256:489bdf8b5052897b2e8ddcd4e75841cd32d8d107f182f307b033b32f60871475.
+Freeze: sha256:9e48cfb2e51a2514e63bc1caa75ee7be1cf05022a8f85420dea4f33c367876bf.
+Registered evidence files: 272.
+
+HOLDOUT OBSERVATIONS (five measured repetitions; warmups excluded)
+Columns: full rejections / caught / missed / unclear / unknown trials /
+full branch median seconds / selected branch median seconds /
+selected counts / inherited counts.
+file_truncated         5   5   0   0   0    10.883     0.829 [2, 2, 2, 2, 2]/[63, 63, 63, 63, 63]
+kv_swap                5   5   0   0   0    10.409     0.751 [2, 2, 2, 2, 2]/[63, 63, 63, 63, 63]
+layer_swap             5   5   0   0   0     9.789     0.645 [2, 2, 2, 2, 2]/[63, 63, 63, 63, 63]
+observer_omission      5   5   0   0   0    10.483     9.557 [65, 65, 65, 65, 65]/[0, 0, 0, 0, 0]
+roundtrip_layout       0   0   0   0   0    10.020     0.489 [0, 0, 0, 0, 0]/[65, 65, 65, 65, 65]
+thread_change          0   0   0   0   0     9.029    10.537 [65, 65, 65, 65, 65]/[0, 0, 0, 0, 0]
+thread_change_fault    5   5   0   0   0     8.835     9.033 [65, 65, 65, 65, 65]/[0, 0, 0, 0, 0]
+unknown_field          0   0   0   0   5     9.798    10.924 [65, 65, 65, 65, 65]/[0, 0, 0, 0, 0]
+
+Branch medians exclude the worker's cold setup and process startup; the
+setup-inclusive totals below include both. Rejections are five known synthetic
+mechanisms repeated five times on holdout.063, not independent real-world bugs.
+No negative scenario was removed. The runtime transition and corrupted-transition
+controls still execute completely fresh in both arms.
+
+COLD-PROCESS MEASUREMENT
+Common parent charge per sample: 43.400s wall (6.333s startup + 0.981s holdout
+fixtures + 36.086s parent scenario preparation).
+Selected-only baseline preparation: 18.049s per sample.
+Warmup process wall: 101.328s full; 54.724s selected.
+Measured worker process wall, full: [75.254, 71.001, 114.418, 128.583, 117.202]s;
+median 114.418s.
+Measured worker process wall, selected: [70.165, 47.573, 70.651, 71.860, 86.360]s;
+median 70.651s.
+Worker cold setup median: 9.859s full; 7.957s selected.
+Summed scenario-setup clocks across six processes: 80.058s full; 78.568s selected.
+Summed branch clocks across six processes: 450.596s full; 250.791s selected.
+Planning is small: 0.255ms full and 0.202ms selected summed across all processes
+and families (branch planning only; process setup dominates).
+
+SETUP-INCLUSIVE SOFTWARE COST
+Full wall seconds:    [219.9826, 215.7289, 259.1462, 273.3116, 261.9299]
+Selected wall seconds:[186.3373, 163.7460, 186.8240, 188.0323, 202.5326]
+Full allocated wall total: 1230.099531400s.
+Selected allocated wall total: 927.472384600s.
+Paired deltas: [33.645, 51.983, 72.322, 85.279, 59.397]s.
+Signed reduction: 24.600789%; stored basis points: 2460.
+Faster in every repetition: True.
+Full peak median/max: 487.64 MiB / 488.38 MiB.
+Selected peak median/max: 488.71 MiB / 490.55 MiB.
+Warmup peak: 486.93 MiB full; 488.28 MiB selected.
+Scope: each arm's separate worker process lifetime peak working set.
+
+Setup is charged once in each of five samples; repetitions are not extra changes
+for amortization. Interpreter startup/imports precede the worker's internal
+cold-setup clock but are included in the parent-measured process wall charged by
+the gate. Arms run sequentially in separate processes; the OS page cache, CPU
+frequency state and remaining machine-level correlation effects are not
+controlled. Environment acquisition, general engineering and human review are
+outside this software measure. Unknown review effort is not zero; no total-cost
+claim follows.
+
+VALIDATION
+661 passed, 16 skipped, 42 subtests passed in 200.64s; check exit 0; demo
+outcomes met. Skips remain one unavailable directory symlink and 15 optional
+GPT-2 numerical tests. New tests cover review-record lifecycle/tamper rejection,
+cold job/worker/process/setup validation, selected-only baseline accounting,
+per-arm peak summaries, payload binding and the exact registered file set.
+Native readback returned exit 0 and reproduced the retained result exactly,
+including all 272 registered files. The v5 and historical v2/v3/v4 readers and
+regressions passed.
+
+Project: D:\DEV\StateABI-Project
+CPU: [{"Name": "11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz", "NumberOfCores": 4, "NumberOfLogicalProcessors": 8}]
+OS: {"Caption": "Microsoft Windows 11 Pro", "Version": "10.0.26300", "BuildNumber": "26300"}
+Physical memory: 16844550144 bytes.
+Campaign: D:\DEV\StateABI-Project\.check-runs\t10-v6-native-20261208
+Design created: 2026-12-08T12:33:21+02:00; COMPLETE written 2026-12-08T12:54:15+02:00.
+Elapsed (design to COMPLETE): 1253.4s. Log interval: 1260s.
+Exit: 1 (expected: completed experiment, strict H2 unsupported); COMPLETE present: True.
+Power/standby state was not recorded for this run.
+
+Actual native command (PowerShell, all streams logged):
+  .\.venv-lock-check-t04\Scripts\python.exe scripts\run_selection_study.py
+    --version v6 --out .check-runs\t10-v6-native-20261208
+    --lock locks\windows-cp312-amd64.txt
+Post-run readback (exit 0):
+  .\.venv-lock-check-t04\Scripts\python.exe scripts\run_selection_study.py
+    --read .check-runs\t10-v6-native-20261208
+
+LIMITATIONS
+1. No operator review records were supplied. Review effort is unknown, so the
+   24.601% figure excludes a real cost and is not a total-cost claim.
+2. The unregistered-field negative control leaves 5 unknown dependency trials;
+   complete coverage is not established.
+3. Even with zero review time, 24.601% is below the unchanged 30% target.
+4. Arms are separate processes on one machine; this is not an independent host,
+   serving engine, natural-change population or production qualification.
+5. T11 remains blocked and T12 remains planned/not run. No upload, publication,
+   outreach or external disclosure occurred.

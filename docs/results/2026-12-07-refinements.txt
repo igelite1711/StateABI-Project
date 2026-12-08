@@ -1,0 +1,112 @@
+Owner-requested optional refinements: local implementation record, 2026-12-07
+Workspace: D:\DEV\StateABI-Project
+
+Actual environment observations
+-------------------------------
+Accessible interpreter:
+C:/Users/Edunite2serve/AppData/Local/antigravity/python/5a1c45aafcb841ee/python.exe
+--version -> Python 3.13.18, exit 0.
+This is NOT the documented native validation interpreter.
+
+.venv-lock-check-t04/pyvenv.cfg declares Python 3.12.10 and points to:
+C:\Users\Edunite2serve\AppData\Local\Programs\Python\Python312\python.exe
+That executable could not be started from this session. No environment was
+recreated or repaired and no permissions were changed.
+
+Read-only installed distribution METADATA from .venv-lock-check-t04/Lib/site-packages:
+torch 2.9.1+cpu, numpy 2.3.5, pydantic 2.14.4, safetensors 0.8.0, pytest 9.2.0.
+These are metadata observations, NOT successful imports or runtime measurements.
+
+Baseline attempts, before source edits
+-------------------------------------
+.\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+Exit 1 before Python startup:
+No Python at '"C:\Users\Edunite2serve\AppData\Local\Programs\Python\Python312\python.exe'
+
+.\.venv-lock-check-t04\Scripts\python.exe -m stateabi demo
+Exit 1, same startup failure. No demo outcome measured in this session.
+
+Accessible Python scripts/checksums.py
+Exit 0: Verified 85 source checksums before edits.
+
+Validation of additions
+-----------------------
+PowerShell setup for the commands below:
+$env:PYTHONPATH = 'D:/DEV/StateABI-Project/src'
+$refinementPython = 'C:/Users/Edunite2serve/AppData/Local/antigravity/python/5a1c45aafcb841ee/python.exe'
+
+& $refinementPython -m unittest discover -s tests -p test_research_tools.py -v
+Initial: 24 tests passed in 0.204s, exit 0.
+After review changes: 24 tests passed in 0.127s, exit 0.
+Final executable changes: 24 tests passed in 0.166s, exit 0.
+Includes expected stderr from a negative CLI test rejecting a changed lock.
+Tests use declared synthetic verdict callbacks, not native tensor measurements.
+
+& $refinementPython -m unittest discover -s tests -p test_check_runner.py -v
+4 existing tests passed in 2.118s, exit 0.
+These runner tests use child module doubles and do not run the real demo/pytest.
+
+& $refinementPython -m py_compile src/stateabi/research_tools.py src/stateabi/scalar_reference.py src/stateabi/reproduce.py src/stateabi/transition_study.py tests/test_research_tools.py tests/test_native_refinements.py
+Exit 0 (syntax compilation only).
+Subsequent ast.parse over all seven new Python files, including
+scripts/check_refinements.py: exit 0, 'Parsed 7 new Python files'.
+
+& $refinementPython -m stateabi.reproduce --help
+Exit 0; record/replay/reduce CLI usage printed without importing torch.
+
+.\.venv-lock-check-t04\Scripts\python.exe -m pytest -q
+Exit 1 before Python startup, same configured interpreter failure.
+The new native integration tests did NOT execute. No tests were skipped or
+assertions weakened to conceal this blocker.
+
+.\.venv-lock-check-t04\Scripts\python.exe scripts/check_refinements.py --out .check-runs/refinement-native --lock locks/windows-cp312-amd64.txt
+Exit 1 before Python startup, same failure. No native transition/independent
+reference/reproduction result is asserted. Full-suite regression remains pending.
+
+Changed by this assignment
+--------------------------
+New src/stateabi/research_tools.py: factual diagnostics, coverage, report view,
+conservative shadow selection and measured full-versus-selected execution.
+New src/stateabi/scalar_reference.py: separate scalar forward and metric formulas.
+New src/stateabi/transition_study.py: explicit pair/policy-bound full reference
+retest, using existing hard checks, IO and comparison engine; no T07 evidence.
+New src/stateabi/reproduce.py: versioned synthetic recipes, local create-once
+bundles, exact-environment replay and bounded greedy failure reduction.
+New tests/test_research_tools.py and tests/test_native_refinements.py.
+New scripts/check_refinements.py and configs/reference-reproducer-v1.json.
+New docs/REFINEMENTS.md and this record.
+Updated docs/DECISIONS.md and docs/IMPLEMENTATION-STATUS.md to document scope and
+pending native validation. A guarded inventory reconciliation checked that every
+deviation from the latest inventory belonged to the 12 reviewed refinement paths;
+it wrote 104 entries, exit 0. Running the accessible Python scripts/checksums.py
+then printed 'Verified 104 source checksums.', exit 0. This record was updated
+with that result and included in the final inventory refresh.
+
+Concurrent work and compatibility
+---------------------------------
+T09 files appeared during this assignment. Changes to existing source modules,
+dependencies, tests/test_reports.py and other T09 documentation were made outside
+this refinement work. They were not overwritten or claimed as our validation.
+The other work updated its source inventory to 94 entries. Comparing that current
+inventory to the working tree showed only this assignment's DECISIONS edit and
+nine new refinement files at that checkpoint; later additions are listed above.
+
+Existing strict gates, numerical thresholds, schemas and normal evidence format
+were not edited by this work. However, adding measured source changes the adapter
+and harness identities: historical artifacts need recapture for strict reuse
+qualification. Historical artifacts/reports were not altered. No dependency or
+model was installed/downloaded, no private data uploaded, no publication occurred.
+
+Outstanding and next proposed task
+----------------------------------
+Run the documented native environment's scripts/check.py, then the native
+check_refinements.py smoke in a fresh output directory, then record/replay/reduce
+using the supplied synthetic recipe. Preserve all failures and thresholds.
+Only those runs can establish native regression compatibility of these additions
+with the concurrent T09 work. Existing T08 387-pass evidence predates this work.
+
+Transition support remains tiny CPU FP32 reference-only and trusted-local. The
+scalar oracle is independent code, not an independent production engine. Reducer
+results are not globally minimal or proof of identical root cause. Shadow
+selection is not qualification, inherited evidence or a completed T10/DBSQ study.
+A frozen representative campaign and measured benefits remain required.

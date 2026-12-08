@@ -1,0 +1,219 @@
+StateABI workflows — Windows acceptance, 2026-12-07
+
+Local project: D:\DEV\StateABI-Project
+Python: CPython 3.12.10 AMD64. CPU FP32 eager. No runtime substitute in native runs.
+Both original locks, checkpoint pin and v0.1 schema definitions remained unchanged.
+54 new workflow regression tests were added. Concurrent T10 files were preserved.
+
+BASELINE / ATTEMPTS
+Original pre-change check: 464 passed, 16 skipped, 15 subtests, 73.91s; demo passed.
+First staged full run: 502 passed, 1 failed, 16 skipped, 15 subtests, 103.66s.
+Failure: Windows MAX_PATH in deeply nested cache storage. Fixed with extended
+absolute Windows paths, preserving the full 256-bit cache key; 47 focused tests passed.
+First live-folder run: 530 passed, 1 failed, 16 skipped, 39 subtests, 108.57s.
+Concurrent selection source edits changed identity during the study. Numerical
+controls all met expectations; identity_stable=false correctly prevented acceptance.
+First live GPT-2 workflow similarly ended inconclusive on changed identity.
+First frozen full suite: 541 passed, 16 skipped, 39 subtests, 171.58s; demo passed.
+Its relative pytest cache option wrote under the capsule. The reconstruction
+post-check refused that extra inventory. The failed capsule was retained; no
+manifest was resealed. Final test cache paths are absolute and outside the capsule.
+Offline installation now skips bytecode compilation and never installs editable
+metadata into frozen source. The final fresh reconstruction completed, pip check
+passed and the capsule still matched its independently pinned identity.
+
+FINAL FROZEN INPUTS
+Capsule: .check-runs/workflows-capsule-validated
+ID: sha256:863b7382ed4061c1d71e4e56ad796ae5d7b487b22ec6b6e2eef99c2a7acab6d1
+Files: 181; bytes: 711950188
+Includes source/config/tests/docs/scripts, both project locks, exact selected lock,
+35 locked wheels, seven pinned model files and local measured Windows runtime files.
+Host CPU/OS and base Python remain external; no enforced OS immutability/offline gate.
+Live source differences at documentation time: ['src/stateabi/selection.py', 'src/stateabi/selection_protocol.py', 'src/stateabi/selection_reference.py', 'src/stateabi/selection_study.py']
+
+FINAL TESTS
+PYTHONDONTWRITEBYTECODE=1 throughout. PYTHONPATH selects capsule/project/src.
+Reference: .venv-lock-check-t04/Scripts/python.exe -m pytest
+  .check-runs/workflows-capsule-validated/project/tests -q
+  --basetemp D:/DEV/StateABI-Project/.check-runs/workflows-validated-pytest
+  -o cache_dir=D:/DEV/StateABI-Project/.check-runs/workflows-validated-pytest-cache
+Result: 549 passed, 16 skipped, 39 subtests, 171.51s; exit 0.
+Real: .check-runs/workflows-offline-final-env/Scripts/python.exe -m pytest
+  <capsule>/project/tests/test_gpt2.py <capsule>/project/tests/test_real_contracts.py
+  -q --basetemp <project>/.check-runs/workflows-real-pytest
+  -o cache_dir=<project>/.check-runs/workflows-real-pytest-cache
+STATEABI_GPT2_DIR=<capsule>/model. Result: 35 passed, 171.43s; exit 0.
+The 35-test run, selection timings and offline reconstruction used the preceding
+capsule 65c3998c92383ef2d7d0ef558161bea01d1d7bd8d5a433a78e06f68525a682d9.
+The only subsequent runtime-source edit bounds lifecycle event input; full tests
+and the complete native GPT-2 workflow were rerun for the final capsule above.
+Reference native: frozen scripts/check_refinements.py --out
+  .check-runs/workflows-reference-native-20261207 --lock <capsule>/project/locks/windows-cp312-amd64.txt
+Result: expected_outcomes_met=true; exit 0. This uses the first frozen source
+snapshot, before the offline --no-compile improvement; reports remain scoped to it.
+Offline: python -m stateabi.workflows restore-env --capsule <final-capsule>
+  --out .check-runs/workflows-offline-final-env; exit 0; no broken requirements.
+Frozen runner: run-frozen --capsule <final-capsule> --expected-id <pinned-ID>
+  --python .check-runs/workflows-offline-final-env/Scripts/python.exe
+  --module stateabi -- demo; exit 0, expected_outcomes_met=true. Inputs remained
+  unchanged and the selected interpreter matched the frozen Python identity.
+
+NATIVE GPT-2 ACCEPTANCE
+Environment: .check-runs/workflows-offline-final-env (installed solely from frozen wheels).
+Command: python <final-capsule>/project/scripts/check_workflows.py
+  --model-dir <final-capsule>/model --lock <final-capsule>/inputs/dependencies.txt
+  --out .check-runs/workflows-validated-native
+Exit 0. Policy ID: sha256:253ba6fcd90d30050e54cf0b792e9ea551540367b12f5fb4032a01f398106d47
+Accepted summary (exact decimal strings in source record):
+{
+  "calibration_policy_id": "sha256:253ba6fcd90d30050e54cf0b792e9ea551540367b12f5fb4032a01f398106d47",
+  "calibration_summary": {
+    "by_fault": {
+      "roundtrip": {
+        "inconclusive": 0,
+        "metadata_passed": 8,
+        "qualified": 8,
+        "rejected": 0,
+        "top1_equal_but_numeric_rejected": 0,
+        "total": 8,
+        "unexpected": 0
+      },
+      "swap_heads": {
+        "inconclusive": 0,
+        "metadata_passed": 8,
+        "qualified": 0,
+        "rejected": 8,
+        "top1_equal_but_numeric_rejected": 0,
+        "total": 8,
+        "unexpected": 0
+      },
+      "swap_kv": {
+        "inconclusive": 0,
+        "metadata_passed": 8,
+        "qualified": 0,
+        "rejected": 8,
+        "top1_equal_but_numeric_rejected": 0,
+        "total": 8,
+        "unexpected": 0
+      },
+      "tiny_shift": {
+        "inconclusive": 0,
+        "metadata_passed": 8,
+        "qualified": 8,
+        "rejected": 0,
+        "top1_equal_but_numeric_rejected": 0,
+        "total": 8,
+        "unexpected": 0
+      },
+      "valid": {
+        "inconclusive": 0,
+        "metadata_passed": 8,
+        "qualified": 8,
+        "rejected": 0,
+        "top1_equal_but_numeric_rejected": 0,
+        "total": 8,
+        "unexpected": 0
+      },
+      "value_shift": {
+        "inconclusive": 0,
+        "metadata_passed": 8,
+        "qualified": 0,
+        "rejected": 8,
+        "top1_equal_but_numeric_rejected": 1,
+        "total": 8,
+        "unexpected": 0
+      }
+    },
+    "false_approvals": 0,
+    "false_rejects": 0,
+    "negative_cases": 24,
+    "positive_cases": 16,
+    "positive_inconclusive": 0,
+    "uncertainty": "correlated synthetic variants; no independent-trial risk bound claimed",
+    "unexpected": 0
+  },
+  "elapsed_seconds": "719.096962700001313351094722747802734375",
+  "external_engine_validated": false,
+  "lifecycle_drill_passed": true,
+  "qualified_cases": 8,
+  "reduction_evaluations": 4,
+  "reproduction_rejected": true,
+  "strict_transition_blocked": true,
+  "transition_outcome": "passed",
+  "version": "native-workflows-acceptance.v1",
+  "worker_metrics": [
+    {
+      "kl": "0.00000000002772118394487672993447939517874800685603986494243144989013671875",
+      "max_centered_error": "0.0000356541400634569072281010448932647705078125",
+      "max_raw_error": "0.0000457763671875",
+      "top1_equal": true
+    },
+    {
+      "kl": "0.0000000000343244772696174626605059888861948280691649415530264377593994140625",
+      "max_centered_error": "0.0000347476968869386837468482553958892822265625",
+      "max_raw_error": "0.000091552734375",
+      "top1_equal": true
+    }
+  ],
+  "worker_prefill_calls": 0
+}
+
+SELECTION CAMPAIGN
+Command: reference python -m stateabi.workflows selection-campaign
+  --lock <final-capsule>/project/locks/windows-cp312-amd64.txt
+  --out .check-runs/workflows-selection-final --repeats 5
+Setup/fingerprinting/selection included; one warmup and five measured repetitions
+per scenario; alternating order, both arms really executed from fresh state.
+This six-case study is separate from concurrent original-provenance T10 32/64 work.
+Same-process CPU observations, correlated workloads, uncontrolled other host activity;
+not a general speedup or independent per-arm peak-memory claim.
+{
+  "local-fault": {
+    "delta_max_ns": 310174700,
+    "delta_min_ns": -1461446800,
+    "disagreements": [],
+    "full_median_ns": 10477047400,
+    "missed_nonpasses": [],
+    "paired_delta_median_ns": -22896400,
+    "selected_median_ns": 10509685500
+  },
+  "shared-runtime": {
+    "delta_max_ns": -23654300,
+    "delta_min_ns": -559439000,
+    "disagreements": [],
+    "full_median_ns": 10250834500,
+    "missed_nonpasses": [],
+    "paired_delta_median_ns": -183736000,
+    "selected_median_ns": 10469274800
+  },
+  "wrong-catalog-control": {
+    "delta_max_ns": 654414200,
+    "delta_min_ns": -1740747400,
+    "disagreements": [],
+    "full_median_ns": 10623998800,
+    "missed_nonpasses": [
+      "case.3"
+    ],
+    "paired_delta_median_ns": 55540700,
+    "selected_median_ns": 10758773700
+  }
+}
+
+REMAINING
+No external Linux inference host was supplied. No WSL installation, Docker/NVIDIA
+tooling, cloud rental, downloads, network service, publishing or telemetry was added.
+Local worker integration is tested. external_serving.py is intake, not an executed
+vLLM/LMCache adapter; independent cache-import traces and operator trial remain.
+HMAC is local operator authentication; protect key ACLs and independent head pins.
+T07 remains fresh-only. These experiments do not authorize production reuse.
+
+FINAL LIVE-FOLDER REGRESSION CHECK
+After preserving subsequent changes to selection.py, selection_protocol.py,
+selection_reference.py and selection_study.py:
+  PYTHONDONTWRITEBYTECODE=1; PYTHONPATH unset
+  .venv-lock-check-t04/Scripts/python.exe scripts/check.py
+  scratch: .check-runs/run-nj7n4q6j
+Result: 566 passed, 16 skipped, 39 subtests, 200.40s; demo passed; exit 0.
+This validates the latest live regression suite, not a transfer of the frozen
+native qualification. The full 32/64 original-provenance T10 campaign is unexecuted.
+The source/document inventory was regenerated and verified after updates.

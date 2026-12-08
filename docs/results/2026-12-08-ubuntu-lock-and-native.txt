@@ -1,0 +1,140 @@
+StateABI Ubuntu x86_64 native lock and check validation - 2026-12-08
+
+ACTUAL OUTCOME
+Ubuntu 26.04 x86_64 CPython 3.12.16 is a locally validated second native target
+for the reference CPU scope. The new reference lock was resolved natively,
+downloaded with hash checking, installed offline from a local wheelhouse into a
+fresh venv, and passed pip check, the complete suite, the demo, the native
+harness and immutable reports. The optional GPT-2 lock passed pip check and the
+15-test opt-in suite in its own fresh environment. No Windows result was reused
+and no cross-platform fingerprint comparison is claimed.
+
+Windows source behavior was not re-run in this session and remains evidenced by
+its own records. The Ubuntu contract label, native-image inventory and CPU
+identity are Linux-specific; unsupported platforms still fail closed.
+
+HOST AND INTERPRETER
+OS: Ubuntu 26.04 LTS (Resolute Raccoon), kernel 7.0.0-14-generic x86_64.
+CPU: 11th Gen Intel(R) Core(TM) i5-1145G7 @ 2.60GHz, 2 logical CPUs, 3.3 GiB RAM.
+Python: CPython 3.12.16 (standalone uv-managed build), pip 26.3.
+Command environment: bash; project tested from a clean copy at
+/home/ubuntu/stateabi-work; raw wheelhouses and campaign data stayed local.
+
+RESOLUTION (native pip report -> converter)
+The resolver venv used pip 26.3 and packaging 26.4. Reports were produced with:
+
+  pip install --dry-run --ignore-installed --only-binary=:all:
+    --index-url https://pypi.org/simple --report REPORT.json
+    'https://download.pytorch.org/whl/cpu/torch-2.9.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl'
+    numpy==2.3.5 pydantic==2.14.4 safetensors==0.8.0 pytest==9.2.0
+    packaging==26.4 setuptools==84.2.1 pip==26.3 wheel
+
+The GPT-2 report added transformers==4.57.3 to the same roots. The project
+converter validated native identity, wheel tags, hashes and closure:
+
+  python scripts/lock_dependencies.py linux-cp312-x86_64.report.json \
+    --out locks/linux-cp312-x86_64.txt
+  python scripts/lock_dependencies.py linux-cp312-x86_64-gpt2.report.json \
+    --extra real --out locks/linux-cp312-x86_64-gpt2.txt
+
+Reference resolution report SHA-256:
+  484a20db545c25ed6f3d52f177e6d903f213c9829c5f23b389548792442abd9e
+GPT-2 resolution report SHA-256:
+  b98c5d05b22dff215b4f784d5735964f9c74e453fff33241a6a6afd8d57a9840
+Accepted candidate locks:
+  locks/linux-cp312-x86_64.txt        23 wheels
+    sha256:5879f8ba4daea36f0e49f61f26e299afd269b96e174111563d81c515ea2f6ede
+  locks/linux-cp312-x86_64-gpt2.txt   35 wheels
+    sha256:aa6ac02d3fae3d92fb699ce41406cdc5c4aeef2bd0de54cb30362ba1c82cbaad
+
+FRESH OFFLINE INSTALL
+Both locks were downloaded with pip hash verification into local wheelhouses
+(23 and 35 wheels). Separate fresh venvs were created with CPython 3.12.16 and
+installed exclusively from those wheels:
+
+  pip download -r locks/linux-cp312-x86_64.txt --dest WHEELS \
+    --index-url https://pypi.org/simple \
+    --extra-index-url https://download.pytorch.org/whl/cpu
+  pip install --no-index --find-links WHEELS -r locks/linux-cp312-x86_64.txt
+  pip install --no-index --no-deps --no-build-isolation -e .
+  pip check
+
+Reference environment (pip check: "No broken requirements found"):
+annotated-types 0.8.0, filelock 4.3.3, fsspec 2026.9.0, iniconfig 2.3.1,
+Jinja2 3.1.6, MarkupSafe 3.0.4, mpmath 1.3.0, networkx 3.7, numpy 2.3.5,
+packaging 26.4, pip 26.3, pluggy 1.7.0, pydantic 2.14.4, pydantic-core 2.50.5,
+Pygments 2.21.0, pytest 9.2.0, safetensors 0.8.0, setuptools 84.2.1,
+sympy 1.14.0, torch 2.9.1+cpu, typing-extensions 4.16.0, typing-inspection 0.4.5,
+wheel 0.48.0, plus editable stateabi 0.1.0.dev1.
+
+NATIVE IDENTITY
+  python -m stateabi fingerprint --lock locks/linux-cp312-x86_64.txt
+Exit 0 in 7.6 s. Measured runtime 2.9.1+cpu; fingerprint id
+sha256:b5d9f0942423490920047211b3873b7a91ca8a9817257ff234b9ffb941d13901.
+Device identity came from /proc/cpuinfo, runtime images from /proc/self/maps, and
+the adapter digest from the actual source tree. No substitute identity was used.
+
+  python scripts/check_identity.py --lock locks/linux-cp312-x86_64.txt
+Exit 0 in 13.16 s; scope native_linux_reference_identity_only; expected outcomes
+met. Captured and re-imported artifact fingerprint:
+sha256:1dace5c73365303d5c94e45e6833380e294d673105cb01187efcc7686d07800a;
+manifest id sha256:c9ca4cf892dd4263269564409f5b336c6f75f9fbbfe9ec7e50ca52582f70e455.
+The wrong-prefix and wrong-model import attempts were rejected with E_PREFIX and
+E_MODEL respectively.
+
+REGRESSION AND DEMO
+  python -m pytest -q
+  690 passed, 15 skipped, 42 subtests passed in 93.20s. Exit 0.
+The 15 skips are the opt-in GPT-2 tests in this reference environment.
+
+  python -m stateabi demo
+Exit 0, expected_outcomes_met true:
+  valid_cache qualified, wrong_prefix E_PREFIX, stale_digest E_INTEGRITY,
+  deliberately_modified_cache E_NUMERIC.
+
+Final combined verification after the documentation and checksum updates, run
+from the final synchronized tree:
+  python scripts/check.py
+Exit 0; 690 passed, 15 skipped, 42 subtests passed in 69.15s; demo
+expected_outcomes_met true. `python scripts/checksums.py` verified 174 source
+checksums.
+
+NATIVE HARNESS (T06 scope; saved state versus fresh calculation)
+  python scripts/check_harness.py --lock locks/linux-cp312-x86_64.txt
+Exit 0; scope native_linux_reference_harness_only; elapsed 53.48 s. All five
+declared outcomes met: valid qualified, wrong prefix E_PREFIX, coherent damaged
+cache E_NUMERIC, first-token boundary qualified, fresh-process CLI qualified.
+Producer and candidate fingerprint ids were identical:
+sha256:1dace5c73365303d5c94e45e6833380e294d673105cb01187efcc7686d07800a.
+Valid centered error 3.781169652938843e-07, KL 8.346171138702597e-15, top-1 equal.
+Coherent fault centered error 0.8765997858718038, KL 0.04362821157728821, top-1
+unequal; it was rejected, not hidden by a recomputed digest.
+
+IMMUTABLE REPORTS (T07 scope)
+  python scripts/check_reports.py --lock locks/linux-cp312-x86_64.txt
+Exit 0; scope native_linux_reference_only; elapsed 73.42 s. Valid report
+qualified, report id sha256:7e5d783d51b2193cf11f8812164797d9316664c85752a2f1c6d368e60b71f698,
+policy id sha256:49ab2d483b0720c236cccfd7c61e32cfb46a6f96760089d277d22fb3ce6b88a3.
+Coherent fault rejected, overwrite/stale scope refused, fresh-process readback
+matched, and evidence limitations record "synthetic Linux CPU FP32 reference only".
+
+PINNED GPT-2 OPT-IN SUITE
+  STATEABI_GPT2_DIR=.models/gpt2-607a30d783dfa663caf39e06633721c8d4cfcd7e \
+    python -m pytest -q tests/test_gpt2.py
+Exit 0: 15 passed in 133.86s in the separate 35-wheel environment. No model
+download occurred; the pinned local checkpoint was read from the project folder.
+This is shared-implementation validation, not cross-engine or production evidence.
+
+SCOPE AND LIMITS
+1. No OS-level network isolation was enforced. Installs used --no-index and a
+   local wheelhouse, but the host retained network access. Hosted CI was not run.
+2. Windows source code was preserved by platform branches and was not re-executed
+   here; its historical records remain the Windows evidence.
+3. Linux and Windows fingerprints use distinct contract labels and are not
+   comparable. A Windows artifact or report does not qualify Ubuntu state.
+4. Ubuntu thresholds are the existing provisional reference thresholds, not a
+   new calibration. No threshold or test was relaxed.
+5. The GPT-2 limits remain provisional; real-model calibration and broader faults
+   remain future work. No production qualification follows from this record.
+6. Raw wheels, resolution reports and campaign data stay local and are excluded
+   from the source inventory. Only locks, summaries and this record are committed.
