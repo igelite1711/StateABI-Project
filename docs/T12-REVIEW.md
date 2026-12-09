@@ -5,7 +5,9 @@ customer validation and legal/name clearance remain open.** Interviews: 0,
 confirmed by the owner. This is a preliminary public-source screen, not a
 patentability, infringement, freedom-to-operate or trademark opinion. No source
 code, caches or private prompts were uploaded. No outreach, registration,
-publication or final license choice occurred.
+publication or final license choice occurred. A later 2026-12-09 public
+operator-issue addendum is included below; it is still desk research and does
+not change the zero-interview status.
 
 ## Evidence and implications
 
@@ -71,6 +73,26 @@ Independent engine and natural-change evidence are
 still absent. Existing provenance and regression-selection work must be mapped
 against any proposed claims rather than dismissed by terminology.
 
+## Public operator-issue desk research addendum — 2026-12-09
+
+A later bounded public-source scan is recorded in
+[T12-DESK-RESEARCH.md](T12-DESK-RESEARCH.md). It inspected vLLM and LMCache
+issue reports, cache observability documentation, Dynamo KVBM material, three
+2026 papers and vendor cache pricing. It found repeated public reports of silent
+KV-reuse correctness failures, hit-rate-centric observability and substantial
+cross-version reuse economics. These are self-reported public sources, not
+interviews, reproductions or customer evidence; interviews remain 0/3 and no
+gate changes.
+
+The closest new prior-art lead is [arXiv 2609.38706](https://arxiv.org/abs/2609.38706),
+which combines provenance binding with a differential checker in vLLM and
+SGLang. Any future differentiation claim must compare against that work
+specifically rather than claiming the category as new. The scan also refines the
+prepared interview probes around silent failures, monitoring blind spots,
+hybrid/speculative/offloaded configurations, operational mitigations and
+measured retest cost; it does not establish demand, willingness to pay or
+production compatibility.
+
 ## Decision and remaining gates
 
 **Current recommendation: continue private, bounded research; hold public or
@@ -82,6 +104,7 @@ release/name/license decision. No external action is authorized by this file.
 |---|---|---|
 | T10 delivery | Implemented and evaluated | Preserve negative H2 result and full-retest default |
 | T11 native integration / G3 technical part | Blocked: available Windows and CPU-only Ubuntu hosts lack the two required 80 GB NVIDIA GPUs; missing hooks | Pinned native import, full observations, calibrated policy and independently observed cache use |
+| Public operator-issue scan / T12 desk research | Completed 2026-12-09; not interviews | Repeatable interview evidence and operator trial still required |
 | Three design-partner interviews / G3 discovery | 0/3 | Conduct and document interviews; [prepared protocol](CUSTOMER-DISCOVERY.md) |
 | Independent operator usability | Not run | Observed task completion, interpretation, assistance and review effort |
 | Prior-art/IP review / G4 | Preliminary screen only | Claims-to-feature chart, official family/status checks and qualified advice in chosen jurisdictions |

@@ -74,11 +74,13 @@ docs/T10-CLOSEOUT.md, T11-CROSS-ENGINE.md, T12-REVIEW.md and CUSTOMER-DISCOVERY.
 T10 delivery is implemented/evaluated with H2=false and full retesting retained.
 T11 design/preflight and synthetic intake checks are prepared; native engine
 execution remains blocked. T12 desk review and interview materials are prepared;
-three interviews, independent operator work and legal/name/license clearance
-remain open. Do not label these missing gates complete or substitute CPU fixtures
-for native engine evidence. Do not start the deferred broader model campaign,
-contact people, publish, install Linux or acquire external hardware implicitly.
-The latest validation record is docs/results/2026-12-08-t10-t12-review.txt.
+a 2026-12-09 public operator-issue scan is in docs/T12-DESK-RESEARCH.md and is
+not interview evidence. Three interviews, independent operator work and
+legal/name/license clearance remain open. Do not label these missing gates
+complete or substitute CPU fixtures for native engine evidence. Do not start the
+deferred broader model campaign, contact people, publish, install Linux or
+acquire external hardware implicitly. The latest validation record is
+docs/results/2026-12-08-t10-t12-review.txt.
 
 Latest T10 result: the native v6 32/64 cold-process campaign is complete.
 V6 keeps the v5 detection protocol and runs each holdout arm in a fresh worker
@@ -119,6 +121,8 @@ this PC: the reviewed upstream example reuses only part of the prompt cache and
 does not meet the full-prefix intake contract. Read docs/T11-EXTERNAL-ENGINE-GAP.md
 for the required evidence. T12's three prospective design-partner interviews and
 independent operator trial are planned, not run; see docs/T12-VALIDATION-PLAN.md.
+A separate public operator-issue scan is in docs/T12-DESK-RESEARCH.md and is not
+interview evidence.
 The v6 check passed 661 tests with 16 skips and the demo; no threshold changed.
 
 Copy the following instructions into any coding assistant with access to this extracted project, or give them to a human developer.

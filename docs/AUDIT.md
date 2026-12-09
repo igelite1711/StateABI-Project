@@ -1,5 +1,21 @@
 # Audit - current status through 2026-12-09
 
+## T12 public-source desk research — 2026-12-09
+
+Completed a bounded public-source scan of KV-cache reuse operations. Inspected
+nine vLLM/LMCache issue reports, cache observability documentation, NVIDIA
+Dynamo KVBM material, three 2026 papers and three vendor cache-pricing pages.
+Public reports describe silent correctness failures at block boundaries, stale
+cache identities, store ordering, cross-request contamination, restarts, hybrid
+recurrent state and transfer completion; inspected monitoring is mainly
+hit-rate/latency based. Cross-version reuse papers report large TTFT gains with
+task-dependent fidelity loss. All statements remain self-reported and were not
+reproduced. **Interviews remain 0/3**, no outreach occurred, and no T12 gate
+changed. arXiv 2609.38706 is the closest prior art (provenance binding plus a
+differential checker in vLLM and SGLang). See
+[T12 desk research](T12-DESK-RESEARCH.md) and the refined
+[discovery probes](CUSTOMER-DISCOVERY.md).
+
 ## T11a independent tiny Llama — 2026-12-09
 
 Implemented and ran the proposed CPU-only T11a experiment. A pinned

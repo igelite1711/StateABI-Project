@@ -3,7 +3,8 @@
 Prepared 2026-12-08. **Completed interviews: 0.** The owner confirmed that no
 interview notes exist. No people were contacted and no pilot was run. The
 questions, criteria and template below are preparation, not customer evidence.
-This supplements the existing [validation plan](T12-VALIDATION-PLAN.md) and
+Public-source-informed probes were added on 2026-12-09; the interview count
+remains zero. This supplements the existing [validation plan](T12-VALIDATION-PLAN.md) and
 [unsent interview packet](T12-INTERVIEW-PACKET.md); those documents are preserved.
 
 ## Three prospective design-partner interviews
@@ -41,6 +42,48 @@ questions. Do not suggest that 30% savings or production compatibility is proven
 10. After showing the prototype's actual limits, would a small private evaluation
     address a specific upcoming change? Record a concrete next action and owner,
     or the reason for declining. No commitment is assumed from a conversation.
+
+## Desk-research-informed probes — 2026-12-09
+
+A bounded public-source scan in [T12-DESK-RESEARCH.md](T12-DESK-RESEARCH.md)
+found public reports of silent KV-reuse correctness failures around block
+boundaries, stale hashes, offload ordering, cross-request isolation, restarts,
+hybrid recurrent state and transfer completion. Monitoring in the inspected
+documentation was hit-rate and latency oriented. These are hypotheses from
+public sources, not findings about the teams to be interviewed. Use the probes
+below in addition to the ten questions, without presenting them as proof.
+
+Configuration inventory (ask which are used and which are considered risky):
+
+- hybrid attention/Mamba/GDN models, speculative decoding, resumable streaming;
+- KV offloading across host, disk or object tiers; shared or cross-tenant caches;
+- adapters/LoRA or per-tenant weights; cross-engine transfer;
+- retained caches across model, engine, adapter or KV-layout changes;
+- quantized or compressed KV.
+
+Additional probes:
+
+- Describe the last cached or restored request that produced a wrong, empty or
+  unstable answer. How was it detected and how was the cache implicated?
+- Did hit-rate, token or latency dashboards look normal during the incident?
+- What immediate mitigation was used: disable cache/offload, restart, clear
+  state, isolate a tenant, roll back or recompute? What did it cost?
+- Have you left cache savings unused because safe reuse could not be established?
+  What was the measured or estimated loss?
+- What did the last model/engine/adapter/layout upgrade review actually check,
+  who approved it, and how long did the checks take?
+- Which configurations create most review work, and how often do they change?
+- Who owns the cache configuration, who approves enabling it, and who owns the
+  budget for test or incident reduction?
+- Would the team require full logits, import/recompute counters, producer
+  identity, policy provenance, immutable reports, retention or signatures?
+- Which existing control already suffices: engine tests, canary, output checks,
+  invalidation, vendor feature or research prototype?
+- Would a local-only/offline evaluation fit security, latency and review
+  constraints? What would make it unacceptable?
+
+Record disqualifiers too: no cache reuse, no meaningful change cadence, no access
+to counters or full outputs, or no operational/approval responsibility.
 
 ## Proposed decision rules (not measured outcomes)
 

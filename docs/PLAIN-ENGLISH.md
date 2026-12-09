@@ -73,6 +73,12 @@ name, legal position, license and customer demand remain unconfirmed. Keep the
 project private and experimental while these checks are pending. See
 [the review](T12-REVIEW.md) and [actual results](results/2026-12-08-t10-t12-review.txt).
 
+On 2026-12-09 we also read public bug reports, papers and pricing pages about
+KV-cache reuse. They describe real silent failures and close prior art, but they
+are not customer interviews. The interview questions now probe those failure
+patterns and costs. Nobody has been contacted, and the 0/3 interview count is
+unchanged. See [the desk research](T12-DESK-RESEARCH.md).
+
 ## Latest cold-process result — 2026-12-08
 
 The newest comparison ran each testing strategy in its own fresh process. It

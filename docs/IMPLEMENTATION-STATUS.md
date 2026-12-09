@@ -1,5 +1,21 @@
 # Implementation status â€” experimental starter 0.1.0.dev1
 
+## T12 public-source desk research — 2026-12-09
+
+Completed a bounded public-source scan of KV-cache reuse operations: nine
+vLLM/LMCache issue reports, cache observability documentation, NVIDIA Dynamo
+KVBM material, three 2026 papers and three vendor cache-pricing pages. The
+reports describe silent correctness failures across block boundaries, stale
+cache identities, store ordering, cross-request contamination, restarts, hybrid
+recurrent state and transfer completion; inspected monitoring is mainly
+hit-rate and latency based. Cross-version reuse papers report large
+time-to-first-token gains with task-dependent fidelity loss. **Interviews remain
+0/3.** These are self-reported public sources, not interviews, reproductions or
+customer evidence, and they change no gate. arXiv 2609.38706 is the closest
+prior art because it combines provenance binding with a differential checker in
+vLLM and SGLang. See [T12 desk research](T12-DESK-RESEARCH.md) and the refined
+probes in [CUSTOMER-DISCOVERY.md](CUSTOMER-DISCOVERY.md).
+
 ## T11a independent tiny Llama — 2026-12-09
 
 Implemented the proposed CPU-only T11a prerequisite experiment: one pinned
@@ -625,7 +641,7 @@ combined run is recorded in `results/2026-12-07-review-fixes.txt`.
 | T10 | Delivery implemented and evaluated on Windows and Ubuntu; H2 not supported | Full retesting retained; v6 software savings were 24.601% on Windows and 17.39% on Ubuntu; three v7 identity-reuse runs on Ubuntu were -6.96%, 20.71% and 8.13%, all below target. Broader runtime contracts, natural changes and measured review costs still required |
 | T11a | Implemented and locally qualified (Windows CPU) | 32/32 development, 64/64 holdout and 8/8 separate 16-step diagnostics passed; independent reviewer, other hosts and native scope remain open |
 | T11 | Design/preflight prepared; native execution blocked | Available Windows/Ubuntu hosts lack the required two 80 GB NVIDIA GPUs; target model contract, audited hooks, full logits, policy calibration and locked native host remain |
-| T12 | Desk review and interview kit prepared; validation open | Interviews 0/3; independent operator trial, official IP/name clearance, license decision and customer validation remain |
+| T12 | Desk review, public operator-issue scan (2026-12-09) and interview kit prepared; validation open | Interviews 0/3; independent operator trial, official IP/name clearance, license decision and customer validation remain |
 
 The T06 artifact harness remains intentionally narrow; its synthetic completion
 does not establish real-model qualification or later milestones. No production

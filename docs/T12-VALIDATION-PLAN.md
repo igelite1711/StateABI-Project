@@ -4,8 +4,10 @@ Status: **interviews and operator trial planned, not run.** No outreach,
 interview, operator trial, upload, publication, name clearance or customer
 validation has occurred. A subsequent preliminary public-source screen and
 release-readiness recommendation are recorded in [T12-REVIEW.md](T12-REVIEW.md);
-that screen is not legal clearance. Nothing in this interview plan is a customer
-finding or demand estimate.
+that screen is not legal clearance. A later 2026-12-09 public operator-issue scan
+is in [T12-DESK-RESEARCH.md](T12-DESK-RESEARCH.md); it is not interview evidence
+and does not change the 0/3 interview count. Nothing in this interview plan is a
+customer finding or demand estimate.
 Ready-to-use, unsent templates are in `T12-INTERVIEW-PACKET.md`.
 Additional neutral questions, prospective pilot criteria and a blank structured
 note template are in [CUSTOMER-DISCOVERY.md](CUSTOMER-DISCOVERY.md).

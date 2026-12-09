@@ -1,0 +1,123 @@
+T12 public-source desk research - 2026-12-09
+============================================
+
+Status: desk research only. Interviews remain 0/3. No outreach, interview,
+operator trial, upload, publication, source code/cache upload or legal/name
+clearance occurred. No external engine was installed or run. Reported failures,
+performance and pricing were not reproduced.
+
+Scope
+-----
+Bounded public-source scan of KV-cache reuse operations:
+- silent or stale cache-reuse correctness failures;
+- configuration and failure mechanisms;
+- current monitoring and controls;
+- alternatives and operational mitigations;
+- reuse and verification economics;
+- buyer-role and evidence questions visible in public sources;
+- proximity of published provenance/differential-checking work.
+
+Method
+------
+Public web search followed by direct page retrieval on 2026-12-09. Search terms
+included:
+- KV cache reuse correctness production incident LLM inference engine
+- vLLM prefix caching incorrect output GitHub issue cache invalidation
+- LMCache production failure cache stale incorrect results incident
+- LLM inference KV cache compatibility model upgrade rollout testing
+- LMCache official documentation observability metrics cache hit rate production
+- NVIDIA Dynamo KVBM guide KV cache manager official documentation offload reuse
+- OpenAI API pricing cached input; Anthropic prompt caching pricing;
+  Gemini context caching pricing
+
+An earlier LMCache search returned HTTP 429 and was retried successfully with a
+narrower query. Mutable pages are cited with the access date. GitHub issue text
+can be edited after retrieval.
+
+Sources inspected
+-----------------
+Engine/cache issue reports:
+- https://github.com/vllm-project/vllm/issues/54193
+- https://github.com/vllm-project/vllm/issues/49377
+- https://github.com/LMCache/LMCache/issues/6673
+- https://github.com/LMCache/LMCache/issues/4247
+- https://github.com/LMCache/LMCache/issues/4385
+- https://github.com/LMCache/LMCache/issues/4492
+- https://github.com/LMCache/LMCache/issues/5675
+- https://github.com/LMCache/LMCache/issues/6778
+- https://github.com/LMCache/LMCache/issues/6136
+
+Documentation:
+- https://docs.vllm.ai/en/latest/features/automatic_prefix_caching.html
+- https://docs.lmcache.ai/production/observability/metrics.html
+- https://docs.nvidia.com/dynamo/v1.4.2/knowledge-base/modular-components/kvbm/kvbm-guide
+
+Papers (abstracts):
+- https://arxiv.org/abs/2611.14051
+- https://arxiv.org/abs/2609.38706
+- https://arxiv.org/abs/2609.10266
+
+Vendor cache pricing:
+- https://platform.openai.com/docs/pricing
+- https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+- https://ai.google.dev/gemini-api/docs/caching
+
+Key reported observations
+-------------------------
+1. Public vLLM/LMCache issue reports describe silent correctness failures at
+   block boundaries, stale cache identities, store ordering, cross-request
+   contamination, restart/provenance mismatch, hybrid recurrent state,
+   speculative decoding and transfer completion. Several say no error was logged
+   or that hit/token counters looked successful.
+2. Inspected monitoring is mainly hit-rate, token and latency oriented. No
+   inspected metric directly proves that restored state reproduces native
+   computation. One report describes garbled output while reporting the expected
+   number of cache-hit tokens.
+3. Cross-version/checkpoint reuse papers report large TTFT gains (for example,
+   a reported 2.10-5.08x median speedup in one case study) with task-dependent
+   fidelity loss. Managed cached-input pricing is roughly 5-10% of base input
+   for major providers, so the economic incentive for reuse is large.
+4. arXiv 2609.38706 is the closest operational prior art: it combines provenance
+   binding with a differential checker in vLLM and SGLang and reports measured
+   cross-adapter and representation failures. StateABI cannot claim that
+   category as novel without a specific comparison.
+5. Public sources do not establish buyer roles, budget ownership, internal
+   retest cost, procurement constraints or willingness to pay. Issue authors
+   are not interviews, design partners or buyers. The three interviews remain
+   the required next evidence.
+
+Outputs
+-------
+New:
+- docs/T12-DESK-RESEARCH.md
+- docs/results/2026-12-09-t12-desk-research.txt (this file)
+
+Updated:
+- docs/T12-REVIEW.md (dated addendum, gate table, differentiation note)
+- docs/CUSTOMER-DISCOVERY.md (desk-research probes; interviews still 0)
+- docs/T12-VALIDATION-PLAN.md (scope pointer)
+- docs/IMPLEMENTATION-STATUS.md (status entry and milestone row)
+- docs/DECISIONS.md (decision entry)
+- docs/AUDIT.md (audit entry)
+- docs/PLAIN-ENGLISH.md (plain summary)
+- README.md and START-PROMPT.md (status pointers)
+
+No Python source, test, schema, lock, threshold, policy or historical result
+bytes changed. T12 remains 0/3 and all release/legal/technical gates remain open.
+
+Verification
+------------
+- .\.venv-lock-check-t04\Scripts\python.exe scripts/checksums.py --write
+  Wrote 199 source checksums.
+- .\.venv-lock-check-t04\Scripts\python.exe scripts/checksums.py
+  Verified 199 source checksums.
+- $env:PYTHONPATH=(Resolve-Path 'src').Path; .\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+  823 passed, 33 skipped, 42 subtests passed in 293.84s; demo
+  expected_outcomes_met=true.
+
+Limits
+------
+Desk research cannot substitute for interviews, an independent operator trial,
+native T11 engine evidence, reproduction of the reported failures or formal
+IP/name/license review. No demand, novelty, clearance, production compatibility
+or go decision follows from this record.
