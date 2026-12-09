@@ -1,5 +1,38 @@
 # Decision log
 
+## Repository presentation — 2026-12-09
+
+- Strengthen the README opening with a concise scope statement, verified evidence
+  table, explicit project boundaries and direct links to authoritative documents.
+- Use badges only for continuously verifiable repository state or neutral
+  environment labels; do not add marketing, commercial, license or certification
+  badges before the underlying gates are closed.
+- Publish the GitHub About description and topics only with factual, scope-bound
+  wording. Describe StateABI as an experimental Python research toolkit for
+  inference-state qualification, and preserve the no-production-use boundary.
+- Keep current implementation, validation counts and unresolved limitations
+  unchanged; presentation updates do not alter runtime, schemas, policies or
+  historical evidence.
+
+## T12 public-source desk research — 2026-12-09
+
+- Perform only bounded public-source desk research after the owner authorized an
+  online search; do not contact issue authors, conduct simulated interviews or
+  count public reports as customer evidence.
+- Inspect engine/cache issue reports, observability documentation, KVBM material,
+  three 2026 papers and vendor cache pricing. Treat every failure, performance
+  and pricing statement as reported and mutable; do not reproduce it.
+- Record recurring public reports of silent KV-reuse failures and hit-rate-centric
+  monitoring as problem-class evidence. Do not infer demand, buyer role, budget,
+  novelty or legal clearance.
+- Treat arXiv 2609.38706 (provenance binding plus differential checker) as the
+  closest operational prior art; require a specific comparison in any future
+  differentiation claim.
+- Refine interview probes around high-risk configurations, detection, mitigation
+  cost, change control and evidence requirements. Keep T12 at 0/3, all gates
+  unchanged and public/commercial release on hold. See
+  [T12-DESK-RESEARCH.md](T12-DESK-RESEARCH.md).
+
 ## T11a independent tiny Llama — 2026-12-09
 
 - Implement the proposed T11a experiment as a narrow CPU prerequisite, not as

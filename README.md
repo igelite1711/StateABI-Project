@@ -1,5 +1,73 @@
 # StateABI
 
+<p align="center">
+  <strong>Evidence-bound qualification for reused AI inference state.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/igelite1711/StateABI-Project/actions/workflows/ci.yml">
+    <img alt="Locked CPU CI" src="https://github.com/igelite1711/StateABI-Project/actions/workflows/ci.yml/badge.svg">
+  </a>
+  <img alt="Project status: experimental" src="https://img.shields.io/badge/status-experimental-orange">
+  <img alt="Python 3.11 to 3.13" src="https://img.shields.io/badge/python-3.11%E2%80%933.13-blue">
+  <img alt="CPU only" src="https://img.shields.io/badge/runtime-CPU_only-lightgrey">
+</p>
+
+StateABI is a local, offline-first Python toolkit for checking whether saved
+inference calculations remain suitable for reuse under explicitly measured
+identity and numerical conditions. It captures bounded state artifacts, verifies
+producer and candidate compatibility, compares clean and restored continuation,
+and emits scope-bound, immutable evidence.
+
+> [!IMPORTANT]
+> StateABI is an experimental research prototype, not a production safety
+> guarantee, a universal compatibility certificate, or a cross-engine cache
+> transport layer.
+
+## Repository status
+
+| Area | Current evidence |
+|---|---|
+| Local reference scope | Implemented for a tiny CPU FP32 transformer and a pinned GPT-2 CPU adapter |
+| Independent T11a study | 96/96 frozen tiny-Llama cases plus 8 greedy diagnostics passed on one CPU host |
+| Windows validation | Reference-lock suite: 823 passed, 33 skipped, 42 subtests; demo outcomes passed |
+| Ubuntu validation | Reference-lock suite: 690 passed, 15 skipped, 42 subtests; separate pinned GPT-2 suite: 15 passed |
+| Production engines | Native import and cross-engine reuse remain unimplemented or blocked |
+| Dependency-aware selection | Windows and Ubuntu allocations remain below the 30% target; full retesting remains the default |
+
+The Windows and Ubuntu figures are host-specific validation records, not
+cross-platform guarantees. Read [implementation status](docs/IMPLEMENTATION-STATUS.md),
+the [audit](docs/AUDIT.md), and the
+[plain-English overview](docs/PLAIN-ENGLISH.md) before interpreting results.
+
+## Start here
+
+- [Plain-English overview](docs/PLAIN-ENGLISH.md) - explain the project and scope
+- [Local setup and demo](#2-install-python-and-run-windows) - create an environment and run checks
+- [Implementation status](docs/IMPLEMENTATION-STATUS.md) - authoritative capability and evidence
+- [Engineering specification](docs/SA-004-engineering-spec-v0.2.md) - current target design
+- [Contributing](CONTRIBUTING.md) - workflow and contribution boundaries
+- [Security](SECURITY.md) - private vulnerability-reporting guidance
+
+## Core capabilities
+
+- **Measured identity:** bind model weights, configuration, runtime, adapter,
+  dependency-lock and execution settings to saved state.
+- **Controlled comparison:** run clean and restored continuation under
+  teacher-forced inputs, with shape, layout and numerical checks.
+- **Reproducible evidence:** retain strict schemas, immutable reports, hashed
+  inputs, explicit verdict codes and locally accessible result records.
+- **Fail-closed behavior:** missing identity, unknown dependencies or incomplete
+  evidence cannot produce a positive qualification.
+
+## Current boundaries
+
+- CPU reference experiments only; no GPU, macOS or hosted-CI qualification claim
+- No observed native vLLM/SGLang/LMCache cache import
+- No production admission, signed attestation or hostile-host guarantee
+- No customer validation or completed license/name/IP clearance
+- No half-precision, quantized, sharded or universal-model support
+
 ## T11a independent tiny Llama — 2026-12-09
 
 The proposed CPU-only T11a experiment is implemented and locally qualified for
@@ -66,9 +134,11 @@ and additional synthetic evidence-intake tests. Actual production-engine import
 has not run on the available Windows or CPU-only Ubuntu hosts, which lack the
 two required 80 GB NVIDIA GPUs. T12 now has a [public-source review and
 hold decision](docs/T12-REVIEW.md) plus an [interview/operator protocol](docs/CUSTOMER-DISCOVERY.md).
-There are zero customer interviews; legal/name/license clearance remains open.
-These are prepared and tested local deliverables, not completed native or market
-validation. See [the current review record](docs/results/2026-12-08-t10-t12-review.txt).
+A later [public operator-issue scan](docs/T12-DESK-RESEARCH.md) records reported
+silent cache-reuse failures and close provenance-checking prior art; it is not
+interview evidence. There are zero customer interviews; legal/name/license
+clearance remains open. These are prepared and tested local deliverables, not
+completed native or market validation. See [the current review record](docs/results/2026-12-08-t10-t12-review.txt).
 
 **Start here.** StateABI tests whether previously saved calculations remain
 suitable for reuse. This project includes the research plan, requirements,
@@ -350,7 +420,9 @@ reuses only part of the prompt cache, which does not satisfy the full-prefix
 `external_serving` intake contract; the evidence needed to close that gap is in
 [docs/T11-EXTERNAL-ENGINE-GAP.md](docs/T11-EXTERNAL-ENGINE-GAP.md). T12's three
 prospective design-partner interviews and independent operator trial are
-planned, not run; see [docs/T12-VALIDATION-PLAN.md](docs/T12-VALIDATION-PLAN.md).
+planned, not run. A separate [public operator-issue
+scan](docs/T12-DESK-RESEARCH.md) is desk research only and does not count as an
+interview; see [docs/T12-VALIDATION-PLAN.md](docs/T12-VALIDATION-PLAN.md).
 
 Use `python scripts/run_selection_study.py --version v6 --out NEW_LOCAL_DIR --lock locks/windows-cp312-amd64.txt`
 for a new v6 reference campaign; `--version v5` remains available for historical
