@@ -1,5 +1,21 @@
 # StateABI
 
+## T11a independent tiny Llama — 2026-12-09
+
+The proposed CPU-only T11a experiment is implemented and locally qualified for
+its narrow scope. A pinned Transformers/PyTorch tiny-Llama path and a separately
+written NumPy path share immutable weights but implement attention, masking,
+RMSNorm, RoPE, GQA, SwiGLU and cache logic separately. The frozen schedule passed
+32/32 development and 64/64 holdout cases, with actual bidirectional cache import,
+layout and wrong-axis checks, GQA/RoPE/position faults, cache ownership and
+immutable readback; eight separate 16-step greedy diagnostics also passed. The
+calibrated policy was applied unchanged to holdout.
+
+This is not native T11 and does not validate pretrained Llama, half precision,
+production engines or a hostile host. See [T11a details](docs/T11A-LLAMA.md) and
+[the run record](docs/results/2026-12-09-t11a-llama.txt). The raw record remains
+local at `.check-runs/t11a-20261209/study.json`.
+
 ## Windows v8 follow-up — 2026-12-09
 
 The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**.
@@ -32,10 +48,11 @@ evidence.
 
 The baseline incorporates the recorded Ubuntu CPU checks and its 17.39%
 allocated v6 saving alongside Windows' 24.601%; neither meets 30%. Full retesting
-remains the default. Proposed independent Llama transfer tests, parser/resource
-hardening and native engine integration are clearly marked as future work.
-The existing independent scalar oracle is retained. Implementation status and
-dated result records govern actual capability, not a proposed requirement.
+remains the default. The independent tiny-Llama CPU transfer experiment is now
+implemented and locally qualified for its narrow scope; parser/resource hardening
+and native engine integration remain future or blocked work. The existing
+independent scalar oracle is retained. Implementation status and dated result
+records govern actual capability, not a proposed requirement.
 
 ## T10–T12 review — 2026-12-08
 

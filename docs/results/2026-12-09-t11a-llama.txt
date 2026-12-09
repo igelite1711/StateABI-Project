@@ -1,0 +1,96 @@
+StateABI T11a independent tiny Llama - 2026-12-09
+
+Scope: Windows CPU FP32, synthetic explicit token IDs; no pretrained checkpoint,
+Hub access, tokenizer, GPU, production engine or native T11 qualification.
+Source root: D:\DEV\StateABI-Project\StateABI-Project
+Interpreter: .venv-t09/Scripts/python.exe with transformers 4.57.3, torch
+2.9.1+cpu and numpy 2.3.5; PYTHONPATH points at src; no network access used.
+Host: Windows 11, Python 3.12.10.
+
+Frozen profile
+- Contract tiny-llama-study.v1; model identity stateabi.tiny-llama.cpu-fp32.v1.
+- Two layers, hidden 64, four query heads, two KV heads, head dimension 16,
+  intermediate 128, vocabulary 128, RMSNorm epsilon 1e-06, SiLU, RoPE base
+  10000, full 16-dimensional split-half rotation, no scaling, no attention/MLP
+  bias, untied head, FP32, batch 1, full causal attention, 272 positions.
+- One-time weights: configs/tiny-llama-v1.safetensors, 363840 bytes, SHA-256
+  b856b57a9fab2197bd60bc078f201b1b5fc1bdfdab52ed0c14706911a52ef0a4.
+- Manifest: configs/tiny-llama-v1.json; profile identity
+  sha256:396c856c75f062c5df33e35282b163e5884465850d23ddb65be1cca8a61b7ecc.
+- DynamicCache geometry was confirmed as (1, 2, T, 16); lm_head was untied.
+
+Frozen schedule
+- 32 development and 64 disjoint holdout cases; eight separate diagnostics.
+- Prefix lengths 1, 16, 63, 64, 127, 128, 255 and 256.
+- Development per length: boundary 1 plus continuation 1, 4 and 16.
+- Holdout per length: boundary 1 plus continuation 1, 2, 3, 4, 8, 12 and 16.
+- Diagnostics: eight cases, 16 greedy steps each.
+- New t11a.v1 synthetic seeds; the v6 selection corpus was not reused.
+- Schedule identity
+  sha256:3325e7a424de72f5d7d7a09891e99cbb00f11c9f30e6948534c844e660092719.
+
+Calibration and policy
+- Clean A/B agreement was checked first across all 32 development cases.
+- Policy calibrated from complete development clean evidence:
+  centered=max(1e-6, 8*dev_max); kl=max(1e-12, 100*dev_max); top-1 required.
+- Policy identity
+  sha256:01f29c532f56ec8051047b41b1fa4ade990778281f57e185c909ca980c57483a.
+- Centered limit 0.00000230393741507128879675292409956455230712890625.
+- KL limit
+  0.00000000000099999999999999997988664762925561536725284350612952266601496376097202301025390625.
+- Applied unchanged to all 64 holdout cases.
+
+Actual results
+- Study verdict: qualified for the narrow independent CPU scope.
+- Development: 32/32 passed; max centered error
+  0.00000028799217688391109959411551244556903839111328125; max KL
+  0.00000000000000180803630010005040611652124808394451367654642837123901699669659137725830078125.
+- Holdout: 64/64 passed; max centered error
+  0.00000029885749885938395209450391121208667755126953125; max KL
+  0.00000000000000202985226587010019340797863555706718845239588944195929798297584056854248046875.
+- Holdout max centered error was 0.1297 of the calibrated limit.
+- Diagnostics: 8/8 passed; every one of 16 steps per case had equal A/B greedy
+  tokens and qualified clean, A-to-B and B-to-A comparisons.
+- Every case exercised actual A-to-B and B-to-A cache import, the approved
+  B,H,T,D to B,T,H,D roundtrip, wrong-axis rejection, unchanged caller cache,
+  and rejected GQA head-group, RoPE-half-swap and position-content faults.
+- Smallest fault centered error was 0.00183, above the calibrated limit.
+- Execution counts: 200 Torch full, 1360 Torch incremental, 296 NumPy full and
+  1648 NumPy incremental calls. Observed run time was about 25.6 s.
+- Record identity
+  sha256:7487ef95e524028b09b61bc50384e9d66f686d763f97a6a07546559d017a875e.
+  A second independent script run reproduced the same record identity.
+- Raw records, local only:
+  .check-runs/t11a-20261209/study.json and
+  .check-runs/t11a-script-20261209/study.json.
+
+Actual commands and checks
+1. PYTHONPATH=src; .venv-t09/Scripts/python.exe -m pytest -q
+   tests/test_llama_tiny.py --basetemp .check-runs/llama-test-tmp
+   -o cache_dir=.check-runs/llama-test-cache
+   Result: 16 passed in 6.23 s, exit 0.
+2. PYTHONPATH=src; .venv-t09/Scripts/python.exe -m pytest -q
+   tests/test_llama_study.py --basetemp .check-runs/llama-study-test-tmp
+   -o cache_dir=.check-runs/llama-study-test-cache
+   Result: 99 passed in 2.24 s, exit 0.
+3. PYTHONPATH=src; .venv-lock-check-t04/Scripts/python.exe -m pytest -q
+   tests/test_llama_tiny.py tests/test_llama_study.py
+   --basetemp .check-runs/llama-ref-tmp -o cache_dir=.check-runs/llama-ref-cache
+   Result: 103 passed, 12 skipped in 2.76 s, exit 0; the skips are the opt-in
+   Transformers path in the reference lock.
+4. PYTHONPATH=src; .venv-t09/Scripts/python.exe
+   scripts/run_llama_study.py --out .check-runs/t11a-script-20261209
+   Result: qualified, exit 0; sealed record readback matched.
+5. PYTHONPATH=src; .venv-lock-check-t04/Scripts/python.exe scripts/check.py
+   Result: 823 passed, 33 skipped, 42 subtests in 165.68 s, exit 0; demo met
+   all four expected outcomes. The 12 additional skips relative to v8 are the
+   opt-in Transformers T11a mechanics tests, run separately in step 1.
+6. PYTHONPATH=src; .venv-lock-check-t04/Scripts/python.exe scripts/checksums.py
+   Result: verified the updated source inventory after review.
+
+Limitations
+- Both paths share host, CPU libraries, weight bytes and the mathematical design.
+- Synthetic IDs avoid tokenizer and pretrained-Llama claims.
+- This is narrow independent CPU implementation evidence only. It does not
+  validate pretrained Llama, half precision, production engines, hostile hosts
+  or native T11.

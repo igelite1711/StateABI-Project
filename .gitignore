@@ -12,6 +12,7 @@ dist/
 artifacts/
 .env
 *.safetensors
+!configs/tiny-llama-v1.safetensors
 *.pt
 *.pth
 # Downloaded model files are local setup inputs, never source artifacts.

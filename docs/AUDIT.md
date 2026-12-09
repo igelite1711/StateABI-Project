@@ -1,5 +1,30 @@
 # Audit - current status through 2026-12-09
 
+## T11a independent tiny Llama — 2026-12-09
+
+Implemented and ran the proposed CPU-only T11a experiment. A pinned
+Transformers/PyTorch path and a separately written NumPy path share immutable
+weight bytes but implement attention, causal masking, RMSNorm, RoPE, GQA, SwiGLU
+and cache logic separately. The 32-development / 64-disjoint-holdout schedule was
+frozen before calibration. All 96 cases passed clean A/B agreement, actual A-to-B
+and B-to-A cache import, the approved layout roundtrip, wrong-axis rejection,
+cache ownership and GQA/RoPE/position fault rejection. Eight separate 16-step
+greedy diagnostics passed. The development-calibrated policy was applied
+unchanged to holdout; holdout maximum centered error was 0.1297 of its limit.
+
+The sealed local record identity is
+`sha256:7487ef95e524028b09b61bc50384e9d66f686d763f97a6a07546559d017a875e`;
+a second script run reproduced the same identity. The raw record is local at
+`.check-runs/t11a-20261209/study.json`. The reference-lock suite passed **823
+tests, with 33 skips and 42 subtests, in 165.68 s**, and the demo met all four
+expected outcomes. The 12 additional skips relative to v8 are the opt-in
+Transformers T11a mechanics tests, which passed separately in the T11a
+environment (16 passed); the 99 schedule/calibration tests ran in the reference
+lock. This is narrow independent CPU implementation evidence on one host. It
+does not establish pretrained Llama, half precision, production-engine,
+hostile-host or native T11 behavior. See [T11a](T11A-LLAMA.md) and
+[the run record](results/2026-12-09-t11a-llama.txt).
+
 ## Windows v8 follow-up — 2026-12-09
 
 The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**.

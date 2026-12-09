@@ -55,6 +55,13 @@ We have finished building and evaluating the current T10 experiment. It caught
 the failures in its test set. The newer v6 run saved about 25% of software time against a 30%
 target, so the project still recommends running the full checks.
 
+We also ran a separate small CPU experiment, T11a, with two different tiny
+Llama implementations. All 96 planned comparison cases and eight longer greedy
+checks agreed, and saved state created by one implementation could be used by
+the other in both directions. Deliberately damaged state was rejected. This is
+useful narrow evidence, but it does not prove pretrained Llama, half precision
+or production-engine behavior.
+
 For T11, the test plan and local checks are ready. This PC cannot run the chosen
 production-engine experiment, and important engine connections still need to
 be built. Passing the small local tests does not prove that different serving

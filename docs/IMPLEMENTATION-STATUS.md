@@ -1,5 +1,29 @@
 # Implementation status â€” experimental starter 0.1.0.dev1
 
+## T11a independent tiny Llama — 2026-12-09
+
+Implemented the proposed CPU-only T11a prerequisite experiment: one pinned
+Transformers/PyTorch tiny-Llama path and a separately written NumPy path sharing
+only immutable weight bytes. The frozen 32-development / 64-disjoint-holdout
+schedule, one-step boundaries, up to 16 teacher-forced continuation steps and
+eight separate 16-step greedy diagnostics all passed. Every case exercised actual
+A-to-B and B-to-A cache import, the approved `B,H,T,D`/`B,T,H,D` transform,
+wrong-axis rejection, cache ownership, immutable readback and GQA/RoPE/position
+faults. The calibrated policy was applied unchanged to holdout; holdout maximum
+centered error was 0.1297 of its limit.
+
+Record identity is
+`sha256:7487ef95e524028b09b61bc50384e9d66f686d763f97a6a07546559d017a875e`
+and the local raw record is `.check-runs/t11a-20261209/study.json`. The
+reference-lock suite passed **823 tests, with 33 skips and 42 subtests, in
+165.68 s**; the demo met all four expected outcomes. The 12 additional skips
+relative to v8 are the opt-in Transformers T11a mechanics tests, which passed
+separately in the T11a environment (16 passed); the 99 frozen schedule and
+calibration tests ran in the reference lock. This is narrow independent CPU
+implementation evidence only; it does not satisfy native T11, pretrained Llama,
+half-precision or production-engine requirements. See
+[T11a details](T11A-LLAMA.md) and the local sealed record.
+
 ## Windows v8 follow-up — 2026-12-09
 
 The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**.
@@ -39,10 +63,10 @@ close T10 with this negative H2 result; the 30% target and qualification rules
 are unchanged.
 
 New target requirements are not new capabilities. The existing independent
-scalar oracle is retained; a bidirectional independent Llama CPU pair, explicit
-parser/header and allocation acceptance work, general pair profiles, native
-serving hooks and further customer validation remain planned or blocked.
-Historical entries below keep their original scope.
+scalar oracle is retained; the bidirectional independent Llama CPU pair is now
+locally qualified (T11a), while explicit parser/header and allocation acceptance
+work, general pair profiles, native serving hooks and further customer validation
+remain planned or blocked. Historical entries below keep their original scope.
 
 ## T10–T12 review — 2026-12-08
 
@@ -599,6 +623,7 @@ combined run is recorded in `results/2026-12-07-review-fixes.txt`.
 | T08 | Implemented and locally validated (Windows reference research scope) | Frozen calibration/fault matrix and CPU benchmarks; full P0/offline gates and broader validation remain outstanding |
 | T09 | Implemented for the pinned Windows and Ubuntu GPT-2 scopes | Real cache/identity/report controls; provisional limits, calibration still needed |
 | T10 | Delivery implemented and evaluated on Windows and Ubuntu; H2 not supported | Full retesting retained; v6 software savings were 24.601% on Windows and 17.39% on Ubuntu; three v7 identity-reuse runs on Ubuntu were -6.96%, 20.71% and 8.13%, all below target. Broader runtime contracts, natural changes and measured review costs still required |
+| T11a | Implemented and locally qualified (Windows CPU) | 32/32 development, 64/64 holdout and 8/8 separate 16-step diagnostics passed; independent reviewer, other hosts and native scope remain open |
 | T11 | Design/preflight prepared; native execution blocked | Available Windows/Ubuntu hosts lack the required two 80 GB NVIDIA GPUs; target model contract, audited hooks, full logits, policy calibration and locked native host remain |
 | T12 | Desk review and interview kit prepared; validation open | Interviews 0/3; independent operator trial, official IP/name clearance, license decision and customer validation remain |
 

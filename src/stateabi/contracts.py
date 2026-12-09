@@ -18,10 +18,11 @@ class Contract:
 
 REFERENCE = Contract('stateabi.tiny-transformer.cpu-fp32.v1', 64, 2, 2, 16)
 GPT2 = Contract('openai-community/gpt2', 50257, 12, 12, 64)
+LLAMA_TINY = Contract('stateabi.tiny-llama.cpu-fp32.v1', 128, 2, 4, 16)
 
 
 def for_identity(model_id):
-    for contract in (REFERENCE, GPT2):
+    for contract in (REFERENCE, GPT2, LLAMA_TINY):
         if model_id == contract.model_id:
             return contract
     raise ValueError('Unsupported model identity')

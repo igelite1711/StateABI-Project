@@ -117,7 +117,7 @@ generated from executable contracts and tested capability cases.
 |---|---|---|
 | Adapter `stateabi.reference.v1` | Implemented; Windows and Ubuntu CPU records | Model `stateabi.tiny-transformer.cpu-fp32.v1`, FP32, vocabulary 64, 2 layers, 2 KV heads, head dimension 16 |
 | Adapter `stateabi.gpt2.v1` | Implemented; native CPU records | `openai-community/gpt2`, revision `607a30d783dfa663caf39e06633721c8d4cfcd7e`, vocabulary 50257, 12 layers/heads, head dimension 64, pinned Transformers |
-| Proposed `llama-tiny-cpu.v1` | Not implemented | Independent HF/PyTorch and NumPy CPU implementations; Section 11 |
+| T11a `tiny-llama-study.v1` | Implemented; Windows CPU T11a record | Independent HF/PyTorch and NumPy paths; vocabulary 128, 2 layers, 4 query/2 KV heads, head dimension 16; Section 11 |
 | Proposed native serving profile | Blocked | Audited engine hooks, exact model/format support and native calibration; Section 14 |
 
 The accepted locks cover Windows CPython 3.12.10 AMD64 and Ubuntu x86_64 CPython
@@ -450,6 +450,11 @@ faults; cleanup/error tests; immutable readback; and a profile-specific calibrat
 policy. A tiny CPU success demonstrates a narrow independent implementation
 case. It does not validate pretrained Llama, half precision or production engines.
 
+Local status 2026-12-09: implemented under the frozen profile and schedule;
+32/32 development, 64/64 holdout and 8/8 separate 16-step diagnostics qualified
+in the narrow CPU scope. An independent reviewer has not been appointed. See
+[T11a](T11A-LLAMA.md) and the [run record](results/2026-12-09-t11a-llama.txt).
+
 ## 12. Conservative selection and performance
 
 S2-029 — Preserve dependency snapshots, change classification, original evidence
@@ -662,7 +667,7 @@ not claims that an independent reviewer has been appointed.
 | P0: consolidate contracts and evidence | Maintainer | Documentation distinguishes implemented/proposed/reported results; links and inventory verified | This documentation task; validation record governs completion |
 | P0: parser and resource limits | Core maintainer + reviewer | S2-011/012 and A03/A05 adversarial cases pass without widening old format | Planned |
 | P0: profile/capability and directional pair design | Adapter maintainer | Closed preflight, identity semantics, versioned extensions and negative tests reviewed | Existing strict single-profile checks; general pair design planned |
-| P1: T11a independent tiny CPU model | Adapter maintainer + independent reviewer | S2-027/028 and A10 completed with retained calibration/holdout evidence | Proposed, not run |
+| P1: T11a independent tiny CPU model | Adapter maintainer + independent reviewer | S2-027/028 and A10 completed with retained calibration/holdout evidence | Implemented and locally qualified; independent reviewer not appointed |
 | P1: selection cost investigation | Performance maintainer | New frozen design, full paired baseline, honest total costs and negative controls | v6 complete; H2 unsupported |
 | P1: native engine integration | Engine maintainer + host operator | S2-036/037 and A12, native traces and baseline comparison | Blocked by hardware/hooks/profile work |
 | P1: T12 discovery/operator trial | Project owner + prospective operators | Three interviews and an independently repeated trial with observed effort | Not run |

@@ -1,0 +1,116 @@
+{
+  "configuration": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "head_dim": 16,
+    "hidden_act": "silu",
+    "hidden_size": 64,
+    "intermediate_size": 128,
+    "max_position_embeddings": 272,
+    "mlp_bias": false,
+    "num_attention_heads": 4,
+    "num_hidden_layers": 2,
+    "num_key_value_heads": 2,
+    "pretraining_tp": 1,
+    "rms_norm_eps": 1e-06,
+    "rope_scaling": null,
+    "rope_theta": 10000.0,
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 128
+  },
+  "contract": "tiny-llama-study.v1",
+  "mapping": {
+    "lm_head.weight": [
+      128,
+      64
+    ],
+    "model.embed_tokens.weight": [
+      128,
+      64
+    ],
+    "model.layers.0.input_layernorm.weight": [
+      64
+    ],
+    "model.layers.0.mlp.down_proj.weight": [
+      64,
+      128
+    ],
+    "model.layers.0.mlp.gate_proj.weight": [
+      128,
+      64
+    ],
+    "model.layers.0.mlp.up_proj.weight": [
+      128,
+      64
+    ],
+    "model.layers.0.post_attention_layernorm.weight": [
+      64
+    ],
+    "model.layers.0.self_attn.k_proj.weight": [
+      32,
+      64
+    ],
+    "model.layers.0.self_attn.o_proj.weight": [
+      64,
+      64
+    ],
+    "model.layers.0.self_attn.q_proj.weight": [
+      64,
+      64
+    ],
+    "model.layers.0.self_attn.v_proj.weight": [
+      32,
+      64
+    ],
+    "model.layers.1.input_layernorm.weight": [
+      64
+    ],
+    "model.layers.1.mlp.down_proj.weight": [
+      64,
+      128
+    ],
+    "model.layers.1.mlp.gate_proj.weight": [
+      128,
+      64
+    ],
+    "model.layers.1.mlp.up_proj.weight": [
+      128,
+      64
+    ],
+    "model.layers.1.post_attention_layernorm.weight": [
+      64
+    ],
+    "model.layers.1.self_attn.k_proj.weight": [
+      32,
+      64
+    ],
+    "model.layers.1.self_attn.o_proj.weight": [
+      64,
+      64
+    ],
+    "model.layers.1.self_attn.q_proj.weight": [
+      64,
+      64
+    ],
+    "model.layers.1.self_attn.v_proj.weight": [
+      32,
+      64
+    ],
+    "model.norm.weight": [
+      64
+    ]
+  },
+  "model_id": "stateabi.tiny-llama.cpu-fp32.v1",
+  "profile_id": "sha256:396c856c75f062c5df33e35282b163e5884465850d23ddb65be1cca8a61b7ecc",
+  "tokenizer": {
+    "contract": "synthetic-explicit-ids.v1",
+    "vocabulary_size": 128
+  },
+  "weight_seed": 20261209,
+  "weights": {
+    "bytes": 363840,
+    "file": "tiny-llama-v1.safetensors",
+    "sha256": "b856b57a9fab2197bd60bc078f201b1b5fc1bdfdab52ed0c14706911a52ef0a4"
+  }
+}

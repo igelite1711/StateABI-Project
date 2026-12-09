@@ -1,5 +1,22 @@
 # Universal development prompt
 
+## T11a independent tiny Llama — 2026-12-09
+
+The proposed T11a CPU prerequisite is implemented and locally qualified for its
+narrow scope: a pinned Transformers/PyTorch tiny-Llama path and a separately
+written NumPy path share immutable weights but implement attention, masking,
+RMSNorm, RoPE, GQA, SwiGLU and cache logic separately. The frozen schedule passed
+32/32 development and 64/64 holdout cases, with actual bidirectional cache import,
+layout and wrong-axis checks, GQA/RoPE/position faults, cache ownership and
+immutable readback. Eight separate 16-step greedy diagnostics also passed. The
+calibrated policy was applied unchanged to holdout.
+
+Read docs/T11A-LLAMA.md and docs/results/2026-12-09-t11a-llama.txt before changing
+this profile. The raw record is local at .check-runs/t11a-20261209/study.json.
+This is not native T11 and does not validate pretrained Llama, half precision,
+production engines or a hostile host. Native T11 remains blocked on its separate
+host and hook requirements.
+
 ## Windows v8 follow-up — 2026-12-09
 
 The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**.
@@ -8,7 +25,7 @@ The subsequent owner instruction authorized this separate v8 optimization experi
 
 The Windows suite passed **720 tests, with 21 skips and 42 subtests, in 135.54 s**; the demo met all four expected outcomes. The 21 skips cover 15 opt-in GPT-2 tests, five Linux-specific tests and one Windows directory-symlink test. No new GPT-2, Ubuntu, GPU or native serving-engine result is claimed.
 
-No human review time was invented. The broader 30-pair precision study, natural dependency coverage, independent Llama pair, Ubuntu v8 reproduction, production engines and customer validation remain future work.
+No human review time was invented. The broader 30-pair precision study, natural dependency coverage, native T11, Ubuntu v8 reproduction, production engines and customer validation remain future work. The separate independent tiny-Llama CPU pair is covered by the T11a entry above.
 
 ## Consolidated specification v0.2 — 2026-12-08
 

@@ -18,9 +18,10 @@ Read in this order:
 
 Use SA-004 to resolve future target-design conflicts; preserve old IDs and
 immutable experiment records. Use actual source, implementation status and dated
-results to determine capability. Do not restart completed T01–T09 or treat
-future T11a/native-engine/customer work as finished. The Ubuntu CPU records are
-included without claiming cross-platform reuse or a causal OS comparison.
+results to determine capability. Do not restart completed T01-T09, native T11 or
+customer work. T11a is locally qualified only for its narrow CPU scope; it does
+not satisfy native T11. The Ubuntu CPU records are included without claiming
+cross-platform reuse or a causal OS comparison.
 
 The original pack was draft 0.1 dated 2026-12-06. The supplied external v0.1
 proposal was reviewed and selectively incorporated; see the comparison for its

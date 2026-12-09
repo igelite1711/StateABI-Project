@@ -1,5 +1,24 @@
 # Decision log
 
+## T11a independent tiny Llama — 2026-12-09
+
+- Implement the proposed T11a experiment as a narrow CPU prerequisite, not as
+  native T11. Use one pinned Transformers/PyTorch path and a separately written
+  NumPy path that share only immutable weight bytes; do not reuse the same
+  forward or cache routine twice.
+- Freeze the profile, schedule, seeds and allocation before calibration: 32
+  development cases, 64 disjoint holdout cases, one-step boundaries, up to 16
+  teacher-forced steps and eight separate 16-step greedy diagnostics.
+- Calibrate the numeric policy once from complete development clean agreement
+  using `centered=max(1e-6,8*dev_max)` and `kl=max(1e-12,100*dev_max)`, then
+  apply it unchanged to holdout. Keep top-1 equality required.
+- Retain actual A-to-B and B-to-A cache import, the approved `B,H,T,D` to
+  `B,T,H,D` transform, wrong-axis rejection, GQA/RoPE/position faults, cache
+  ownership, immutable weight readback and a sealed record.
+- Record the qualified result as narrow independent CPU evidence. It does not
+  validate pretrained Llama, half precision, production engines, the v6 corpus
+  or native T11. See [T11a details](T11A-LLAMA.md).
+
 ## Windows v8 follow-up — 2026-12-09
 
 - Preserve the separately completed Ubuntu v7 identity-reuse experiment and its negative H2 closeout. Use v8, new seeds and a fresh holdout for this later authorized work.
@@ -26,7 +45,8 @@ The new Windows CPU comparison measured **27.154% allocated software savings**: 
 - Keep the existing independent scalar oracle. Adopt a separate proposed T11a
   HF/NumPy tiny-Llama transfer experiment, explicit adapter lifecycle, parser
   hardening, bounded allocation planning and upstream-tool comparisons. None is
-  implemented by this documentation task; T11a does not satisfy native T11.
+  implemented by this documentation task; the later 2026-12-09 T11a entry records
+  its implementation, and T11a does not satisfy native T11.
 - Incorporate the supplied Ubuntu evidence now present locally. Its raw campaign
   is not replayed here. Preserve both platform locks and all Ubuntu code/tests.
   Keep 17.39% Ubuntu and 24.601% Windows as separate allocated-cost results;

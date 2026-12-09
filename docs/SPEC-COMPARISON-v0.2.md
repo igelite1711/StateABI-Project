@@ -51,7 +51,7 @@ are not a fresh Windows rerun of the Linux-extended tree.
 | Topic in supplied specification | Decision | Reason and incorporation |
 |---|---|---|
 | Local SDK/conformance runner, transport-neutral | Adopt | Gives a clear product boundary; S2-001/002/034 |
-| Independent HF and NumPy tiny Llama | Adopt as next experiment | Strongest new test of independent semantics; T11a, S2-027/028; not implemented |
+| Independent HF and NumPy tiny Llama | Adopt as next experiment | Strongest new test of independent semantics; T11a, S2-027/028; implemented and locally qualified 2026-12-09 |
 | Replace reference/GPT-2 with Llama-only scope | Leave out | Discards working evidence without necessity; add a profile instead |
 | Batch 1, full causal contiguous prefix, CPU first | Keep | Compatible initial boundary; preserve current model-specific positions |
 | Universal post-RoPE KV | Refine | Valid only for a defined RoPE profile; incorrect for GPT-2 |
@@ -158,12 +158,12 @@ turning a supplied report into a claimed new experiment.
 | 9 | Native reproducibility and CI records | Maintain separate native lock validation, run actual CI when authorized/available, and record network enforcement accurately |
 | 10 | Operator/customer comparison | Measure time to reproduce and explain a failure against current workflow; begin the prepared three interviews before assuming a product category or pricing |
 
-The first practical model experiment should be T11a, after the profile/pair
-contract and immediate parser prerequisites. The next performance task should
-be cost attribution, not another undirected attempt to reach 30%. The next
-commercial task should be the existing discovery protocol, not a paid-product
-announcement. These are recommendations; this documentation update does not
-execute or authorize those separate activities.
+The first practical model experiment was T11a; it is now implemented and locally
+qualified for its narrow CPU scope. The next performance task should be cost
+attribution, not another undirected attempt to reach 30%. The next commercial
+task should be the existing discovery protocol, not a paid-product announcement.
+These remain recommendations; local T11a evidence does not satisfy native T11 or
+authorize the other separate activities.
 
 ### Proposed v7 performance experiment
 
