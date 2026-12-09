@@ -135,12 +135,19 @@ def _measured_metrics(metrics):
         key: decimal_string(metrics[key]) for key in ('max_raw_error', 'max_centered_error', 'kl')})
 
 
-def probe(model, path, case, candidate, policy, *, transition=None):
+def probe(model, path, case, candidate, policy, *, transition=None, stop_on_failure=False):
     """Batch-only probe with an explicitly supplied measured identity snapshot."""
+    if type(stop_on_failure) is not bool:
+        raise ValueError('Expected an explicit boolean stopping rule')
     record = {'test_id': case.test_id, 'verdict': 'inconclusive', 'reason': 'E_EVIDENCE',
               'expected_steps': len(case.continuation),
               'metadata_passed': False, 'compared_steps': 0, 'cached_steps': 0,
               'clean_controls_valid': False, 'import_proven': False}
+    if stop_on_failure:
+        record.update(probe_protocol='reference.study.probe.v3',
+                      evaluation_mode='confirmed-numeric-failure.v1',
+                      stopped_after_failure=False,
+                      uncompared_steps=len(case.continuation))
     try:
         manifest = read_manifest(path)
         producer = _read_producer(Path(path), manifest)
@@ -162,7 +169,8 @@ def probe(model, path, case, candidate, policy, *, transition=None):
         record['metadata_passed'] = True
         result = compare_continuation(model, imported.cache, case.prefix, case.continuation,
             tolerance=float(policy.centered_max_error), kl_limit=float(policy.max_kl),
-            clean_repeat_count=policy.clean_repeat_count, prove_reuse=True)
+            clean_repeat_count=policy.clean_repeat_count, prove_reuse=True,
+            stop_on_failure=stop_on_failure)
         record.update(result)
         if 'metrics' in result:
             metrics = _measured_metrics(result['metrics'])

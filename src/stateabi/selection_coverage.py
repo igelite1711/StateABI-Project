@@ -17,11 +17,12 @@ FIELD = 'coverage'
 def audit_coverage(measurement, cat):
     measurement, cat = validate_measurement(measurement), validate_catalog(cat)
     values, inputs = measurement['snapshot']['values'], measurement['inputs']
-    # Both closed consumers remain readable; v2 adds explicit fresh transition
-    # preflight. Mixed or otherwise changed definitions fail the exact audit.
-    probe = ('reference.study.probe.v2' if all(t in cat['tests'] and
-        cat['tests'][t]['definition_id'] == digest({'probe': 'reference.study.probe.v2', 'case': w['case']})
-        for t, w in inputs.items()) else 'reference.study.probe.v1')
+    # v3 adds the explicit within-case stopping rule, retaining all clean
+    # controls and all mandatory cases. Mixed definitions still fail the audit.
+    probe = next((name for name in ('reference.study.probe.v3', 'reference.study.probe.v2')
+        if all(t in cat['tests'] and cat['tests'][t]['definition_id'] ==
+               digest({'probe': name, 'case': w['case']}) for t, w in inputs.items())),
+        'reference.study.probe.v1')
     expected = {t: {'definition_id': digest({'probe': probe, 'case': w['case']}),
                     'dependencies': [FIELD, 'input.' + t], 'mandatory': t == min(inputs)}
                 for t, w in inputs.items()}

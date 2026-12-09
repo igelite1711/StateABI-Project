@@ -1,5 +1,17 @@
 # StateABI in plain English
 
+## Windows v8 follow-up — 2026-12-09
+
+We made StateABI do less repeated work. It now checks shared information once for a group of results, avoids rebuilding the same test instructions, and stops the remaining steps of a damaged case once the damage is confirmed. It still checks every required case and rechecks the software files at the end.
+
+The new Windows comparison saved **27.15%** against running every check. That does not meet the **30% goal**. It caught every planted failure in this comparison: 25 out of 25. These are repeated small test cases, not 25 separate real-world bugs.
+
+The new stop-early feature did not save time in this particular trial: the damaged cases already had only one step to check. We kept the agreed test set unchanged.
+
+The complete test suite passed 720 tests; 21 tests were skipped because their optional model or platform requirements were not available in this run.
+
+**Keep running the full checks by default.** We still need to measure the time a person spends reviewing the results and understand more real software changes. Unknown changes still cause a full recheck. This Windows result does not predict the saving on Ubuntu; Ubuntu needs its own new run. [The measurements and remaining work are recorded here](results/2026-12-09-t10-v8-native.txt).
+
 ## Consolidated specification v0.2 — 2026-12-08
 
 We combined the useful parts of the supplied plan with what StateABI already

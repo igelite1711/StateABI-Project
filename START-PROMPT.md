@@ -1,5 +1,15 @@
 # Universal development prompt
 
+## Windows v8 follow-up — 2026-12-09
+
+The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**.
+
+The subsequent owner instruction authorized this separate v8 optimization experiment after the historical T10/v7 closeout. Do not overwrite that negative evidence or describe this as another run of v7. Read docs/SELECTION-V8.md and docs/results/2026-12-09-t10-v8-native.txt before further work. The tested source is frozen under .check-runs/v8-capsule-20261209/project; documentation updates have a newer source inventory and do not relabel old evidence as current qualification.
+
+The Windows suite passed **720 tests, with 21 skips and 42 subtests, in 135.54 s**; the demo met all four expected outcomes. The 21 skips cover 15 opt-in GPT-2 tests, five Linux-specific tests and one Windows directory-symlink test. No new GPT-2, Ubuntu, GPU or native serving-engine result is claimed.
+
+No human review time was invented. The broader 30-pair precision study, natural dependency coverage, independent Llama pair, Ubuntu v8 reproduction, production engines and customer validation remain future work.
+
 ## Consolidated specification v0.2 — 2026-12-08
 
 Start with docs/SA-004-engineering-spec-v0.2.md, docs/SPEC-COMPARISON-v0.2.md

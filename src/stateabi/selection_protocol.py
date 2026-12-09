@@ -89,8 +89,26 @@ V7_DESIGN = {**COLD_DESIGN, 'version': V7_VERSION,
     'optimization': 'identity reuse only; detection protocol, scenarios, thresholds and setup charges unchanged'}
 
 
+# V8 is a new frozen protocol: preserve cases/scenarios, thresholds and v6
+# allocation, explicitly label the within-case stopping rule in both arms.
+V8_VERSION = 'selection-reference-study.v8'
+V8_DESIGN = {**COLD_DESIGN, 'version': V8_VERSION,
+    'development_seed': 12113207, 'holdout_seed': 14113207,
+    'prefix_exclusions': 'default v2/v3/v4/v5/v6/v7 native and v4/v5/v6/v7 mechanics; separate v8 native/mechanics pools',
+    'measurement': 'cold arm processes; fresh byte identities bracket each batch; no cross-process digest cache',
+    'sample_cost': COLD_DESIGN['sample_cost'],
+    'planning_charge': 'selected-only planning; fresh closing identity verification included in common preparation and worker wall',
+    'optimization': 'batch scope validation; on-demand case execution; identical within-case numeric failure stopping in both arms',
+    'probe_protocol': 'reference.study.probe.v3',
+    'case_generation': 'bounded memoization of immutable synthetic input recipes only; no cached outcomes or runtime identity',
+    'stopping': 'all clean controls first; stop only a confirmed failed candidate suffix; all required cases still execute',
+    'reuse_boundary': 'producer and reviewed thread identities reused only within a batch, with fresh closing byte measurements',
+    'review_measurement': 'actual operator records only; missing review stays unknown',
+    'precision': 'five measured pairs plus one warmup matched to v6; no precise tail or independent-population claim'}
+
+
 def scenarios_for(version):
-    return (RUNTIME_SCENARIOS if version in (RUNTIME_VERSION, COLD_VERSION, V7_VERSION)
+    return (RUNTIME_SCENARIOS if version in (RUNTIME_VERSION, COLD_VERSION, V7_VERSION, V8_VERSION)
             else SCENARIOS)
 
 
@@ -99,18 +117,18 @@ def make_design(development_count=32, holdout_count=64, repetitions=5, *, versio
         raise ValueError('Expected 2-128 cases per split')
     if type(repetitions) is not int or not 5 <= repetitions <= 20:
         raise ValueError('Expected 5-20 repetitions')
-    if version not in (STUDY_VERSION, GUARDED_VERSION, COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION):
+    if version not in (STUDY_VERSION, GUARDED_VERSION, COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION, V8_VERSION):
         raise ValueError('Unsupported campaign version')
-    if version in (COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION):
+    if version in (COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION, V8_VERSION):
         if max(development_count, holdout_count) > 64 or case_pool not in ('native', 'mechanics'):
             raise ValueError('Invalid covered case scope')
-        template = {**({COLD_VERSION: COLD_DESIGN, V7_VERSION: V7_DESIGN,
+        template = {**({COLD_VERSION: COLD_DESIGN, V7_VERSION: V7_DESIGN, V8_VERSION: V8_DESIGN,
                         RUNTIME_VERSION: RUNTIME_DESIGN}.get(version, COVERED_DESIGN)),
                     'case_pool': case_pool}
         if case_pool == 'mechanics':
             if (development_count, holdout_count) != (2, 2):
                 raise ValueError('Mechanics pool requires exactly 2/2 cases')
-            seeds = {COLD_VERSION: (6413207, 8413207), V7_VERSION: (9413207, 10413207),
+            seeds = {COLD_VERSION: (6413207, 8413207), V7_VERSION: (9413207, 10413207), V8_VERSION: (13113207, 15113207),
                      RUNTIME_VERSION: (5413207, 7413207)}
             template.update(development_seed=seeds.get(version, (2413207, 4413207))[0],
                             holdout_seed=seeds.get(version, (2413207, 4413207))[1])

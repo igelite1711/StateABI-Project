@@ -136,7 +136,8 @@ def _cache_extends(previous, current, contract=None):
 
 
 def compare_continuation(model, cache, prefix, continuation, *, tolerance,
-                         kl_limit, clean_repeat_count=2, prove_reuse=False):
+                         kl_limit, clean_repeat_count=2, prove_reuse=False,
+                         stop_on_failure=False):
     """Shared numerical engine; callers validate case, identity and initial cache.
 
     Run all clean controls before using the imported state, so an invalid later
@@ -144,6 +145,8 @@ def compare_continuation(model, cache, prefix, continuation, *, tolerance,
     the full vocabulary after consuming the same fixed continuation token.
     """
     from .contracts import for_model
+    if type(stop_on_failure) is not bool:
+        raise ValueError('Expected an explicit boolean stopping rule')
     contract = for_model(model)
     observations = []
     report = {'compared_steps': 0, 'cached_steps': 0, 'clean_runs': 0,
@@ -151,7 +154,13 @@ def compare_continuation(model, cache, prefix, continuation, *, tolerance,
               'candidate_full_calls': 0, 'candidate_step_calls': 0,
               'import_proven': False}
 
+    if stop_on_failure:
+        report.update(evaluation_mode='confirmed-numeric-failure.v1',
+                      stopped_after_failure=False)
+
     def finish(verdict, reason):
+        if stop_on_failure:
+            report['uncompared_steps'] = len(continuation) - report['compared_steps']
         return {**report, 'verdict': verdict, 'reason': reason}
 
     if not continuation:
@@ -220,6 +229,12 @@ def compare_continuation(model, cache, prefix, continuation, *, tolerance,
                 or not obs['top1_equal']):
             if report['first_failing_step'] is None:
                 report['first_failing_step'] = i + 1
+            if stop_on_failure and i + 1 < len(continuation):
+                # Every clean control has already passed. Only the remainder
+                # of this failed candidate is omitted, never another case.
+                # Its partial trace cannot claim complete imported-state use.
+                report['stopped_after_failure'] = True
+                break
     report['metrics'] = {key: max(o[key] for o in observations)
                          for key in ('max_raw_error', 'max_centered_error', 'kl')}
     report['metrics']['top1_equal'] = all(o['top1_equal'] for o in observations)

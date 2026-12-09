@@ -154,6 +154,18 @@ def validate_observation(value, cat, snap):
     return _validate_observation(value, validate_catalog(cat), validate_snapshot(snap))
 
 
+def validate_observations(values, cat, snap):
+    """Validate shared scope once while checking every original record seal.
+
+    This owns its inputs and returns new records. It is not a cross-run cache,
+    and does not infer execution, ignore malformed records or deduplicate them.
+    """
+    cat, snap = validate_catalog(cat), validate_snapshot(snap)
+    if type(values) is not list or len(values) > MAX_TESTS:
+        raise ValueError('Expected bounded observation records')
+    return [_validate_observation(value, cat, snap) for value in values]
+
+
 def _validate_observation(value, cat, snap):
     data = _validate_seal(value, 'observation_id', ('version', 'catalog_id', 'snapshot_id', 'test_id',
         'definition_id', 'dependency_values', 'run_id', 'executed_at_utc', 'verdict', 'result_id', 'origin'))

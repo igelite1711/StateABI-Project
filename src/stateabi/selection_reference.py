@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+from functools import lru_cache
 import time
 import uuid
 
@@ -24,7 +25,7 @@ from .selection_guard import BoundInputs
 from .selection_coverage import FIELD, baseline_guard, covered_guard
 from .selection_study import measure_trial, research_gate, summarize
 from .selection_runtime import thread_transition, state_contract, validate_scope
-from .selection_protocol import DESIGN as LEGACY_DESIGN, GUARDED_DESIGN, COVERED_DESIGN, RUNTIME_DESIGN as DESIGN, STUDY_VERSION, GUARDED_VERSION, COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION, RUNTIME_SCENARIOS as SCENARIOS, make_design, expected_outcomes, holdout_setup
+from .selection_protocol import DESIGN as LEGACY_DESIGN, GUARDED_DESIGN, COVERED_DESIGN, RUNTIME_DESIGN as DESIGN, STUDY_VERSION, GUARDED_VERSION, COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION, V8_VERSION, RUNTIME_SCENARIOS as SCENARIOS, make_design, expected_outcomes, holdout_setup
 from .study import change_cache, file_fault, make_policy, probe, write_cache, write_new
 
 
@@ -38,12 +39,34 @@ def _elapsed(start):
 
 
 def cases_for(split, count, *, excluded=(), version=RUNTIME_VERSION, case_pool='native'):
-    versions = (STUDY_VERSION, GUARDED_VERSION, COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION)
+    """Own caller inputs and return fresh Case objects from immutable recipes.
+
+    Only deterministic seeded input generation is memoized. No model, observed
+    outcome, payload byte witness or runtime fingerprint enters this cache.
+    Historical generated cases are unchanged; every native arm starts cold.
+    """
+    if split not in ('development', 'holdout') or type(count) is not int or not 1 <= count <= 128:
+        raise ValueError('Invalid case split/count')
+    prefixes = []
+    for prefix in excluded:
+        if (type(prefix) not in (tuple, list) or not 1 <= len(prefix) <= 256
+                or any(type(token) is not int or not 0 <= token < 64 for token in prefix)):
+            raise ValueError('Invalid excluded prefix')
+        prefixes.append(tuple(prefix))
+    recipes = _case_recipes(split, count, tuple(sorted(set(prefixes))), version, case_pool)
+    return tuple(Case(schema_version='0.1', test_id=test_id, prefix=prefix,
+                      continuation=tail, protocol=protocol)
+                 for test_id, prefix, tail, protocol in recipes)
+
+
+@lru_cache(maxsize=256)
+def _case_recipes(split, count, excluded, version, case_pool):
+    versions = (STUDY_VERSION, GUARDED_VERSION, COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION, V8_VERSION)
     if split not in ('development', 'holdout') or type(count) is not int or not 1 <= count <= 128:
         raise ValueError('Invalid case split/count')
     if version not in versions:
         raise ValueError('Unsupported case version')
-    if version in (COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION):
+    if version in (COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION, V8_VERSION):
         template = make_design(2, 2, version=version, case_pool=case_pool)
         if count > 64 or case_pool == 'mechanics' and count > 2:
             raise ValueError('Invalid covered case count')
@@ -55,10 +78,11 @@ def cases_for(split, count, *, excluded=(), version=RUNTIME_VERSION, case_pool='
         prior_dev = cases_for('development', 32, version=prior)
         prior_hold = cases_for('holdout', 64, excluded=[c.prefix for c in prior_dev], version=prior)
         seen.update(c.prefix for c in prior_dev + prior_hold)
-    if version in (RUNTIME_VERSION, COLD_VERSION, V7_VERSION):
+    if version in (RUNTIME_VERSION, COLD_VERSION, V7_VERSION, V8_VERSION):
         prior_mechanics = {RUNTIME_VERSION: (COVERED_VERSION,),
                            COLD_VERSION: (COVERED_VERSION, RUNTIME_VERSION),
-                           V7_VERSION: (COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION)}[version]
+                           V7_VERSION: (COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION),
+                           V8_VERSION: (COVERED_VERSION, RUNTIME_VERSION, COLD_VERSION, V7_VERSION)}[version]
         for prior in prior_mechanics:
             prior_dev = cases_for('development', 2, version=prior, case_pool='mechanics')
             prior_hold = cases_for('holdout', 2, excluded=[c.prefix for c in prior_dev], version=prior, case_pool='mechanics')
@@ -82,7 +106,8 @@ def cases_for(split, count, *, excluded=(), version=RUNTIME_VERSION, case_pool='
         tail = tuple(rng.randrange(64) for _ in range(1 if boundary else template['continuation_length']))
         result.append(Case(schema_version='0.1', test_id=f'{split}.{i:03d}', prefix=prefix,
                            continuation=tail, protocol='first-token-boundary' if boundary else 'continuation'))
-    return tuple(result)
+    return tuple((case.test_id, tuple(case.prefix), tuple(case.continuation), case.protocol)
+                 for case in result)
 
 
 def reviewed_catalog(cases):

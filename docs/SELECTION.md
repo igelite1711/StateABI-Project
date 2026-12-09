@@ -1,5 +1,13 @@
 # T10: selection versus full retesting
 
+## Windows v8 follow-up — 2026-12-09
+
+The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**.
+
+The CLI now also accepts `--version v8`; the default remains v5. V8 is a distinct frozen protocol with `reference.study.probe.v3`, fresh disjoint prefixes and explicit within-case failure stopping. V5/v6/v7 routing and historical results remain available. The earlier feature description below predates v8.
+
+[V8 behavior, accounting and reproduction](SELECTION-V8.md); [measured result](results/2026-12-09-t10-v8-native.txt).
+
 The current native script supports selection-reference-study.v5 (the default),
 v6 and v7. v6 uses measured input coverage, fresh directional runtime-transition
 evidence and one fresh arm process per holdout campaign sample; v7 is v6 with

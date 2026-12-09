@@ -1,5 +1,13 @@
 # T10 delivery review — 2026-12-08
 
+## Windows v8 follow-up — 2026-12-09
+
+The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**.
+
+The later owner request authorized a new optimization experiment after the historical v7 closeout. This adds v8 evidence without rewriting the earlier decision, design or result. T10 remains delivered/evaluated with the stronger H2 gate unsupported. T11 execution and T12 customer/legal gates are unchanged.
+
+See [v8 protocol](SELECTION-V8.md) and [actual run](results/2026-12-09-t10-v8-native.txt).
+
 ## Native v6 assessment
 
 At integration time the copy guard found a newer completed v6 campaign and its

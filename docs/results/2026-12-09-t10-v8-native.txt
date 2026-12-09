@@ -1,0 +1,128 @@
+StateABI Windows v8 native follow-up — 2026-12-09
+
+Scope: tiny reference model, Windows CPU FP32; no production qualification.
+Source root: D:\DEV\StateABI-Project\StateABI-Project
+Frozen source: .check-runs/v8-capsule-20261209/project
+Raw campaign: .check-runs/t10-v8-native-20261209
+Companion records: .status.json, .stderr.log, .stdout.json, .power.jsonl,
+  .readback.json, .analysis.json beside the raw campaign directory.
+Host: Intel Core i5-1145G7, 4 cores / 8 logical processors.
+Interpreter: .venv-lock-check-t04/Scripts/python.exe; accepted Windows CPU lock.
+Source inventory SHA256: 24a3fb9fc53d0943dec25b803e90ea59da0c4c44a407b050d796c55dbe99f766 (186 files).
+Design ID: sha256:91b04803c9ebeae2d4dd4261c8fb0aec5ae72a5c02c2a87dd2d03c5d6ed09966
+Result SHA256: 96b0061337a60e8f5af93215dc58f2befdecdeb83f66b85c42fc0da79ab72887
+Completion marker SHA256: ac265f3c6ffd5674f304b29465ad2b0901e963dd701020a99dc4f12818ceaf78
+Registered evidence files checked by semantic reader: 272
+
+Actual validation
+- Focused: 147 passed, 24 subtests, 15.54 s, exit 0.
+- Full: 720 passed, 21 skipped, 42 subtests, 135.54 s, exit 0.
+- Demo: all four expected outcomes met, exit 0.
+- Skips: 15 GPT-2 opt-ins, 5 Linux-specific, 1 Windows directory symlink.
+- Preliminary separate 2/2 mechanics: controls met, 25/25 caught, 0 missed,
+  semantic readback matched; this is not a native speed measurement. The full
+  suite overlapped part of that preliminary run only. No tests competed with
+  the final native campaign.
+- Final native: completed=True, exit=1.
+  Exit 1 is the declared completed-but-H2-unsupported result, not execution failure.
+- Fresh-process semantic readback matched; 7.196 s.
+  This later analysis time is separate from frozen campaign cost, as in previous versions.
+- Preserved Windows v6 semantic readback with v8 source matched, exit 0,
+  9.601 s; no historical model experiment was rerun.
+
+Actual commands (recorded argv, JSON arrays preserve literal Windows paths)
+PYTHONPATH points at the corresponding tested/frozen src; PYTHONDONTWRITEBYTECODE=1;
+HF_HUB_OFFLINE=1; TRANSFORMERS_OFFLINE=1.
+1. cwd=D:\DEV\StateABI-Project\StateABI-Project\.check-runs\v8-work-20261209\project
+   argv=["D:\\DEV\\StateABI-Project\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "-m", "pytest", "-q", "--basetemp", "D:\\DEV\\StateABI-Project\\StateABI-Project\\.check-runs\\v8-work-20261209\\full-01\\pytest", "-o", "cache_dir=D:\\DEV\\StateABI-Project\\StateABI-Project\\.check-runs\\v8-work-20261209\\full-01\\cache"]
+2. cwd=D:\DEV\StateABI-Project\StateABI-Project\.check-runs\v8-work-20261209\project
+   argv=["D:\\DEV\\StateABI-Project\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "-m", "stateabi", "demo"]
+3. cwd=D:\DEV\StateABI-Project\StateABI-Project\.check-runs\v8-capsule-20261209\project
+   argv=["D:\\DEV\\StateABI-Project\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "D:\\DEV\\StateABI-Project\\StateABI-Project\\.check-runs\\v8-capsule-20261209\\project\\scripts\\run_selection_study.py", "--version", "v8", "--out", "D:\\DEV\\StateABI-Project\\StateABI-Project\\.check-runs\\t10-v8-native-20261209", "--lock", "D:\\DEV\\StateABI-Project\\StateABI-Project\\.check-runs\\v8-capsule-20261209\\project\\locks\\windows-cp312-amd64.txt"]
+4. A separate analysis process calls load_campaign_v8 on the completed output,
+   asserts equality with result.json and reconstructs each charged sample.
+   Equivalent CLI: python scripts/run_selection_study.py --read <campaign>
+
+Frozen design and fairness
+32 development / 64 new holdout cases plus rendering; 4 development / 8 holdout
+families. One warmup + 5 measured repetitions each: 72 scenario pairs overall,
+including 12 warmup pairs and 60 measured pairs; 12 fresh holdout arm processes.
+All controls met. Numerical limits, negative families and 30% target unchanged.
+Both arms use the same clean-controls-first case-local stopping; no whole-suite
+early exit. Full avoids unnecessary selector planning. Actual dependency checks,
+fallbacks, fresh closing identity scans and selected baseline are charged.
+No result/identity cache across processes; bounded memoization covers input recipes only.
+Required fixtures/evidence remain prepared and charged; not full lazy preparation.
+The new case-local early-stop rule saved no candidate suffix steps in this native holdout: the frozen fault target is `holdout.063`, a one-step boundary case. Its reduction in executed steps for longer cases is demonstrated by unit and separate mechanics checks, not by these native speed numbers. The workload was not changed after observing this limitation.
+
+Primary allocated software cost (same formula as v6; review unknown/excluded)
+Full total: 626.226816200 s
+Selected total: 456.180516900 s
+Signed reduction: 27.154106931%
+Software >=30% gate: False
+Faster in every paired sample: True
+Full samples (s): [131.3277249, 131.1603278, 121.3192207, 121.1696388, 121.249904]
+Selected samples (s): [93.0152039, 94.3270156, 91.9073573, 88.1618625, 88.7690776]
+Full median / observed min / max (s): 121.319221 / 121.169639 / 131.327725
+Selected median / observed min / max (s): 91.907357 / 88.161862 / 94.327016
+Each sample charges shared preparation: 10.816197000 s
+Each full sample charges arm warmup: 60.762076600 s
+Each selected sample charges arm warmup: 38.606805600 s
+Each selected sample charges baseline: 6.376940100 s
+Measured full worker walls (s): [59.7494513, 59.5820542, 49.7409471, 49.5913652, 49.6716304]
+Measured selected worker walls (s): [37.2152612, 38.5270729, 36.1074146, 32.3619198, 32.9691349]
+Further selected cost to remove to meet 30% if full stays fixed: 17.821746 s
+Software setup/warmup are measured once and recharged per sample, not independent
+setup measurements. These allocated totals are not direct elapsed campaign time.
+
+Direct runner elapsed: 663.462361 s
+UTC start: 2026-12-09T05:09:36.311802+00:00
+UTC end: 2026-12-09T05:20:39.766299+00:00
+Local date/time uses Africa/Johannesburg (UTC+02:00).
+Peak worker memory, median / maximum MiB:
+Full: 484.3555 / 484.8008
+Selected: 485.8789 / 486.5820
+This is process-lifetime peak working set, not incremental tensor allocation.
+No memory saving was observed; the selected arm's measured peak median was higher.
+
+Detection and decision
+Caught/full rejections: 25/25
+Missed: 0; unclear: 0
+False rejections: 0
+Unknown dependency trials: 5
+H2 supported: False; retain full retest: True
+Human review known: False. Automated work was not recorded as
+human review; missing costs were not supplied as zero. Unknown-field fallback
+does not establish complete dependency coverage. Repeated synthetic observations
+are not independently discovered production faults.
+
+Measured holdout families (counts include rendering)
+file_truncated: full_cases=65; selected=[2, 2, 2, 2, 2]; inherited=[63, 63, 63, 63, 63]; rejected/caught/missed=5/5/0; false=0; unclear=0; unknown=0; fallback=0; stopped={'full': 0, 'selected': 0}; skipped_candidate_steps={'full': 5, 'selected': 5}
+kv_swap: full_cases=65; selected=[2, 2, 2, 2, 2]; inherited=[63, 63, 63, 63, 63]; rejected/caught/missed=5/5/0; false=0; unclear=0; unknown=0; fallback=0; stopped={'full': 0, 'selected': 0}; skipped_candidate_steps={'full': 0, 'selected': 0}
+layer_swap: full_cases=65; selected=[2, 2, 2, 2, 2]; inherited=[63, 63, 63, 63, 63]; rejected/caught/missed=5/5/0; false=0; unclear=0; unknown=0; fallback=0; stopped={'full': 0, 'selected': 0}; skipped_candidate_steps={'full': 0, 'selected': 0}
+observer_omission: full_cases=65; selected=[65, 65, 65, 65, 65]; inherited=[0, 0, 0, 0, 0]; rejected/caught/missed=5/5/0; false=0; unclear=0; unknown=0; fallback=0; stopped={'full': 0, 'selected': 0}; skipped_candidate_steps={'full': 0, 'selected': 0}
+roundtrip_layout: full_cases=65; selected=[0, 0, 0, 0, 0]; inherited=[65, 65, 65, 65, 65]; rejected/caught/missed=0/0/0; false=0; unclear=0; unknown=0; fallback=0; stopped={'full': 0}; skipped_candidate_steps={'full': 0}
+thread_change: full_cases=65; selected=[65, 65, 65, 65, 65]; inherited=[0, 0, 0, 0, 0]; rejected/caught/missed=0/0/0; false=0; unclear=0; unknown=0; fallback=0; stopped={'full': 0, 'selected': 0}; skipped_candidate_steps={'full': 0, 'selected': 0}
+thread_change_fault: full_cases=65; selected=[65, 65, 65, 65, 65]; inherited=[0, 0, 0, 0, 0]; rejected/caught/missed=5/5/0; false=0; unclear=0; unknown=0; fallback=0; stopped={'full': 0, 'selected': 0}; skipped_candidate_steps={'full': 0, 'selected': 0}
+unknown_field: full_cases=65; selected=[65, 65, 65, 65, 65]; inherited=[0, 0, 0, 0, 0]; rejected/caught/missed=0/0/0; false=0; unclear=0; unknown=5; fallback=5; stopped={'full': 0, 'selected': 0}; skipped_candidate_steps={'full': 0, 'selected': 0}
+
+Power and host conditions
+{"all_ac_online": true, "battery_percent_end": 54, "battery_percent_start": 39, "battery_saver_seen": false, "samples": 46}
+{"max": 34.5703125, "median": 23.00377751725935, "min": 13.548788067122441, "scope": "whole-host interval utilization, includes this campaign; not external-load attribution"}
+No competing Python test processes were visible immediately before launch.
+Temporary system-awake request cleared: True.
+Whole-host CPU data includes our campaign and cannot isolate unrelated host load.
+External power samples do not prove absence of thermal throttling or all scheduler noise.
+
+Limits and remaining work
+- Five measured samples on one host; no precise tail/confidence or causal OS claim.
+- New inputs/protocol/source differ from v6/v7; compare v8 with its own full arm.
+  Preserve Windows v6 24.601%, Ubuntu v6 17.39%, and Ubuntu v7 -6.96%,20.71%,8.13%.
+- No real human review measurements; natural dependency coverage remains bounded.
+- Required eager fixture preparation remains. No deferred costs were hidden.
+- No new Ubuntu v8, GPT-2, GPU, native T11 or independent-operator execution.
+- No new threshold calibration, OS-level network isolation, hosted CI run,
+  customer interview, final license or production assurance from this task.
+- Offline library flags are not firewall isolation. Raw records remain local.
+- Full retesting stays default. Future workload/precision changes require a new
+  frozen design and holdout; do not rerun for a preferred percentage.

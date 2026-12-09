@@ -1,5 +1,18 @@
 # Decision log
 
+## Windows v8 follow-up — 2026-12-09
+
+- Preserve the separately completed Ubuntu v7 identity-reuse experiment and its negative H2 closeout. Use v8, new seeds and a fresh holdout for this later authorized work.
+- Give both arms the same valid short-circuit rule: run every clean control first; after a confirmed numerical failure skip only that candidate suffix. Preserve all required case-level observations; a partial rejected trace cannot become complete positive import evidence.
+- Reuse measured identities only inside a batch, then remeasure installed bytes for the original and reviewed thread scope. Abort on drift; charge the scans. No cross-run path/mtime digest cache.
+- Cache only bounded immutable deterministic input recipes, return fresh owned case objects, and retain every observation seal, scope and byte witness check. No cached outcomes or hidden baseline cost.
+- Retain the v6 allocation formula, five measured pairs and one warmup for this explicitly limited follow-up. This does not satisfy SA-004's prospective larger precision study. Do not repeat until a favorable result appears.
+- Full fixture-only laziness and measured human review were not completed. Unknown fields remain unknown and trigger full fallback; software timing alone cannot close H2.
+
+The new case-local early-stop rule saved no candidate suffix steps in this native holdout: the frozen fault target is `holdout.063`, a one-step boundary case. Its reduction in executed steps for longer cases is demonstrated by unit and separate mechanics checks, not by these native speed numbers. The workload was not changed after observing this limitation.
+
+The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**. See [the run record](results/2026-12-09-t10-v8-native.txt).
+
 ## Consolidated specification v0.2 — 2026-12-08
 
 - Adopt SA-004 as the current target-design baseline while actual implementation

@@ -1,5 +1,19 @@
 # Implementation status â€” experimental starter 0.1.0.dev1
 
+## Windows v8 follow-up — 2026-12-09
+
+The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**.
+
+Implemented additive `selection-reference-study.v8` / `reference.study.probe.v3`: bounded batch validation, immutable synthetic input-recipe memoization, selected-only planning, same-arm case-local failure stopping and fresh closing identity measurements. Default assurance behavior and older campaign protocols are retained. Package/schema versions, numerical limits and dependency locks are unchanged.
+
+The Windows suite passed **720 tests, with 21 skips and 42 subtests, in 135.54 s**; the demo met all four expected outcomes. The 21 skips cover 15 opt-in GPT-2 tests, five Linux-specific tests and one Windows directory-symlink test. No new GPT-2, Ubuntu, GPU or native serving-engine result is claimed. Fresh-process semantic readback matched and checked 272 registered files.
+
+Required baseline evidence, witnesses and scenario fixtures are still prepared and charged; this is not a completed selected-fixture-only lazy preparation implementation. The 2/2 mechanics check is preliminary correctness evidence, not a native performance result. Five paired measured samples do not support precise tails or cross-host inference.
+
+The new case-local early-stop rule saved no candidate suffix steps in this native holdout: the frozen fault target is `holdout.063`, a one-step boundary case. Its reduction in executed steps for longer cases is demonstrated by unit and separate mechanics checks, not by these native speed numbers. The workload was not changed after observing this limitation.
+
+See [v8 details](SELECTION-V8.md) and [the actual run](results/2026-12-09-t10-v8-native.txt). Historical entries below retain their dated scope.
+
 ## Consolidated specification v0.2 — 2026-12-08
 
 Added [SA-004](SA-004-engineering-spec-v0.2.md), an

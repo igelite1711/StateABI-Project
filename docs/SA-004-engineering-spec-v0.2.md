@@ -494,7 +494,11 @@ H2 success requires the unchanged >=30% criterion on a justified cost basis,
 no missed full-suite failure in the declared holdout, and transparent unknowns;
 production adoption requires more evidence than this research gate.
 
-### 12.1 Proposed v7: reduce real work under unchanged accounting
+### 12.1 Optimization proposal and v8 implementation status
+
+**2026-12-09 status:** the proposal below originally used the name v7. A separate Ubuntu identity-reuse v7 was completed and retained, so this follow-up uses v8. V8 implements bounded shared validation, deterministic input-recipe reuse, selected-only planning, case-local failure stopping in both arms, and fresh closing identity scans. It preserves the v6 cost formula, all negative families, fresh holdout and numerical limits. Required baseline fixtures/evidence are still prepared and charged; selected-fixture-only lazy preparation and human review measurement remain incomplete. Five paired measurements were frozen to match the prior design, explicitly short of the prospective larger precision study in S2-032.
+
+The new Windows CPU comparison measured **27.154% allocated software savings**: 626.227 s full versus 456.181 s selected. This does not meet the unchanged 30% software target. Selection caught all 25 rejection observations, with zero misses, false rejections or unclear observations. Human review remains unmeasured and five deliberate unknown-dependency trials remain unresolved; **H2 is unsupported and full retesting remains the default**. See [the versioned implementation](SELECTION-V8.md) and [measurements](results/2026-12-09-t10-v8-native.txt). The following diagnosis is historical planning, not a claim that every lever was implemented.
 
 The owner's supplied cost diagnosis is incorporated as a proposed next
 experiment, not a frozen or executed campaign. With Ubuntu's recorded full
