@@ -79,6 +79,11 @@ are not customer interviews. The interview questions now probe those failure
 patterns and costs. Nobody has been contacted, and the 0/3 interview count is
 unchanged. See [the desk research](T12-DESK-RESEARCH.md).
 
+We also prepared a controlled, invite-only way for outside teams to send
+redacted evidence without uploading raw caches, prompts or customer data. Nobody
+has been invited yet, and the validator only checks the package shape. See
+[external validation](EXTERNAL-VALIDATION.md).
+
 ## Latest cold-process result — 2026-12-08
 
 The newest comparison ran each testing strategy in its own fresh process. It

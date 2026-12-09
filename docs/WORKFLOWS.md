@@ -222,7 +222,10 @@ changing the workflow. A second independent engine, natural workloads, native
 Linux locks, concurrent serving, eviction/cancellation, memory distributions,
 public-key trust and production qualification remain open research/engineering work.
 The three-interview plan and the expanded independent-operator protocol are in
-`T12-VALIDATION-PLAN.md`; neither has been run.
+`T12-VALIDATION-PLAN.md`; neither has been run. Owner-invited external hardware,
+engine, incident and interview contributions are routed through
+`EXTERNAL-VALIDATION.md`; a redacted bundle can be checked locally with
+`scripts/check_external_bundle.py`, but that does not authenticate or qualify it.
 
 Actual validation results and limitations are recorded in
 `results/2026-12-07-workflows-windows.txt` and `IMPLEMENTATION-STATUS.md`.

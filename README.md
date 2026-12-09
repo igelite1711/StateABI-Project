@@ -136,9 +136,11 @@ two required 80 GB NVIDIA GPUs. T12 now has a [public-source review and
 hold decision](docs/T12-REVIEW.md) plus an [interview/operator protocol](docs/CUSTOMER-DISCOVERY.md).
 A later [public operator-issue scan](docs/T12-DESK-RESEARCH.md) records reported
 silent cache-reuse failures and close provenance-checking prior art; it is not
-interview evidence. There are zero customer interviews; legal/name/license
-clearance remains open. These are prepared and tested local deliverables, not
-completed native or market validation. See [the current review record](docs/results/2026-12-08-t10-t12-review.txt).
+interview evidence. An owner-invited [external validation intake](docs/EXTERNAL-VALIDATION.md)
+and redacted bundle validator are prepared; no external evidence has been
+received. There are zero customer interviews; legal/name/license clearance
+remains open. These are prepared and tested local deliverables, not completed
+native or market validation. See [the current review record](docs/results/2026-12-08-t10-t12-review.txt).
 
 **Start here.** StateABI tests whether previously saved calculations remain
 suitable for reuse. This project includes the research plan, requirements,

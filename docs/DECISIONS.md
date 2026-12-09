@@ -14,6 +14,23 @@
   unchanged; presentation updates do not alter runtime, schemas, policies or
   historical evidence.
 
+## External evidence intake — 2026-12-09
+
+- Keep external contributions **owner-invited only**. Do not open public issues
+  or pull requests, recruit broadly or imply that contributions are open before
+  a license and CLA/DCO process exist.
+- Accept four bounded tracks: native hardware/engine run, adapter code,
+  de-identified incident report, and consented interview or operator trial.
+- Require redacted JSON bundles with version pins, commands, hashes and explicit
+  non-claims; keep raw model state, caches, prompts, logs and customer data
+  local. Validate structure with `scripts/check_external_bundle.py`.
+- Treat every bundle as self-reported. Structural validation is not
+  authentication, reproduction, qualification or demand evidence. Owner review
+  and an independent rerun are required before any result is cited.
+- Do not merge code, publish bundles or grant credit until contribution terms,
+  legal/name review and owner approval exist. See
+  [EXTERNAL-VALIDATION.md](EXTERNAL-VALIDATION.md).
+
 ## T12 public-source desk research — 2026-12-09
 
 - Perform only bounded public-source desk research after the owner authorized an

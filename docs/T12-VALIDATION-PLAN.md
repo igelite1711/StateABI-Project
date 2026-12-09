@@ -11,6 +11,9 @@ customer finding or demand estimate.
 Ready-to-use, unsent templates are in `T12-INTERVIEW-PACKET.md`.
 Additional neutral questions, prospective pilot criteria and a blank structured
 note template are in [CUSTOMER-DISCOVERY.md](CUSTOMER-DISCOVERY.md).
+Owner-invited hardware, engine, incident and interview contributions are routed
+through [EXTERNAL-VALIDATION.md](EXTERNAL-VALIDATION.md); no external evidence has
+been received and the 0/3 interview count is unchanged.
 
 ## Decision gates
 

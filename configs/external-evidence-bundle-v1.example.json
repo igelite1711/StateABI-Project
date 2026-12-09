@@ -1,0 +1,66 @@
+{
+  "version": "external-evidence-bundle.v1",
+  "submission_id": "example-not-evidence-001",
+  "submitted_at": "2026-12-09",
+  "track": "hardware_run",
+  "contributor": {
+    "pseudonym": "example-operator",
+    "role": "example inference engineer",
+    "organization_type": "example university lab",
+    "contact_route": "owner private channel"
+  },
+  "consent": {
+    "owner_review": true,
+    "public_credit": false,
+    "publish_bundle": false
+  },
+  "claim": {
+    "summary": "Example only: replace every value before submission.",
+    "status": "inconclusive",
+    "scope": "One example case; no run was performed and no evidence is claimed."
+  },
+  "provenance": {
+    "repository_commit": "000e64c",
+    "description": "Example bundle for validator testing; not an actual run.",
+    "engine": "example-engine",
+    "engine_version": "0.0.0-example",
+    "adapter_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "model_id": "example-model",
+    "model_revision": "example-revision",
+    "host_os": "example Linux",
+    "python_version": "3.12.16",
+    "dependency_lock_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "commands": [
+    {
+      "label": "example command",
+      "command": "python -m stateabi demo",
+      "exit_code": 0,
+      "duration_seconds": 0.0
+    }
+  ],
+  "artifacts": [
+    {
+      "local_label": "example-observation.json",
+      "sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "bytes": 123,
+      "retained": "local only"
+    }
+  ],
+  "verification": {
+    "self_reported": true,
+    "independent_rerun": false,
+    "verifier": "",
+    "checksums_verified": false
+  },
+  "limitations": [
+    "Example only; no run was performed."
+  ],
+  "non_claims": [
+    "not a production qualification",
+    "not evidence of demand, novelty or clearance"
+  ],
+  "redactions": [
+    "All values are synthetic examples."
+  ]
+}

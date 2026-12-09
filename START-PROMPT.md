@@ -122,7 +122,9 @@ does not meet the full-prefix intake contract. Read docs/T11-EXTERNAL-ENGINE-GAP
 for the required evidence. T12's three prospective design-partner interviews and
 independent operator trial are planned, not run; see docs/T12-VALIDATION-PLAN.md.
 A separate public operator-issue scan is in docs/T12-DESK-RESEARCH.md and is not
-interview evidence.
+interview evidence. An owner-invited external evidence intake is in
+docs/EXTERNAL-VALIDATION.md; do not open public contributions or contact
+partners without owner approval.
 The v6 check passed 661 tests with 16 skips and the demo; no threshold changed.
 
 Copy the following instructions into any coding assistant with access to this extracted project, or give them to a human developer.

@@ -1,5 +1,16 @@
 # Audit - current status through 2026-12-09
 
+## External evidence intake — 2026-12-09
+
+Added an owner-invited external validation program, a synthetic example bundle
+and a local redacted-bundle validator with tests. The validator rejects
+raw-state keys, apparent command secrets, non-local artifacts, invalid pins and
+bundles without a production-qualification non-claim. It cannot authenticate a
+contributor or qualify state. No external evidence, outreach, partner access or
+gate change exists; T12 remains 0/3 and T11 native remains blocked. An unsent
+partner brief and an owner-only review checklist are prepared. See
+[EXTERNAL-VALIDATION.md](EXTERNAL-VALIDATION.md).
+
 ## T12 public-source desk research — 2026-12-09
 
 Completed a bounded public-source scan of KV-cache reuse operations. Inspected

@@ -102,8 +102,10 @@ Updated:
 - docs/PLAIN-ENGLISH.md (plain summary)
 - README.md and START-PROMPT.md (status pointers)
 
-No Python source, test, schema, lock, threshold, policy or historical result
-bytes changed. T12 remains 0/3 and all release/legal/technical gates remain open.
+No existing Python source, test, schema, lock, threshold, policy or historical
+result bytes changed. T12 remains 0/3 and all release/legal/technical gates
+remain open. A separate owner-invited external-validation intake record is in
+docs/results/2026-12-09-external-evidence-kit.txt.
 
 Verification
 ------------

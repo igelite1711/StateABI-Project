@@ -16,6 +16,21 @@ prior art because it combines provenance binding with a differential checker in
 vLLM and SGLang. See [T12 desk research](T12-DESK-RESEARCH.md) and the refined
 probes in [CUSTOMER-DISCOVERY.md](CUSTOMER-DISCOVERY.md).
 
+## T12 external validation intake — 2026-12-09
+
+Added an owner-invited external validation program and a redacted evidence
+bundle validator (`scripts/check_external_bundle.py`). It defines four tracks:
+native hardware/engine run, adapter code, incident report, and interview or
+operator trial. The validator rejects raw-state keys, apparent secrets in
+commands, non-local artifacts and bundles without the required non-claims. It
+does not authenticate, verify or qualify supplied evidence. **No external
+evidence has been received, no outreach occurred, no partner has repository
+access, and no gate changed.** The T11 external-engine gap and the T12 0/3
+interview count remain. An unsent partner brief and owner-only review checklist
+are in [EXTERNAL-PARTNER-BRIEF.md](EXTERNAL-PARTNER-BRIEF.md) and
+[EXTERNAL-EVIDENCE-REVIEW.md](EXTERNAL-EVIDENCE-REVIEW.md). See
+[EXTERNAL-VALIDATION.md](EXTERNAL-VALIDATION.md).
+
 ## T11a independent tiny Llama — 2026-12-09
 
 Implemented the proposed CPU-only T11a prerequisite experiment: one pinned

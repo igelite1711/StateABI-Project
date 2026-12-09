@@ -7,7 +7,9 @@ controls. It supplements this gap record; native execution remains blocked.
 Status: **blocked on this host, not failed or passed.** No external engine,
 adapter, KV import hook or cross-engine comparison has been executed. This note
 records a documentation review, the contract mismatch it exposed, and the
-evidence required before T11 can be attempted.
+evidence required before T11 can be attempted. Owner-invited external partners
+and the redacted evidence format are described in `EXTERNAL-VALIDATION.md`; no
+external evidence has been received.
 
 ## Reviewed mismatch
 

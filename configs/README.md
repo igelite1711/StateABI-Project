@@ -14,3 +14,8 @@ The calibration applies only to the reference identity recorded in
 source/execution changes; a generic policy file does not establish calibration
 on a different environment. Use Policy.create rather than editing sealed IDs.
 See ../docs/FAULT-STUDY.md and ../docs/POLICIES-AND-REPORTS.md for the full scope.
+
+`external-evidence-bundle-v1.example.json` is a synthetic, non-evidence template
+for the owner-invited external validation process in
+../docs/EXTERNAL-VALIDATION.md. Validate it with
+`python scripts/check_external_bundle.py --bundle configs/external-evidence-bundle-v1.example.json`.

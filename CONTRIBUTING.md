@@ -63,6 +63,23 @@ native checks; hosted CI has not yet been verified.
   non-sensitive summaries.
 - Update directly affected documentation and the source checksum inventory.
 
+## External evidence partners
+
+External hardware, engine, incident and interview contributions are
+**owner-invited only**. Read [docs/EXTERNAL-VALIDATION.md](docs/EXTERNAL-VALIDATION.md)
+before preparing anything, and do not open a public issue or pull request until
+the owner explicitly opens that path. Do not send raw model state, KV caches,
+prompts, logs, credentials or customer data. Use a redacted evidence bundle and
+validate its structure locally:
+
+```bash
+python scripts/check_external_bundle.py --bundle path/to/bundle.json
+```
+
+The validator does not authenticate a contributor, reproduce a run or qualify
+state. No code will be merged and no result will be published before the owner
+publishes contribution terms and completes the relevant review.
+
 ## Pull requests
 
 Once external contributions are explicitly opened, keep each pull request

@@ -1,0 +1,68 @@
+External evidence intake kit - 2026-12-09
+=========================================
+
+Status: prepared and locally tested. No external partner was contacted, no
+external evidence was received, no partner has repository access and no T11/T12
+gate changed. T12 remains 0/3 interviews and T11 native remains blocked.
+
+Purpose
+-------
+Provide a controlled, owner-invited way for teams with the needed hardware,
+engines or operational experience to contribute bounded evidence without
+uploading raw state, customer data or model weights. This is not a public call
+for contributions, a bug bounty, a license grant or an offer of repository
+access.
+
+Tracks
+------
+1. Native hardware/engine run: pinned Linux host with two 80 GB NVIDIA GPUs;
+   run the documented T11 full-prefix workflow and submit redacted metadata,
+   commands, exit codes, hashes and a result summary.
+2. Engine adapter/code: focused vLLM/SGLang/LMCache adapter work that preserves
+   the full-prefix contract or explicitly extends it with tests. Code is reviewed
+   but not merged until contribution terms exist.
+3. Incident/postmortem: de-identified configuration class, symptom, detection
+   signal, impact and mitigation. No prompts, logs, cache bytes or customer
+   identifiers.
+4. Interview/operator trial: owner-invited consented interview or independent
+   local trial following T12-VALIDATION-PLAN.md.
+
+Added
+-----
+- docs/EXTERNAL-VALIDATION.md: tracks, eligibility, consent, redaction rules,
+  bundle fields, verification ladder, contribution mechanics and non-claims.
+- docs/EXTERNAL-PARTNER-BRIEF.md: unsent brief for one named prospective
+  partner; it is not a public recruitment message.
+- docs/EXTERNAL-EVIDENCE-REVIEW.md: owner-only intake, privacy, technical,
+  verification and recording checklist.
+- configs/external-evidence-bundle-v1.example.json: synthetic, clearly
+  non-evidence template.
+- scripts/check_external_bundle.py: stdlib-only local validator. It rejects
+  forbidden raw-state keys, apparent secrets in commands, non-local artifacts,
+  invalid pins, missing run-track commands/artifacts and missing required
+  non-claims. It does not authenticate, reproduce or qualify evidence.
+- tests/test_external_bundle.py: acceptance, rejection and CLI tests.
+- CONTRIBUTING.md, configs/README.md, docs/WORKFLOWS.md,
+  docs/T11-EXTERNAL-ENGINE-GAP.md, docs/T12-VALIDATION-PLAN.md, README.md,
+  START-PROMPT.md, docs/IMPLEMENTATION-STATUS.md, docs/DECISIONS.md,
+  docs/AUDIT.md, docs/PLAIN-ENGLISH.md and the T12 desk-research record now
+  point to the controlled intake.
+
+Verification
+------------
+- .\.venv-lock-check-t04\Scripts\python.exe scripts\check_external_bundle.py --bundle configs\external-evidence-bundle-v1.example.json
+  External bundle structure accepted; this does not authenticate, verify or qualify the evidence.
+- .\.venv-lock-check-t04\Scripts\python.exe -m pytest -q tests\test_external_bundle.py
+  21 passed, 1 cache-permission warning.
+- $env:PYTHONPATH=(Resolve-Path 'src').Path; .\.venv-lock-check-t04\Scripts\python.exe scripts/check.py
+  844 passed, 33 skipped, 42 subtests passed in 295.43s; demo
+  expected_outcomes_met=true.
+- .\.venv-lock-check-t04\Scripts\python.exe scripts/checksums.py --write
+  Wrote 206 source checksums.
+- .\.venv-lock-check-t04\Scripts\python.exe scripts/checksums.py
+  Verified 206 source checksums.
+
+No external evidence, outreach, upload, publication, license decision or
+qualification follows from this record. The validator is a structure check, not
+trust or correctness evidence. Raw state and customer data remain local. See
+docs/EXTERNAL-VALIDATION.md for the non-claims and verification ladder.
