@@ -1,19 +1,21 @@
-## Summary
+# Change summary
 
-<!-- What changes and why? -->
+Describe the problem and resulting behavior. Link an authorized issue if applicable.
 
 ## Validation
 
-- [ ] Tests/checks run and exact results are included below.
-- [ ] Documentation and checksum inventory are updated where needed.
+Include actual commands and results, including skips and environment limitations.
 
-Commands and results:
+- [ ] Relevant tests or documentation checks pass.
+- [ ] Documentation and the reviewed checksum inventory are updated.
+- [ ] Historical result files are preserved.
 
-## Scope and risks
+## Compatibility and evidence
 
-- [ ] No raw model state, KV cache, customer data, credentials or other secrets are included.
-- [ ] Limitations and unvalidated cases are documented.
-- [ ] Any schema, format, dependency-lock, threshold, or trust-boundary change has owner approval.
+Identify affected interfaces, scopes and follow-up work. State whether model,
+schema, artifact, policy, threshold or dependency changes require new evidence.
 
-Outstanding concerns:
-
+- [ ] Relevant contract changes have owner approval.
+- [ ] Claims are supported by dated results, with limitations stated.
+- [ ] No raw state, caches, prompts, customer data or secrets are included.
+- [ ] Submission follows the current owner-invited contribution policy.

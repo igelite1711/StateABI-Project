@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution and support policy
+    url: https://github.com/igelite1711/StateABI-Project/blob/main/SUPPORT.md
+    about: Read the owner-invited participation policy before submitting.
+  - name: Sensitive security reports
+    url: https://github.com/igelite1711/StateABI-Project/blob/main/SECURITY.md
+    about: Use private reporting; do not disclose sensitive details in an issue.

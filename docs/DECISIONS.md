@@ -1,5 +1,21 @@
 # Decision log
 
+## Repository quality and CI repair — 2026-12-09
+
+- Replace the long README chronology with a concise entry point and dedicated
+  setup/index/architecture guides. Existing dated evidence remains unchanged.
+- Add development-only locked Node tooling and explicit maintained-document
+  scope. Keep Python runtime locks, numerical thresholds and qualification gates.
+- Use fresh CI virtual environments instead of hosted global packages; keep
+  strict dependency-set checking. Upgrade action pins to reviewed v6 commits.
+- Version tiny-Llama records as v2 with a content seal. Legacy v1 remains
+  readable only with a retained expected file ID. Correct the regression to
+  edit canonical bytes, removing the Windows newline false assurance.
+- No new model campaign, performance claim, license decision, publication,
+  access grant or outreach is implied. Hosted CI remains pending a new run.
+- See [repository standards](REPOSITORY-STANDARDS.md) and
+  [actual validation](results/2026-12-09-repository-quality.txt).
+
 ## Repository presentation — 2026-12-09
 
 - Strengthen the README opening with a concise scope statement, verified evidence
@@ -577,7 +593,6 @@ tests are covered here, but its default native campaign/H2 acceptance is not cla
 - Native acceptance, full regression, actual holdout costs and owner review remain
   required. T10 is not marked complete; T11 is not started. See SELECTION.md.
 
-
 ## 2026-12-07 — Owner-requested optional refinements (native validation pending)
 
 - Added separate research_tools, reproduce, scalar_reference and transition_study
@@ -610,7 +625,6 @@ tests are covered here, but its default native campaign/H2 acceptance is not cla
 - Native integration validation, genuine measured thread-transition smoke,
   end-to-end native replay/reduction and representative frozen DBSQ experiments
   remain outstanding. These additions do not close T09/T10 or production gates.
-
 
 - Starter uses Python + PyTorch, CPU FP32, synthetic untrained 2-layer transformer. No external checkpoint.
 - Minimal CLI uses standard-library argparse; the blueprint proposes Typer, which can be adopted later if justified.
@@ -790,7 +804,6 @@ tests are covered here, but its default native campaign/H2 acceptance is not cla
   `results/2026-12-07-current-environment-recheck.json`; existing source, lock and
   historical result files were preserved.
 
-
 ## 2026-12-07 — review fixes and fresh local regression
 
 - The owner requested fixes to the inspection findings, tests, and documentation.
@@ -854,7 +867,6 @@ tests are covered here, but its default native campaign/H2 acceptance is not cla
   3.13.18, exit 0. Attempting the full runner through `.venv-lock-check-t04`
   still exited 103 before startup due to base-interpreter access. Full native
   validation of the fix remains pending in the owner's working terminal.
-
 
 ## 2026-12-07 — combined maintenance validation supersedes access-only records
 
@@ -1081,10 +1093,7 @@ tests are covered here, but its default native campaign/H2 acceptance is not cla
   offline proof, realistic upgrades, independent engines/platforms, calibrated
   production policies, DBSQ and authentication/isolation remain outstanding.
 
-
 ## 2026-12-07 — T09 pinned real model
-
-
 
 - Owner explicitly authorized T09 implementation, tests and documentation, including
 
@@ -1139,7 +1148,6 @@ tests are covered here, but its default native campaign/H2 acceptance is not cla
   isolation/offline enforcement, authentication and T10 DBSQ. No production gate
 
   or general compatibility conclusion follows from this checkpoint experiment.
-
 
 ### T09 final concurrency and validation record
 

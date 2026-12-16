@@ -8,13 +8,22 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "SHA256SUMS.txt"
 DIRECTORIES = (".github", "configs", "docs", "locks", "scripts", "src/stateabi", "tests")
 ROOT_FILES = (
+    ".editorconfig",
+    ".markdownlint-cli2.jsonc",
+    ".node-version",
     ".gitattributes",
     ".gitignore",
     "AGENTS.md",
+    "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
     "CONTRIBUTING.md",
     "README.md",
+    "ROADMAP.md",
     "SECURITY.md",
+    "SUPPORT.md",
     "START-PROMPT.md",
+    "package.json",
+    "package-lock.json",
     "pyproject.toml",
 )
 

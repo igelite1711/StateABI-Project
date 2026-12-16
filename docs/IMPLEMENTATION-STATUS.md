@@ -1,5 +1,22 @@
 # Implementation status â€” experimental starter 0.1.0.dev1
 
+## Repository quality and CI repair — 2026-12-09
+
+Local validation: **850 passed, 33 skipped, 42 subtests in 228.71 s**;
+the demo passed. Documentation checks passed for 14 maintained Markdown
+files and 106 local links, with six checker tests. Hosted confirmation is pending.
+
+Repository navigation, contribution files, editor settings and locked
+documentation checks are prepared. The latest inspected hosted CI run failed;
+fresh virtual environments and a tiny-Llama record-integrity fix address the
+observed causes locally. A new hosted run is still required. The v2 tiny-Llama
+record envelope includes a content digest; legacy v1 reading requires an
+externally retained expected file ID. Historical study bytes and numerical
+results are unchanged and have not been rerun as new qualification.
+
+See [repository standards](REPOSITORY-STANDARDS.md) and
+[actual validation](results/2026-12-09-repository-quality.txt).
+
 ## T12 public-source desk research — 2026-12-09
 
 Completed a bounded public-source scan of KV-cache reuse operations: nine
@@ -687,4 +704,3 @@ future functionality. A synthetic `qualified` verdict is not permission to reuse
 any real production state. In-memory inputs and local artifact paths must be
 trusted; hashes establish equality, not authenticity. T04 validates structure and
 integrity, not who produced an artifact or whether its producer should be trusted.
-

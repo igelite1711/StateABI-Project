@@ -16,7 +16,7 @@ def main(argv=None):
     result = run()
     path = args.out / "study.json"
     record_id = write_record(path, result)
-    readback, check = read_record(path)
+    readback, check = read_record(path, expected_id=record_id)
     if readback != result or check != record_id:
         raise SystemExit("Study record readback differs")
     summary = {

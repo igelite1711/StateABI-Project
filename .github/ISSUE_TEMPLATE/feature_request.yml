@@ -1,0 +1,33 @@
+name: Feature proposal
+description: An owner-authorized proposal tied to a concrete problem and evidence.
+title: "[Proposal]: "
+body:
+  - type: checkboxes
+    id: participation
+    attributes:
+      label: Before submitting
+      options:
+        - label: The owner has authorized this submission under the current contribution policy.
+          required: true
+        - label: The proposal contains no sensitive or third-party confidential information.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and affected users
+      description: Describe the actual workflow and supporting evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior and alternatives
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and boundaries
+      description: How would we test this? Identify schema, threshold, dependency or trust changes.
+    validations:
+      required: true

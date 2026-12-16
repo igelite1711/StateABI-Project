@@ -182,7 +182,47 @@ def test_cache_ownership_errors_and_immutable_readback(numpy_model, tmp_path):
         write_record(path, record)
     payload = json.loads(path.read_text())
     payload["record"]["case"] = "dev.001"
-    path.write_text(json.dumps(payload, sort_keys=True, allow_nan=False,
-                               separators=(",", ":")) + "\n")
+    path.write_bytes((json.dumps(payload, sort_keys=True, allow_nan=False,
+                                separators=(",", ":")) + "\n").encode("utf-8"))
+    with pytest.raises(ValueError):
+        read_record(path)
+
+
+def test_record_content_digest_and_explicit_file_id(tmp_path):
+    path = tmp_path / "sealed.json"
+    record_id = write_record(path, {"case": "dev.000"})
+    assert read_record(path, expected_id=record_id) == ({"case": "dev.000"}, record_id)
+    with pytest.raises(ValueError, match="expected ID"):
+        read_record(path, expected_id="sha256:" + "0" * 64)
+    payload = json.loads(path.read_bytes())
+    assert payload["contract"] == "tiny-llama-record.v2"
+    payload["content_digest"] = "sha256:" + "0" * 64
+    path.write_bytes((json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\n").encode())
+    with pytest.raises(ValueError, match="content digest"):
+        read_record(path)
+
+
+def test_legacy_record_requires_retained_identity_and_rejects_changed_bytes(tmp_path):
+    import hashlib
+    path = tmp_path / "legacy.json"
+    raw = b'{"contract":"tiny-llama-record.v1","record":{"case":"dev.000"}}\n'
+    expected = "sha256:" + hashlib.sha256(raw).hexdigest()
+    path.write_bytes(raw)
+    with pytest.raises(ValueError, match="retained expected ID"):
+        read_record(path)
+    assert read_record(path, expected_id=expected) == ({"case": "dev.000"}, expected)
+    path.write_bytes(raw.replace(b"dev.000", b"dev.001"))
+    with pytest.raises(ValueError, match="expected ID"):
+        read_record(path, expected_id=expected)
+
+
+@pytest.mark.parametrize("field,value", [("contract", "unknown"), ("extra", True),
+                                         ("record", []), ("content_digest", None)])
+def test_record_rejects_invalid_envelope(tmp_path, field, value):
+    path = tmp_path / "record.json"
+    write_record(path, {"case": "dev.000"})
+    payload = json.loads(path.read_bytes())
+    payload[field] = value
+    path.write_bytes((json.dumps(payload, sort_keys=True, separators=(",", ":")) + "\n").encode())
     with pytest.raises(ValueError):
         read_record(path)

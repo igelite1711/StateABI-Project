@@ -17,3 +17,7 @@ artifacts/
 *.pth
 # Downloaded model files are local setup inputs, never source artifacts.
 .models/
+
+# Development-only documentation tooling.
+node_modules/
+npm-debug.log*

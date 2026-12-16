@@ -1,5 +1,23 @@
 # Audit - current status through 2026-12-09
 
+## Repository quality and CI repair — 2026-12-09
+
+Local validation: **850 passed, 33 skipped, 42 subtests in 228.71 s**;
+the demo passed. Documentation checks passed for 14 maintained Markdown
+files and 106 local links, with six checker tests. Hosted confirmation is pending.
+
+Inspected GitHub run 48280492230: Windows failed strict dependency-set checks
+in the global hosted environment; Ubuntu exposed the tiny-Llama canonical-edit
+integrity defect. The Windows test previously rewrote CRLF and therefore tested
+canonicalization rather than coherent tampering. The corrected regression uses
+exact UTF-8 bytes. New v2 envelopes validate a stored content digest; v1 requires
+a retained expected ID. This is local integrity, not authentication.
+
+Repository presentation, contribution guidance and quality automation are
+updated without changing native locks, thresholds or historical records.
+Hosted administration and publication were not performed. See
+[the update record](results/2026-12-09-repository-quality.txt).
+
 ## External evidence intake — 2026-12-09
 
 Added an owner-invited external validation program, a synthetic example bundle
@@ -682,4 +700,3 @@ as history. They do not describe the current tested state. The current state is
 the native Windows T01â€“T04 closure recorded above and in
 `results/2026-12-07-t04-windows.txt` and
 `results/2026-12-07-t02-t03-windows.txt`.
-

@@ -1,0 +1,37 @@
+name: Bug report
+description: An owner-authorized, sanitized reproduction of incorrect behavior.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not submit security details, prompts, model state, caches, credentials or customer data. Read CONTRIBUTING.md first.
+  - type: checkboxes
+    id: participation
+    attributes:
+      label: Before submitting
+      options:
+        - label: The owner has authorized this submission under the current contribution policy.
+          required: true
+        - label: This report contains no sensitive data or unreviewed logs.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Expected and observed behavior
+      description: Explain what should happen and what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Revision, operating system, Python version and exact dependency lock.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal sanitized reproduction
+      description: Include the command, exit code and relevant non-sensitive result.
+    validations:
+      required: true

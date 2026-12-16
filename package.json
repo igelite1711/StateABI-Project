@@ -1,0 +1,20 @@
+{
+  "name": "stateabi-repository-tools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Development-only documentation checks; not the StateABI runtime",
+  "engines": {
+    "node": ">=24.20.0 <25"
+  },
+  "scripts": {
+    "lint:docs": "markdownlint-cli2",
+    "check:links": "node scripts/check_docs.mjs",
+    "test:docs": "node --test scripts/check_docs.test.mjs",
+    "check:docs": "npm run lint:docs && npm run test:docs && npm run check:links"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.24.2",
+    "markdown-it": "15.0.3",
+    "js-yaml": "5.5.0"
+  }
+}

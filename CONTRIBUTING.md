@@ -22,7 +22,7 @@ coordinate privately with the owner before preparing or sharing a change.
 
 ## Local development
 
-Use the validated platform-specific setup in the README and
+Use the validated platform-specific [quick start](docs/QUICKSTART.md) and
 [DEPENDENCIES.md](docs/DEPENDENCIES.md). The accepted reference environments are
 Windows CPython 3.12.10 AMD64 and Ubuntu x86_64 CPython 3.12.16. macOS and other
 Python/platform combinations are not validated by these locks.
@@ -45,8 +45,8 @@ python scripts/checksums.py
 ```
 
 Never regenerate the inventory merely to hide unexplained differences. Review
-each changed path first. The checked-in Windows CI workflow runs additional
-native checks; hosted CI has not yet been verified.
+each changed path first. Both CI targets now create isolated environments. The latest inspected hosted run
+failed; fixes in this update require a fresh hosted run before CI is described as passing.
 
 ## Change expectations
 
@@ -91,3 +91,20 @@ focused and include:
 4. Documentation and checksum-inventory updates.
 5. Any remaining limitations, unvalidated environments or follow-up work.
 
+## Documentation quality
+
+Use the Node version in `.node-version` for development-only documentation tools:
+
+```text
+npm ci --ignore-scripts --no-audit --no-fund
+npm run check:docs
+```
+
+This checks the maintained entry-point documentation, local links and workflow
+metadata. Node is not required for StateABI runtime use. The exact scope and
+historical-record exceptions are in [repository standards](docs/REPOSITORY-STANDARDS.md).
+The editor settings preserve meaningful Markdown spaces and existing evidence bytes.
+
+Review dependency-bot changes before refreshing `SHA256SUMS.txt`; bot-created
+PRs may initially fail that gate. Do not auto-merge lock or action updates.
+Python locks require native validation and are not automatically updated by this bot.

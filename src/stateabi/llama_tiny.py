@@ -464,24 +464,58 @@ class TinyLlamaNumpy:
         return self._project(x, "lm_head.weight"), Cache(tuple(output_layers), position + 1)
 
 
-def write_record(path, record):
-    """Create-once JSON readback with a content digest; trusted-local, not signed."""
-    path = Path(path)
-    payload = {"contract": "tiny-llama-record.v1", "record": record}
-    raw = (json.dumps(payload, sort_keys=True, allow_nan=False, separators=(",", ":"))
-           + "\n").encode("utf-8")
-    with path.open("xb") as stream:
-        stream.write(raw)
+def _record_bytes(payload):
+    return (json.dumps(payload, sort_keys=True, allow_nan=False,
+                       separators=(",", ":")) + "\n").encode("utf-8")
+
+
+def _record_digest(raw):
     return "sha256:" + hashlib.sha256(raw).hexdigest()
 
 
-def read_record(path):
-    path = Path(path)
-    raw = path.read_bytes()
+def write_record(path, record):
+    """Create a sealed v2 record; a local digest is not authentication."""
+    if type(record) is not dict:
+        raise ValueError("Expected a tiny Llama record object")
+    # Own the serialized snapshot before sealing it.
+    body_raw = _record_bytes({"contract": "tiny-llama-record.v2", "record": record})
+    payload = json.loads(body_raw)
+    payload["content_digest"] = _record_digest(body_raw)
+    raw = _record_bytes(payload)
+    with Path(path).open("xb") as stream:
+        stream.write(raw)
+    return _record_digest(raw)
+
+
+def read_record(path, *, expected_id=None):
+    """Validate v2 content, or a legacy v1 file against a retained expected ID.
+
+    The optional expected ID pins the complete file. An embedded seal detects
+    unresealed changes but cannot authenticate a writer who can replace both.
+    """
+    raw = Path(path).read_bytes()
     payload = json.loads(raw)
-    if payload.get("contract") != "tiny-llama-record.v1":
+    if type(payload) is not dict or type(payload.get("record")) is not dict:
+        raise ValueError("Invalid tiny Llama record")
+    actual_id = _record_digest(raw)
+    if expected_id is not None:
+        if (type(expected_id) is not str or len(expected_id) != 71
+                or not expected_id.startswith("sha256:")
+                or any(char not in "0123456789abcdef" for char in expected_id[7:])
+                or expected_id != actual_id):
+            raise ValueError("Tiny Llama record differs from expected ID")
+    contract = payload.get("contract")
+    if contract == "tiny-llama-record.v2":
+        if set(payload) != {"contract", "record", "content_digest"}:
+            raise ValueError("Invalid tiny Llama record fields")
+        body = {key: payload[key] for key in ("contract", "record")}
+        if payload["content_digest"] != _record_digest(_record_bytes(body)):
+            raise ValueError("Tiny Llama record content digest mismatch")
+    elif contract == "tiny-llama-record.v1":
+        if set(payload) != {"contract", "record"} or expected_id is None:
+            raise ValueError("Legacy tiny Llama record requires a retained expected ID")
+    else:
         raise ValueError("Unsupported tiny Llama record")
-    if raw != (json.dumps(payload, sort_keys=True, allow_nan=False,
-                          separators=(",", ":")) + "\n").encode("utf-8"):
+    if raw != _record_bytes(payload):
         raise ValueError("Noncanonical tiny Llama record")
-    return payload["record"], "sha256:" + hashlib.sha256(raw).hexdigest()
+    return payload["record"], actual_id

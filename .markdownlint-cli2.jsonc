@@ -1,0 +1,17 @@
+{
+  "globs": [
+    "*.md",
+    ".github/**/*.md",
+    "docs/README.md",
+    "docs/QUICKSTART.md",
+    "docs/ARCHITECTURE.md",
+    "docs/REPOSITORY-STANDARDS.md"
+  ],
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD060": {
+      "style": "compact"
+    }
+  }
+}

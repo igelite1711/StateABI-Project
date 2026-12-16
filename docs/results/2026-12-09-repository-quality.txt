@@ -1,0 +1,77 @@
+StateABI repository quality and CI repair — 2026-12-09
+
+Local project: D:\DEV\StateABI-Project\StateABI-Project
+Staging and validation: .check-runs/repo-polish-20261209/project
+Earlier 206-file source inventory and the owner's existing Markdown fixes were preserved as inputs.
+
+Changes
+- Condensed README, corrected its current Windows count to the actual validated result,
+  linked setup, architecture, documentation map, roadmap and historical evidence.
+- Added CHANGELOG, CODE_OF_CONDUCT, SUPPORT, EditorConfig, CODEOWNERS,
+  owner-authorized issue forms and a more explicit PR template.
+- Added development-only Node 24.20.0 tooling, exact package-lock with integrity
+  hashes, Markdown 0.42.2/CLI2 0.24.2, local link/heading checks and YAML checks.
+  Node is not a Python runtime dependency; Python locks are unchanged.
+- Added a read-only repository-quality workflow and monthly reviewed Actions/npm
+  dependency update proposals. No automatic merge or automatic hash acceptance.
+- Updated checkout/setup-python to upstream v6 commit pins and disabled retained
+  checkout credentials. CPU jobs now create and explicitly invoke .venv-ci.
+- Changed only tiny-Llama record handling, not its model or numerical protocol:
+  new tiny-llama-record.v2 contains a verified content digest; legacy v1 needs
+  a separately retained expected file ID. The study script pins returned file ID.
+  The canonical-edit regression now writes UTF-8 bytes rather than platform text
+  newlines. Added six envelope/legacy-identity regression cases.
+- Extended the source inventory to cover new root guidance/tooling files.
+
+Why CI changes were necessary
+Inspected hosted run https://github.com/igelite1711/StateABI-Project/actions/runs/48280492230
+at commit 4c23fee611260e7eb96f004b9176fd1543e250e8.
+Windows: 35 failed, 683 passed, 32 skipped, 127 errors, 42 subtests; repeated
+"Installed dependency set differs from the lock" in the hosted global Python.
+Ubuntu: 1 failed, 849 passed, 27 skipped, 42 subtests. The canonical edited
+tiny-Llama record was accepted. The old Windows test was accidentally protected
+by CRLF conversion instead of checking coherent tampering.
+These prior hosted failures are preserved as findings, not relabeled passing.
+
+Actual local validation
+1. npm install --package-lock-only --offline --ignore-scripts --no-audit --no-fund
+   Generated the dependency lock from available cache, exit 0.
+2. npm ci --offline --ignore-scripts --no-audit --no-fund
+   Installed 88 locked development packages from local cache, exit 0.
+3. npm run check:docs
+   Markdown: 14 files, 0 issues. Six checker regression tests passed.
+   106 local links and GitHub YAML metadata checked, exit 0.
+   Intermediate checker failures were corrected before the final successful run.
+4. Exact regression argv: ["D:\\DEV\\StateABI-Project\\StateABI-Project\\.venv-lock-check-t04\\Scripts\\python.exe", "D:\\DEV\\StateABI-Project\\StateABI-Project\\.check-runs\\repo-polish-20261209\\project\\scripts\\check.py"]
+   cwd=D:\DEV\StateABI-Project\StateABI-Project\.check-runs\repo-polish-20261209\project
+   PYTHONPATH points to staged src; PYTHONDONTWRITEBYTECODE=1;
+   HF_HUB_OFFLINE=1; TRANSFORMERS_OFFLINE=1.
+   850 passed, 33 skipped, 42 subtests passed in 228.71 s. Demo expected outcomes
+   met, exit 0. Wrapper elapsed 232.799 s.
+   Raw log: .check-runs/repo-polish-20261209/full-validation.log
+5. Legacy v1 native study read with its independently retained expected file ID:
+   sha256:7487ef95e524028b09b61bc50384e9d66f686d763f97a6a07546559d017a875e
+   Readback passed; historical bytes unchanged; no model study rerun.
+6. Source checksum writer and verifier: 228 files. No changes to prior result
+   bytes, native locks, policy configs, model weights or numerical thresholds.
+
+Scope of checks and remaining work
+- This is local Windows validation. Optional/model/platform skips remain skips.
+- New hosted Windows/Ubuntu CI and the quality workflow have not been executed
+  on the changed commit. This session's GitHub connection is read-only.
+- Full commit action pins were resolved from upstream GitHub refs on 2026-12-09:
+  checkout v6 d23441a48e516b6c34aea4fa41551a30e30af803
+  setup-python v6 ece7cb06caefa5fff74198d8649806c4678c61a1
+  setup-node v6 249970729cb0ef3589644e2896645e5dc5ba9c38
+- Markdown lint is scoped to maintained entry documents, not a claim that all
+  historical research text is lint-clean. External URLs are not fetched by the
+  local link check; YAML checks are not a complete hosted-platform schema validator.
+- README shortening does not erase dated milestone evidence. The prior local
+  tree remains in the source baseline and deployment backup.
+- No publishing, push, release, outreach, repository-visibility change, access
+  grant or license choice occurred. Repository description/topics and branch
+  rules/private reporting/alerts require owner settings; see REPOSITORY-STANDARDS.md.
+- New local record seals detect unresealed changes, not malicious resealing or
+  host compromise. Never derive a trusted expected ID from an untrusted file.
+- No new numerical calibration, performance campaign or production qualification.
+  The 30% target, H2=false and full-retesting default remain unchanged.

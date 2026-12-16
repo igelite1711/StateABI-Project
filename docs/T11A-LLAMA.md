@@ -1,5 +1,18 @@
 # T11a independent tiny-Llama experiment
 
+## Record integrity update — 2026-12-09
+
+New study records use `tiny-llama-record.v2`, which stores and verifies a
+content digest. `read_record(path, expected_id=retained_id)` additionally checks
+the whole file. Legacy `tiny-llama-record.v1` requires that retained ID, because
+v1 only checked canonical formatting and could not detect a coherent edit by
+itself. Do not recompute the expected ID from an untrusted edited file.
+
+The old study remains historical evidence with its original recorded file ID;
+it was not rewritten or silently resealed. The fix changes record handling,
+not numerical thresholds, model weights or the frozen study schedule. Digests
+do not authenticate a hostile writer who can change both data and identifiers.
+
 T11a is the implemented CPU prerequisite experiment, not native T11. It tests two
 separately written implementations of one frozen tiny Llama profile: a pinned
 Transformers/PyTorch path and a NumPy path with independent attention, causal
