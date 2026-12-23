@@ -13,7 +13,7 @@
     "check:docs": "npm run lint:docs && npm run test:docs && npm run check:links"
   },
   "devDependencies": {
-    "markdownlint-cli2": "0.24.2",
+    "markdownlint-cli2": "0.25.0",
     "markdown-it": "15.0.3",
     "js-yaml": "5.5.0"
   }
